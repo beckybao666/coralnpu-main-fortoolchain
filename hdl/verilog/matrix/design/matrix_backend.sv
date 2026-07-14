@@ -419,6 +419,8 @@ module matrix_backend (
     logic          lsu_exec_valid;
     logic [71:0]   lsu_exec_uop;
     logic [3:0]    lsu_exec_rob_idx;
+    logic [31:0]   lsu_exec_base_addr_rn;
+    logic [31:0]   lsu_exec_offset_addr_rm;
     logic [31:0]   lsu_exec_addr;
     logic [2047:0] lsu_exec_store_data_z;
     logic [63:0]   lsu_exec_p_mask;
@@ -470,7 +472,8 @@ module matrix_backend (
         .o_lsu_valid        (lsu_exec_valid),
         .o_lsu_uop          (lsu_exec_uop),
         .o_lsu_rob_idx      (lsu_exec_rob_idx),
-        .o_lsu_addr         (lsu_exec_addr),
+        .o_lsu_base_addr_rn    (lsu_exec_base_addr_rn),
+        .o_lsu_offset_addr_rm  (lsu_exec_offset_addr_rm),
         .o_lsu_store_data_z (lsu_exec_store_data_z),
         .o_lsu_p_mask       (lsu_exec_p_mask),
         .i_lsu_ready        (lsu_exec_ready),
@@ -487,6 +490,7 @@ module matrix_backend (
     // i_lsu_valid/i_lsu_last 来自 Chisel DBus 桥：last 是多拍 load 完成边界。
     assign mem_valid       = i_lsu_valid;
     assign mem_rdata       = i_lsu_data;
+    assign lsu_exec_addr   = lsu_exec_base_addr_rn + lsu_exec_offset_addr_rm;
 
     matrix_backend_lsu_remap u_lsu (
         .clk             (clk),

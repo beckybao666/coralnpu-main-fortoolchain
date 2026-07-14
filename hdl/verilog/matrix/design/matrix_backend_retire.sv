@@ -173,10 +173,11 @@ module matrix_backend_retire (
     assign o_prf_wdata = pset_pattern(i_retire_scalar_data[3:0]);
 
     assign o_rob2rt_valid   = i_retire_valid && o_retire_ready;
-    assign o_rob2rt_w_valid = i_retire_valid &&
-                              o_retire_ready &&
-                              !i_retire_exception &&
-                              i_retire_writes_zrf;
+    assign o_rob2rt_w_valid =   i_retire_valid &&
+                                o_retire_ready &&
+                                !i_retire_exception &&
+                                i_retire_writes_zrf &&
+                                !i_retire_is_custom2;
     assign o_rob2rt_w_index = i_retire_rd_addr;
     assign o_rob2rt_w_data  = i_retire_vector_data[127:0];
     assign o_rob2rt_uop_pc  = i_retire_pc;

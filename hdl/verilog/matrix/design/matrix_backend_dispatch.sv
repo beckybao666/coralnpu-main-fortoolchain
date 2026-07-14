@@ -88,7 +88,8 @@ module matrix_backend_dispatch (
     wire is_valid_custom1 = !uop_inst_type && !is_illegal;
     wire is_load          = is_lsu && i_uop_data[37];
     wire is_store         = is_lsu && !i_uop_data[37];
-    wire is_za_mem        = is_lsu;
+    wire is_zrf_load      = is_load && (uop_funct == 7'h11);
+    wire is_za_mem        = is_lsu && !is_zrf_load;
 
     wire compute_writes_zrf =
         !uop_inst_type && ((uop_funct == 7'h13) || (uop_funct == 7'h14) ||
@@ -102,7 +103,7 @@ module matrix_backend_dispatch (
     wire compute_reads_za = compute_writes_zrf;
     wire writes_za        = compute_writes_za || (is_za_mem && is_load);
     wire reads_za         = compute_reads_za || (is_za_mem && is_store);
-    wire writes_zrf       = compute_writes_zrf;
+    wire writes_zrf       = compute_writes_zrf || is_zrf_load;
 
     wire compute_reads_zrf_rs1 = is_valid_custom1 && !compute_writes_zrf;
     wire compute_reads_zrf_rs2 =

@@ -28,8 +28,30 @@
    (((pg) & 0x7) << 15) | (((rs) & 0x3) << 13) | (((vertical) & 0x1) << 12) | \
    (((rn) & 0x1f) << 7) | 0x5b)
 
+#define MATRIX_ENCODE_LD1W(rn, rm, pg, rs, zada, slice2, vertical) \
+  (((0x05) << 27) | (((rm) & 0x1f) << 22) | (((zada) & 0x3) << 20) | \
+   (((slice2) & 0x3) << 18) | (((pg) & 0x7) << 15) | \
+   (((rs) & 0x3) << 13) | (((vertical) & 0x1) << 12) | \
+   (((rn) & 0x1f) << 7) | 0x5b)
+
+// Architectural LDR/STR form. off4 selects both the ZA array vector and the
+// memory offset in units of one 512-bit streaming vector (64 bytes).
+#define MATRIX_ENCODE_LDR_OFF(rn, rv, off4) \
+  (((0x06) << 27) | (((off4) & 0xf) << 18) | (((rv) & 0x3) << 13) | \
+   (((rn) & 0x1f) << 7) | 0x5b)
+
+#define MATRIX_ENCODE_STR_OFF(rn, rv, off4) \
+  (((0x0c) << 27) | (((off4) & 0xf) << 18) | (((rv) & 0x3) << 13) | \
+   (((rn) & 0x1f) << 7) | 0x5b)
+
+// Legacy scalar-plus-scalar encodings retained for existing v3 tests. New
+// LDR/STR tests should use MATRIX_ENCODE_LDR_OFF/STR_OFF.
 #define MATRIX_ENCODE_LDR(rn, rm) \
   (((0x06) << 27) | (((rm) & 0x1f) << 22) | (((rn) & 0x1f) << 7) | 0x5b)
+
+#define MATRIX_ENCODE_ZLDR(rn, imm9, zt) \
+  (((0x11) << 27) | (((imm9) & 0x1ff) << 18) | (((zt) & 0x1f) << 12) | \
+   (((rn) & 0x1f) << 7) | 0x5b)
 
 #define MATRIX_ENCODE_ST1W(rn, rm, pg, rs, zada, slice2, vertical) \
   (((0x0b) << 27) | (((rm) & 0x1f) << 22) | (((zada) & 0x3) << 20) | \

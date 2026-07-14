@@ -612,7 +612,6 @@ module matrix_backend_decode (
                     uop_vector_num = 2'b11;
                     uop_base_slice = {3'b0, i_inst[11:9]};
                 end
-                
                 default: begin
                     uop_funct = FUNCT_ILLEGAL;
                     uop_vector_num = 2'b00;
@@ -750,6 +749,14 @@ module matrix_backend_decode (
                         uop_funct      = FUNCT_ILLEGAL;
                         uop_vector_num = 2'b00;
                     end
+                end
+                5'h11: begin // Matrix ZLDR: load one ZRF vector from MSRF[Rn], imm9 saved for future AGU scaling.
+                    uop_precision  = 3'b000;
+                    uop_base_slice = 6'd0;
+                    uop_rd         = i_inst[16:12];
+                    uop_rs2        = 5'd0;
+                    uop_imm        = {3'd0, i_inst[26:18]};
+                    uop_vector_num = 2'b01;
                 end
                 default: begin
                     uop_funct = FUNCT_ILLEGAL;

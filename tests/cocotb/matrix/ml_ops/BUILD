@@ -46,6 +46,46 @@ coralnpu_v2_binary(
     linker_script = "matrix_frontdoor_data_path.ld",
 )
 
+coralnpu_v2_binary(
+    name = "matrix_lsu_load_zrf_dtc",
+    srcs = [
+        "matrix_lsu_load_zrf_dtc.cc",
+    ],
+    hdrs = [
+        "matrix_frontdoor_encoding.h",
+    ],
+)
+
+coralnpu_v2_binary(
+    name = "matrix_lsu_load_za_ld1w_dtc",
+    srcs = [
+        "matrix_lsu_load_za_ld1w_dtc.cc",
+    ],
+    hdrs = [
+        "matrix_frontdoor_encoding.h",
+    ],
+)
+
+coralnpu_v2_binary(
+    name = "matrix_lsu_load_zrf_sequence_dtc",
+    srcs = [
+        "matrix_lsu_load_zrf_sequence_dtc.cc",
+    ],
+    hdrs = [
+        "matrix_frontdoor_encoding.h",
+    ],
+)
+
+coralnpu_v2_binary(
+    name = "matrix_lsu_load_zrf_protocol_fault_dtc",
+    srcs = [
+        "matrix_lsu_load_zrf_protocol_fault_dtc.cc",
+    ],
+    hdrs = [
+        "matrix_frontdoor_encoding.h",
+    ],
+)
+
 filegroup(
     name = "matrix_mlop_tests",
     srcs = [
@@ -65,6 +105,38 @@ filegroup(
 )
 
 filegroup(
+    name = "matrix_lsu_load_zrf_dtc_tests",
+    srcs = [
+        ":matrix_lsu_load_zrf_dtc.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
+    name = "matrix_lsu_load_za_ld1w_dtc_tests",
+    srcs = [
+        ":matrix_lsu_load_za_ld1w_dtc.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
+    name = "matrix_lsu_load_zrf_sequence_dtc_tests",
+    srcs = [
+        ":matrix_lsu_load_zrf_sequence_dtc.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
+    name = "matrix_lsu_load_zrf_protocol_fault_dtc_tests",
+    srcs = [
+        ":matrix_lsu_load_zrf_protocol_fault_dtc.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
     name = "matrix_mlop_accum_tests",
     srcs = [
         ":matrix_instr_accum.elf",
@@ -79,4 +151,3 @@ filegroup(
     ],
     visibility = ["//tests/cocotb:__pkg__"],
 )
-
