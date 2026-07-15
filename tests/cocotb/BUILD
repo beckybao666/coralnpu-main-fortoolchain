@@ -814,6 +814,10 @@ MATRIX_LSU_LOAD_ZA_LD1W_DTC_TESTCASES = [
     "core_mini_matrix_lsu_load_za_ld1w_dtc_smoke",
 ]
 
+MATRIX_LSU_LOAD_ZA_SEQUENCE_DTC_TESTCASES = [
+    "core_mini_matrix_lsu_load_za_sequence_dtc",
+]
+
 MATRIX_LSU_LOAD_ZRF_SEQUENCE_DTC_TESTCASES = [
     "core_mini_matrix_lsu_load_zrf_sequence_dtc",
 ]
@@ -1102,6 +1106,46 @@ template_rule(
     vcs_build_args = VCS_BUILD_ARGS,
     vcs_data = [
         "//tests/cocotb/matrix/ml_ops:matrix_lsu_load_za_ld1w_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_lsu_load_za_sequence_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = ["matrix_lsu_load_za_sequence_dtc_cocotb_test.py"],
+                deps = [
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_lsu_load_za_sequence_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_LSU_LOAD_ZA_SEQUENCE_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_LSU_LOAD_ZA_SEQUENCE_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_lsu_load_za_sequence_dtc_tests",
     ] + VCS_COMMON_DATA,
     vcs_defines = VCS_DEFINES,
     vcs_test_args = VCS_TEST_ARGS,

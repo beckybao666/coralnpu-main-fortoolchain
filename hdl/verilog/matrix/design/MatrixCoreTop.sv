@@ -84,7 +84,7 @@ module MatrixCoreTop (
     );
 
     /* backend 拥有本地 MSRF/ZRF/PRF/ZA、ROB、LSU remap 和 PE/ZA 访问仲裁。 */
-    matrix_backend u_backend (
+    matrix_backend_lsu_v2_top u_backend (
         .clk               (clk),
         .rstn              (rstn),
         .i_inst_valid      (frontend_valid),

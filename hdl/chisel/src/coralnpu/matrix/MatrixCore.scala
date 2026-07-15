@@ -134,8 +134,10 @@ class MatrixCoreTopWrapper(p: Parameters) extends BlackBox
   addResource("hdl/verilog/matrix/design/matrix_lsu_rs.sv")
   addResource("hdl/verilog/matrix/design/matrix_backend_compute_unit.sv")
   addResource("hdl/verilog/matrix/design/matrix_backend_lsu_remap.sv")
+  addResource("hdl/verilog/matrix/design/matrix_lsu.sv")
   addResource("hdl/verilog/matrix/design/matrix_backend_arb.sv")
   addResource("hdl/verilog/matrix/design/matrix_backend.sv")
+  addResource("hdl/verilog/matrix/design/matrix_backend_lsu_v2_top.sv")
   addResource("hdl/verilog/matrix/design/MatrixCoreTop.sv")
   Seq(
     "PE_Array.sv",

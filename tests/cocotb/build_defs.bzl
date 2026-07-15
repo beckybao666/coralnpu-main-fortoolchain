@@ -37,7 +37,7 @@ VERILATOR_BUILD_ARGS = [
     "-DVLEN_128",
     "-Ihdl/verilog",
     "-Ihdl/verilog/matrix/design/PE",
-    "-LDFLAGS \"-rdynamic -L/home/baojinjing/opt/libatomic-rpm/usr/lib64 -Wl,-rpath,/home/baojinjing/opt/libatomic-rpm/usr/lib64\"",
+    "-LDFLAGS \"-rdynamic -L/data/workspaces/duanmingde/coralnpu-main/local_lib64 -Wl,-rpath,/data/workspaces/duanmingde/coralnpu-main/local_lib64\"",
 ]
 
 VCS_BUILD_ARGS = [

@@ -220,11 +220,13 @@ chisel_library(
         "//hdl/verilog/matrix/design:P_Register_File.v",
         "//hdl/verilog/matrix/design:Z_Register_File.v",
         "//hdl/verilog/matrix/design:matrix_backend.sv",
+        "//hdl/verilog/matrix/design:matrix_backend_lsu_v2_top.sv",
         "//hdl/verilog/matrix/design:matrix_backend_arb.sv",
         "//hdl/verilog/matrix/design:matrix_backend_compute_unit.sv",
         "//hdl/verilog/matrix/design:matrix_backend_decode.sv",
         "//hdl/verilog/matrix/design:matrix_backend_dispatch.sv",
         "//hdl/verilog/matrix/design:matrix_backend_lsu_remap.sv",
+        "//hdl/verilog/matrix/design:matrix_lsu.sv",
         "//hdl/verilog/matrix/design:matrix_backend_msrf.sv",
         "//hdl/verilog/matrix/design:matrix_backend_prf.sv",
         "//hdl/verilog/matrix/design:matrix_backend_retire.sv",
@@ -873,19 +875,6 @@ template_rule(
                 "--dtcmSizeKBytes=32",
             ] + MATRIX_RVV_CORE_MINI_AXI_COMMON_GEN_FLAGS,
             "module_name": "MatrixRvvCoreMiniAxi",
-        },
-        "matrix_rvv_core_mini_highmem_axi_cc_library": {
-            "verilog_file_path": "MatrixRvvCoreMiniHighmemAxi.sv",
-            "extra_outs": [
-                "VMatrixRvvCoreMiniHighmemAxi_parameters.h",
-                "MatrixRvvCoreMiniHighmemAxi.zip",
-            ],
-            "gen_flags": [
-                "--moduleName=MatrixRvvCoreMini",
-                "--itcmSizeKBytes=1024",
-                "--dtcmSizeKBytes=1024",
-            ] + MATRIX_RVV_CORE_MINI_AXI_COMMON_GEN_FLAGS,
-            "module_name": "MatrixRvvCoreMiniHighmemAxi",
         },
         "rvv_core_mini_verification_axi_cc_library": {
             "verilog_file_path": "RvvCoreMiniVerificationAxi.sv",

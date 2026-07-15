@@ -67,6 +67,16 @@ coralnpu_v2_binary(
 )
 
 coralnpu_v2_binary(
+    name = "matrix_lsu_load_za_sequence_dtc",
+    srcs = [
+        "matrix_lsu_load_za_sequence_dtc.cc",
+    ],
+    hdrs = [
+        "matrix_frontdoor_encoding.h",
+    ],
+)
+
+coralnpu_v2_binary(
     name = "matrix_lsu_load_zrf_sequence_dtc",
     srcs = [
         "matrix_lsu_load_zrf_sequence_dtc.cc",
@@ -116,6 +126,14 @@ filegroup(
     name = "matrix_lsu_load_za_ld1w_dtc_tests",
     srcs = [
         ":matrix_lsu_load_za_ld1w_dtc.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
+    name = "matrix_lsu_load_za_sequence_dtc_tests",
+    srcs = [
+        ":matrix_lsu_load_za_sequence_dtc.elf",
     ],
     visibility = ["//tests/cocotb:__pkg__"],
 )
