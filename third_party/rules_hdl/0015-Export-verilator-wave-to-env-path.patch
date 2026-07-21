@@ -1,0 +1,75 @@
+From 5d4b0d13f1adf8c8af3b0b34ed86db3f5fbded15 Mon Sep 17 00:00:00 2001
+From: Coral NPU Verification <noreply@example.com>
+Date: Sun, 14 Jun 2026 00:00:00 +0800
+Subject: [PATCH 15/15] Export Verilator wave to an environment-selected path
+
+Verilator waveform debug needs the same stable artifact path support as VCS.
+Allow Verilator cocotb tests to set
+VERILATOR_WAVE_EXPORT=/absolute/path/file.fst. After the simulator exits, copy
+the newest retained FST/VCD file to that path, creating parent directories
+first.
+
+The wrapper preserves the original test exit status. If the test passed but the
+requested wave export fails, the test fails so the missing artifact is visible.
+---
+ cocotb/cocotb_wrapper.py | 47 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+
+diff --git a/cocotb/cocotb_wrapper.py b/cocotb/cocotb_wrapper.py
+index ba79e9f..ae7525c 100644
+--- a/cocotb/cocotb_wrapper.py
++++ b/cocotb/cocotb_wrapper.py
+@@ -263,4 +263,51 @@ if __name__ == "__main__":
+                 print("VCS_FSDB_EXPORT is set, but no FSDB was found", file = sys.stderr)
+     if fsdb_export_failed and num_failed == 0:
+         num_failed = 1
++    wave_export_failed = False
++    if args.sim == "verilator":
++        import os
++
++        wave_export = os.environ.get("VERILATOR_WAVE_EXPORT")
++        if wave_export:
++            import glob
++            import shutil
++
++            wave_candidates = []
++            for root in [os.getcwd(), test_flags.get('build_dir', '')]:
++                if not root or not os.path.isdir(root):
++                    continue
++                for pattern in ("*.fst", "*.vcd", "*.fst.gz", "*.vcd.gz"):
++                    wave_candidates.extend(glob.glob(os.path.join(root, pattern)))
++
++            if wave_candidates:
++                wave_src = max(wave_candidates, key = os.path.getmtime)
++                wave_export_dir = os.path.dirname(wave_export)
++                try:
++                    if wave_export_dir:
++                        os.makedirs(wave_export_dir, exist_ok = True)
++                    shutil.copy2(wave_src, wave_export)
++                    print(
++                        "Exported Verilator wave: {} -> {}".format(
++                            wave_src,
++                            wave_export,
++                        )
++                    )
++                except OSError as exc:
++                    wave_export_failed = True
++                    print(
++                        "Failed to export Verilator wave: {} -> {}: {}".format(
++                            wave_src,
++                            wave_export,
++                            exc,
++                        ),
++                        file = sys.stderr,
++                    )
++            else:
++                wave_export_failed = True
++                print(
++                    "VERILATOR_WAVE_EXPORT is set, but no FST/VCD wave was found",
++                    file = sys.stderr,
++                )
++    if wave_export_failed and num_failed == 0:
++        num_failed = 1
+     sys.exit(num_failed)
+-- 
+2.50.0

@@ -1,0 +1,1393 @@
+
+./test_elf_file/matrix_instr_accum.elf：     文件格式 elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+       0:	b0205073          	csrrwi	zero,minstret,0
+       4:	b8205073          	csrrwi	zero,minstreth,0
+       8:	b0202573          	csrrs	a0,minstret,zero
+       c:	b82025f3          	csrrs	a1,minstreth,zero
+      10:	00018117          	auipc	sp,0x18
+      14:	ff010113          	addi	sp,sp,-16 # 18000 <__stack_end__>
+      18:	00010197          	auipc	gp,0x10
+      1c:	7e818193          	addi	gp,gp,2024 # 10800 <matrix_msrf_address_plan>
+      20:	00000213          	addi	tp,zero,0
+      24:	00000313          	addi	t1,zero,0
+      28:	00000393          	addi	t2,zero,0
+      2c:	00000413          	addi	s0,zero,0
+      30:	00000493          	addi	s1,zero,0
+      34:	00000593          	addi	a1,zero,0
+      38:	00000613          	addi	a2,zero,0
+      3c:	00000693          	addi	a3,zero,0
+      40:	00000713          	addi	a4,zero,0
+      44:	00000793          	addi	a5,zero,0
+      48:	00000813          	addi	a6,zero,0
+      4c:	00000893          	addi	a7,zero,0
+      50:	00000913          	addi	s2,zero,0
+      54:	00000993          	addi	s3,zero,0
+      58:	00000a13          	addi	s4,zero,0
+      5c:	00000a93          	addi	s5,zero,0
+      60:	00000b13          	addi	s6,zero,0
+      64:	00000b93          	addi	s7,zero,0
+      68:	00000c13          	addi	s8,zero,0
+      6c:	00000c93          	addi	s9,zero,0
+      70:	00000d13          	addi	s10,zero,0
+      74:	00000d93          	addi	s11,zero,0
+      78:	00000e13          	addi	t3,zero,0
+      7c:	00000e93          	addi	t4,zero,0
+      80:	00000f13          	addi	t5,zero,0
+      84:	00000f93          	addi	t6,zero,0
+      88:	03018513          	addi	a0,gp,48 # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+      8c:	00010597          	auipc	a1,0x10
+      90:	7e858593          	addi	a1,a1,2024 # 10874 <__bss_end>
+      94:	40c010ef          	jal	ra,14a0 <crt_section_clear>
+      98:	00001417          	auipc	s0,0x1
+      9c:	47840413          	addi	s0,s0,1144 # 1510 <__fini_array_end>
+      a0:	00001497          	auipc	s1,0x1
+      a4:	47048493          	addi	s1,s1,1136 # 1510 <__fini_array_end>
+      a8:	00947a63          	bgeu	s0,s1,bc <init_array_loop_end>
+
+000000ac <init_array_loop>:
+      ac:	00042283          	lw	t0,0(s0)
+      b0:	000280e7          	jalr	ra,0(t0)
+      b4:	00440413          	addi	s0,s0,4
+      b8:	fe946ae3          	bltu	s0,s1,ac <init_array_loop>
+
+000000bc <init_array_loop_end>:
+      bc:	00001297          	auipc	t0,0x1
+      c0:	31028293          	addi	t0,t0,784 # 13cc <coralnpu_exception_handler>
+      c4:	30529073          	csrrw	zero,mtvec,t0
+      c8:	000062b7          	lui	t0,0x6
+      cc:	60028293          	addi	t0,t0,1536 # 6600 <__fini_array_end+0x50f0>
+      d0:	3002a073          	csrrs	zero,mstatus,t0
+      d4:	00010297          	auipc	t0,0x10
+      d8:	75428293          	addi	t0,t0,1876 # 10828 <_ret>
+      dc:	0badd537          	lui	a0,0xbadd
+      e0:	00d50513          	addi	a0,a0,13 # badd00d <__stack_end__+0xbac500d>
+      e4:	00a2a023          	sw	a0,0(t0)
+      e8:	00000513          	addi	a0,zero,0
+      ec:	00000593          	addi	a1,zero,0
+      f0:	00000097          	auipc	ra,0x0
+      f4:	06408093          	addi	ra,ra,100 # 154 <main>
+      f8:	000080e7          	jalr	ra,0(ra)
+      fc:	00050913          	addi	s2,a0,0
+     100:	328010ef          	jal	ra,1428 <__cxa_finalize>
+     104:	00001417          	auipc	s0,0x1
+     108:	40c40413          	addi	s0,s0,1036 # 1510 <__fini_array_end>
+     10c:	00001497          	auipc	s1,0x1
+     110:	40448493          	addi	s1,s1,1028 # 1510 <__fini_array_end>
+     114:	00940a63          	beq	s0,s1,128 <fini_array_loop_end>
+
+00000118 <fini_array_loop>:
+     118:	ffc48493          	addi	s1,s1,-4
+     11c:	0004a283          	lw	t0,0(s1)
+     120:	000280e7          	jalr	ra,0(t0)
+     124:	fe941ae3          	bne	s0,s1,118 <fini_array_loop>
+
+00000128 <fini_array_loop_end>:
+     128:	00090513          	addi	a0,s2,0
+     12c:	00010297          	auipc	t0,0x10
+     130:	6fc28293          	addi	t0,t0,1788 # 10828 <_ret>
+     134:	00a2a023          	sw	a0,0(t0)
+     138:	00050663          	beq	a0,zero,144 <success>
+
+0000013c <failure>:
+     13c:	00100073          	ebreak
+     140:	0100006f          	jal	zero,150 <loop>
+
+00000144 <success>:
+     144:	b0202573          	csrrs	a0,minstret,zero
+     148:	b82025f3          	csrrs	a1,minstreth,zero
+     14c:	08000073          	.insn	4, 0x08000073
+
+00000150 <loop>:
+     150:	0000006f          	jal	zero,150 <loop>
+
+00000154 <main>:
+     154:	fb010113          	addi	sp,sp,-80
+     158:	04112623          	sw	ra,76(sp)
+     15c:	04812423          	sw	s0,72(sp)
+     160:	04912223          	sw	s1,68(sp)
+     164:	05212023          	sw	s2,64(sp)
+     168:	03312e23          	sw	s3,60(sp)
+     16c:	03412c23          	sw	s4,56(sp)
+     170:	03512a23          	sw	s5,52(sp)
+     174:	03612823          	sw	s6,48(sp)
+     178:	03712623          	sw	s7,44(sp)
+     17c:	00011797          	auipc	a5,0x11
+     180:	e8478793          	addi	a5,a5,-380 # 11000 <__heap_start+0x780>
+     184:	00010717          	auipc	a4,0x10
+     188:	e7c70713          	addi	a4,a4,-388 # 10000 <matrix_lhs_input>
+     18c:	80e7a023          	sw	a4,-2048(a5)
+     190:	a0018713          	addi	a4,gp,-1536 # 10200 <matrix_rhs_input>
+     194:	80e7a223          	sw	a4,-2044(a5)
+     198:	c0018713          	addi	a4,gp,-1024 # 10400 <matrix_output>
+     19c:	80e7a423          	sw	a4,-2040(a5)
+     1a0:	8007a623          	sw	zero,-2036(a5)
+     1a4:	8007a823          	sw	zero,-2032(a5)
+     1a8:	8007aa23          	sw	zero,-2028(a5)
+     1ac:	50000737          	lui	a4,0x50000
+     1b0:	80e7ac23          	sw	a4,-2024(a5)
+     1b4:	00078413          	addi	s0,a5,0
+     1b8:	5a5a0937          	lui	s2,0x5a5a0
+     1bc:	16700a13          	addi	s4,zero,359
+     1c0:	000019b7          	lui	s3,0x1
+     1c4:	20098993          	addi	s3,s3,512 # 1200 <MatrixRunSelectedAccumStepNoEbreak+0x998>
+     1c8:	00002b37          	lui	s6,0x2
+     1cc:	ccccdab7          	lui	s5,0xccccd
+     1d0:	ccda8a93          	addi	s5,s5,-819 # cccccccd <__ddr_bss_end__+0x4ccccccd>
+     1d4:	02400b93          	addi	s7,zero,36
+     1d8:	0040006f          	jal	zero,1dc <main+0x88>
+     1dc:	81c42783          	lw	a5,-2020(s0)
+     1e0:	81442703          	lw	a4,-2028(s0)
+     1e4:	0127e7b3          	or	a5,a5,s2
+     1e8:	fee79ae3          	bne	a5,a4,1dc <main+0x88>
+     1ec:	81c42483          	lw	s1,-2020(s0)
+     1f0:	80042a23          	sw	zero,-2028(s0)
+     1f4:	02048c63          	beq	s1,zero,22c <main+0xd8>
+     1f8:	fff48693          	addi	a3,s1,-1
+     1fc:	5cda6263          	bltu	s4,a3,7c0 <main+0x66c>
+     200:	0356b7b3          	mulhu	a5,a3,s5
+     204:	0037d793          	srli	a5,a5,0x3
+     208:	00178793          	addi	a5,a5,1
+     20c:	60fbe263          	bltu	s7,a5,810 <main+0x6bc>
+     210:	00279713          	slli	a4,a5,0x2
+     214:	00001617          	auipc	a2,0x1
+     218:	2fc60613          	addi	a2,a2,764 # 1510 <__fini_array_end>
+     21c:	00c70733          	add	a4,a4,a2
+     220:	00072703          	lw	a4,0(a4) # 50000000 <__extbss_end__+0x30000000>
+     224:	00c70733          	add	a4,a4,a2
+     228:	00070067          	jalr	zero,0(a4)
+     22c:	5fff07b7          	lui	a5,0x5fff0
+     230:	00f1ac23          	sw	a5,24(gp) # 10818 <matrix_accum_step_status>
+     234:	00100073          	ebreak
+     238:	00000513          	addi	a0,zero,0
+     23c:	04c12083          	lw	ra,76(sp)
+     240:	04812403          	lw	s0,72(sp)
+     244:	04412483          	lw	s1,68(sp)
+     248:	04012903          	lw	s2,64(sp)
+     24c:	03c12983          	lw	s3,60(sp)
+     250:	03812a03          	lw	s4,56(sp)
+     254:	03412a83          	lw	s5,52(sp)
+     258:	03012b03          	lw	s6,48(sp)
+     25c:	02c12b83          	lw	s7,44(sp)
+     260:	05010113          	addi	sp,sp,80
+     264:	00008067          	jalr	zero,0(ra)
+     268:	00000513          	addi	a0,zero,0
+     26c:	00c00593          	addi	a1,zero,12
+     270:	00100893          	addi	a7,zero,1
+     274:	00000613          	addi	a2,zero,0
+     278:	00000713          	addi	a4,zero,0
+     27c:	0356b333          	mulhu	t1,a3,s5
+     280:	00335313          	srli	t1,t1,0x3
+     284:	00231813          	slli	a6,t1,0x2
+     288:	00680833          	add	a6,a6,t1
+     28c:	00181813          	slli	a6,a6,0x1
+     290:	41068333          	sub	t1,a3,a6
+     294:	38051463          	bne	a0,zero,61c <main+0x4c8>
+     298:	00179693          	slli	a3,a5,0x1
+     29c:	00131713          	slli	a4,t1,0x1
+     2a0:	00670733          	add	a4,a4,t1
+     2a4:	00e686b3          	add	a3,a3,a4
+     2a8:	006787b3          	add	a5,a5,t1
+     2ac:	0077f613          	andi	a2,a5,7
+     2b0:	01168793          	addi	a5,a3,17
+     2b4:	01f7f793          	andi	a5,a5,31
+     2b8:	00979793          	slli	a5,a5,0x9
+     2bc:	01959593          	slli	a1,a1,0x19
+     2c0:	00b7e7b3          	or	a5,a5,a1
+     2c4:	00789893          	slli	a7,a7,0x7
+     2c8:	0117e7b3          	or	a5,a5,a7
+     2cc:	00e61713          	slli	a4,a2,0xe
+     2d0:	00e7e7b3          	or	a5,a5,a4
+     2d4:	01f6f693          	andi	a3,a3,31
+     2d8:	01469693          	slli	a3,a3,0x14
+     2dc:	00d7e7b3          	or	a5,a5,a3
+     2e0:	00335713          	srli	a4,t1,0x3
+     2e4:	00370713          	addi	a4,a4,3
+     2e8:	00c70733          	add	a4,a4,a2
+     2ec:	00777713          	andi	a4,a4,7
+     2f0:	01171713          	slli	a4,a4,0x11
+     2f4:	00e7e7b3          	or	a5,a5,a4
+     2f8:	02b7e793          	ori	a5,a5,43
+     2fc:	00048713          	addi	a4,s1,0
+     300:	4c80006f          	jal	zero,7c8 <main+0x674>
+     304:	00000513          	addi	a0,zero,0
+     308:	00e00593          	addi	a1,zero,14
+     30c:	00300893          	addi	a7,zero,3
+     310:	00000613          	addi	a2,zero,0
+     314:	00000713          	addi	a4,zero,0
+     318:	f65ff06f          	jal	zero,27c <main+0x128>
+     31c:	00000513          	addi	a0,zero,0
+     320:	00f00593          	addi	a1,zero,15
+     324:	00000893          	addi	a7,zero,0
+     328:	00000613          	addi	a2,zero,0
+     32c:	00000713          	addi	a4,zero,0
+     330:	f4dff06f          	jal	zero,27c <main+0x128>
+     334:	00000513          	addi	a0,zero,0
+     338:	01000593          	addi	a1,zero,16
+     33c:	00100893          	addi	a7,zero,1
+     340:	00000613          	addi	a2,zero,0
+     344:	00000713          	addi	a4,zero,0
+     348:	f35ff06f          	jal	zero,27c <main+0x128>
+     34c:	00000513          	addi	a0,zero,0
+     350:	01100593          	addi	a1,zero,17
+     354:	00200893          	addi	a7,zero,2
+     358:	00000613          	addi	a2,zero,0
+     35c:	00000713          	addi	a4,zero,0
+     360:	f1dff06f          	jal	zero,27c <main+0x128>
+     364:	00000513          	addi	a0,zero,0
+     368:	01200593          	addi	a1,zero,18
+     36c:	00300893          	addi	a7,zero,3
+     370:	00000613          	addi	a2,zero,0
+     374:	00000713          	addi	a4,zero,0
+     378:	f05ff06f          	jal	zero,27c <main+0x128>
+     37c:	00000513          	addi	a0,zero,0
+     380:	00300593          	addi	a1,zero,3
+     384:	00000893          	addi	a7,zero,0
+     388:	00000613          	addi	a2,zero,0
+     38c:	00000713          	addi	a4,zero,0
+     390:	eedff06f          	jal	zero,27c <main+0x128>
+     394:	00000513          	addi	a0,zero,0
+     398:	00400593          	addi	a1,zero,4
+     39c:	00100893          	addi	a7,zero,1
+     3a0:	00000613          	addi	a2,zero,0
+     3a4:	00000713          	addi	a4,zero,0
+     3a8:	ed5ff06f          	jal	zero,27c <main+0x128>
+     3ac:	00000513          	addi	a0,zero,0
+     3b0:	00500593          	addi	a1,zero,5
+     3b4:	00100893          	addi	a7,zero,1
+     3b8:	00000613          	addi	a2,zero,0
+     3bc:	00000713          	addi	a4,zero,0
+     3c0:	ebdff06f          	jal	zero,27c <main+0x128>
+     3c4:	00000513          	addi	a0,zero,0
+     3c8:	00600593          	addi	a1,zero,6
+     3cc:	00200893          	addi	a7,zero,2
+     3d0:	00000613          	addi	a2,zero,0
+     3d4:	00000713          	addi	a4,zero,0
+     3d8:	ea5ff06f          	jal	zero,27c <main+0x128>
+     3dc:	00000513          	addi	a0,zero,0
+     3e0:	00700593          	addi	a1,zero,7
+     3e4:	00300893          	addi	a7,zero,3
+     3e8:	00000613          	addi	a2,zero,0
+     3ec:	00000713          	addi	a4,zero,0
+     3f0:	e8dff06f          	jal	zero,27c <main+0x128>
+     3f4:	00000513          	addi	a0,zero,0
+     3f8:	00800593          	addi	a1,zero,8
+     3fc:	00000893          	addi	a7,zero,0
+     400:	00000613          	addi	a2,zero,0
+     404:	00000713          	addi	a4,zero,0
+     408:	e75ff06f          	jal	zero,27c <main+0x128>
+     40c:	00000513          	addi	a0,zero,0
+     410:	00900593          	addi	a1,zero,9
+     414:	00100893          	addi	a7,zero,1
+     418:	00000613          	addi	a2,zero,0
+     41c:	00000713          	addi	a4,zero,0
+     420:	e5dff06f          	jal	zero,27c <main+0x128>
+     424:	00000513          	addi	a0,zero,0
+     428:	00a00593          	addi	a1,zero,10
+     42c:	00200893          	addi	a7,zero,2
+     430:	00000613          	addi	a2,zero,0
+     434:	00000713          	addi	a4,zero,0
+     438:	e45ff06f          	jal	zero,27c <main+0x128>
+     43c:	00100513          	addi	a0,zero,1
+     440:	01d00593          	addi	a1,zero,29
+     444:	00000893          	addi	a7,zero,0
+     448:	00000613          	addi	a2,zero,0
+     44c:	00050713          	addi	a4,a0,0
+     450:	e2dff06f          	jal	zero,27c <main+0x128>
+     454:	00200513          	addi	a0,zero,2
+     458:	01e00593          	addi	a1,zero,30
+     45c:	00000893          	addi	a7,zero,0
+     460:	00100613          	addi	a2,zero,1
+     464:	00050713          	addi	a4,a0,0
+     468:	e15ff06f          	jal	zero,27c <main+0x128>
+     46c:	00100513          	addi	a0,zero,1
+     470:	01f00593          	addi	a1,zero,31
+     474:	00000893          	addi	a7,zero,0
+     478:	00200613          	addi	a2,zero,2
+     47c:	00300713          	addi	a4,zero,3
+     480:	dfdff06f          	jal	zero,27c <main+0x128>
+     484:	00100513          	addi	a0,zero,1
+     488:	02000593          	addi	a1,zero,32
+     48c:	00000893          	addi	a7,zero,0
+     490:	00300613          	addi	a2,zero,3
+     494:	00400713          	addi	a4,zero,4
+     498:	de5ff06f          	jal	zero,27c <main+0x128>
+     49c:	00200513          	addi	a0,zero,2
+     4a0:	02100593          	addi	a1,zero,33
+     4a4:	00000893          	addi	a7,zero,0
+     4a8:	00000613          	addi	a2,zero,0
+     4ac:	00500713          	addi	a4,zero,5
+     4b0:	dcdff06f          	jal	zero,27c <main+0x128>
+     4b4:	00200513          	addi	a0,zero,2
+     4b8:	02200593          	addi	a1,zero,34
+     4bc:	00000893          	addi	a7,zero,0
+     4c0:	00100613          	addi	a2,zero,1
+     4c4:	00600713          	addi	a4,zero,6
+     4c8:	db5ff06f          	jal	zero,27c <main+0x128>
+     4cc:	00300513          	addi	a0,zero,3
+     4d0:	02300593          	addi	a1,zero,35
+     4d4:	00000893          	addi	a7,zero,0
+     4d8:	00200613          	addi	a2,zero,2
+     4dc:	00100713          	addi	a4,zero,1
+     4e0:	d9dff06f          	jal	zero,27c <main+0x128>
+     4e4:	00400513          	addi	a0,zero,4
+     4e8:	02400593          	addi	a1,zero,36
+     4ec:	00000893          	addi	a7,zero,0
+     4f0:	00300613          	addi	a2,zero,3
+     4f4:	00200713          	addi	a4,zero,2
+     4f8:	d85ff06f          	jal	zero,27c <main+0x128>
+     4fc:	00100513          	addi	a0,zero,1
+     500:	02500593          	addi	a1,zero,37
+     504:	00000893          	addi	a7,zero,0
+     508:	00000613          	addi	a2,zero,0
+     50c:	00700713          	addi	a4,zero,7
+     510:	d6dff06f          	jal	zero,27c <main+0x128>
+     514:	00200513          	addi	a0,zero,2
+     518:	02600593          	addi	a1,zero,38
+     51c:	00000893          	addi	a7,zero,0
+     520:	00100613          	addi	a2,zero,1
+     524:	00000713          	addi	a4,zero,0
+     528:	d55ff06f          	jal	zero,27c <main+0x128>
+     52c:	00100513          	addi	a0,zero,1
+     530:	02700593          	addi	a1,zero,39
+     534:	00000893          	addi	a7,zero,0
+     538:	00200613          	addi	a2,zero,2
+     53c:	00060713          	addi	a4,a2,0
+     540:	d3dff06f          	jal	zero,27c <main+0x128>
+     544:	00200513          	addi	a0,zero,2
+     548:	02800593          	addi	a1,zero,40
+     54c:	00000893          	addi	a7,zero,0
+     550:	00300613          	addi	a2,zero,3
+     554:	00060713          	addi	a4,a2,0
+     558:	d25ff06f          	jal	zero,27c <main+0x128>
+     55c:	00300513          	addi	a0,zero,3
+     560:	02900593          	addi	a1,zero,41
+     564:	00000893          	addi	a7,zero,0
+     568:	00000613          	addi	a2,zero,0
+     56c:	00050713          	addi	a4,a0,0
+     570:	d0dff06f          	jal	zero,27c <main+0x128>
+     574:	00400513          	addi	a0,zero,4
+     578:	02a00593          	addi	a1,zero,42
+     57c:	00000893          	addi	a7,zero,0
+     580:	00100613          	addi	a2,zero,1
+     584:	00000713          	addi	a4,zero,0
+     588:	cf5ff06f          	jal	zero,27c <main+0x128>
+     58c:	00500513          	addi	a0,zero,5
+     590:	02b00593          	addi	a1,zero,43
+     594:	00000893          	addi	a7,zero,0
+     598:	00200613          	addi	a2,zero,2
+     59c:	00000713          	addi	a4,zero,0
+     5a0:	cddff06f          	jal	zero,27c <main+0x128>
+     5a4:	00600513          	addi	a0,zero,6
+     5a8:	02c00593          	addi	a1,zero,44
+     5ac:	00000893          	addi	a7,zero,0
+     5b0:	00300613          	addi	a2,zero,3
+     5b4:	00100713          	addi	a4,zero,1
+     5b8:	cc5ff06f          	jal	zero,27c <main+0x128>
+     5bc:	00300513          	addi	a0,zero,3
+     5c0:	02d00593          	addi	a1,zero,45
+     5c4:	00000893          	addi	a7,zero,0
+     5c8:	00000613          	addi	a2,zero,0
+     5cc:	00100713          	addi	a4,zero,1
+     5d0:	cadff06f          	jal	zero,27c <main+0x128>
+     5d4:	00400513          	addi	a0,zero,4
+     5d8:	02e00593          	addi	a1,zero,46
+     5dc:	00000893          	addi	a7,zero,0
+     5e0:	00100613          	addi	a2,zero,1
+     5e4:	00200713          	addi	a4,zero,2
+     5e8:	c95ff06f          	jal	zero,27c <main+0x128>
+     5ec:	00500513          	addi	a0,zero,5
+     5f0:	02f00593          	addi	a1,zero,47
+     5f4:	00000893          	addi	a7,zero,0
+     5f8:	00200613          	addi	a2,zero,2
+     5fc:	00100713          	addi	a4,zero,1
+     600:	c7dff06f          	jal	zero,27c <main+0x128>
+     604:	00600513          	addi	a0,zero,6
+     608:	03000593          	addi	a1,zero,48
+     60c:	00000893          	addi	a7,zero,0
+     610:	00300613          	addi	a2,zero,3
+     614:	00000713          	addi	a4,zero,0
+     618:	c65ff06f          	jal	zero,27c <main+0x128>
+     61c:	00500693          	addi	a3,zero,5
+     620:	04a6e663          	bltu	a3,a0,66c <main+0x518>
+     624:	02a00693          	addi	a3,zero,42
+     628:	00a6d6b3          	srl	a3,a3,a0
+     62c:	0016f693          	andi	a3,a3,1
+     630:	02068e63          	beq	a3,zero,66c <main+0x518>
+     634:	006787b3          	add	a5,a5,t1
+     638:	00179793          	slli	a5,a5,0x1
+     63c:	01e7f793          	andi	a5,a5,30
+     640:	01078693          	addi	a3,a5,16 # 5fff0010 <__extbss_end__+0x3fff0010>
+     644:	01e6f693          	andi	a3,a3,30
+     648:	00600813          	addi	a6,zero,6
+     64c:	16a86663          	bltu	a6,a0,7b8 <main+0x664>
+     650:	00251513          	slli	a0,a0,0x2
+     654:	00001817          	auipc	a6,0x1
+     658:	f5080813          	addi	a6,a6,-176 # 15a4 <__fini_array_end+0x94>
+     65c:	01050533          	add	a0,a0,a6
+     660:	00052503          	lw	a0,0(a0)
+     664:	01050533          	add	a0,a0,a6
+     668:	00050067          	jalr	zero,0(a0)
+     66c:	006787b3          	add	a5,a5,t1
+     670:	00279793          	slli	a5,a5,0x2
+     674:	01c7f793          	andi	a5,a5,28
+     678:	01078693          	addi	a3,a5,16
+     67c:	01c6f693          	andi	a3,a3,28
+     680:	fc9ff06f          	jal	zero,648 <main+0x4f4>
+     684:	01959593          	slli	a1,a1,0x19
+     688:	00e79793          	slli	a5,a5,0xe
+     68c:	00f5e7b3          	or	a5,a1,a5
+     690:	00d61613          	slli	a2,a2,0xd
+     694:	00c7e7b3          	or	a5,a5,a2
+     698:	00971713          	slli	a4,a4,0x9
+     69c:	00e7e7b3          	or	a5,a5,a4
+     6a0:	01469693          	slli	a3,a3,0x14
+     6a4:	00d7e7b3          	or	a5,a5,a3
+     6a8:	02b7e793          	ori	a5,a5,43
+     6ac:	00048713          	addi	a4,s1,0
+     6b0:	1180006f          	jal	zero,7c8 <main+0x674>
+     6b4:	0027d793          	srli	a5,a5,0x2
+     6b8:	00f79793          	slli	a5,a5,0xf
+     6bc:	01959593          	slli	a1,a1,0x19
+     6c0:	00b7e7b3          	or	a5,a5,a1
+     6c4:	00d61613          	slli	a2,a2,0xd
+     6c8:	00c7e7b3          	or	a5,a5,a2
+     6cc:	00971713          	slli	a4,a4,0x9
+     6d0:	00e7e7b3          	or	a5,a5,a4
+     6d4:	0026d713          	srli	a4,a3,0x2
+     6d8:	01571713          	slli	a4,a4,0x15
+     6dc:	00e7e7b3          	or	a5,a5,a4
+     6e0:	02b7e793          	ori	a5,a5,43
+     6e4:	fc9ff06f          	jal	zero,6ac <main+0x558>
+     6e8:	01959593          	slli	a1,a1,0x19
+     6ec:	00e79793          	slli	a5,a5,0xe
+     6f0:	00f5e7b3          	or	a5,a1,a5
+     6f4:	00d61613          	slli	a2,a2,0xd
+     6f8:	00c7e7b3          	or	a5,a5,a2
+     6fc:	00971713          	slli	a4,a4,0x9
+     700:	60077713          	andi	a4,a4,1536
+     704:	00e7e7b3          	or	a5,a5,a4
+     708:	01469693          	slli	a3,a3,0x14
+     70c:	00d7e7b3          	or	a5,a5,a3
+     710:	02b7e793          	ori	a5,a5,43
+     714:	f99ff06f          	jal	zero,6ac <main+0x558>
+     718:	0027d793          	srli	a5,a5,0x2
+     71c:	00f79793          	slli	a5,a5,0xf
+     720:	01959593          	slli	a1,a1,0x19
+     724:	00b7e7b3          	or	a5,a5,a1
+     728:	00d61613          	slli	a2,a2,0xd
+     72c:	00c7e7b3          	or	a5,a5,a2
+     730:	00971713          	slli	a4,a4,0x9
+     734:	60077713          	andi	a4,a4,1536
+     738:	00e7e7b3          	or	a5,a5,a4
+     73c:	0026d713          	srli	a4,a3,0x2
+     740:	01571713          	slli	a4,a4,0x15
+     744:	00e7e7b3          	or	a5,a5,a4
+     748:	02b7e793          	ori	a5,a5,43
+     74c:	f61ff06f          	jal	zero,6ac <main+0x558>
+     750:	01959593          	slli	a1,a1,0x19
+     754:	00e79793          	slli	a5,a5,0xe
+     758:	00f5e7b3          	or	a5,a1,a5
+     75c:	00d61613          	slli	a2,a2,0xd
+     760:	00c7e7b3          	or	a5,a5,a2
+     764:	00177713          	andi	a4,a4,1
+     768:	00c71713          	slli	a4,a4,0xc
+     76c:	00e7e7b3          	or	a5,a5,a4
+     770:	01469693          	slli	a3,a3,0x14
+     774:	00d7e7b3          	or	a5,a5,a3
+     778:	02b7e793          	ori	a5,a5,43
+     77c:	f31ff06f          	jal	zero,6ac <main+0x558>
+     780:	0027d793          	srli	a5,a5,0x2
+     784:	00f79793          	slli	a5,a5,0xf
+     788:	01959593          	slli	a1,a1,0x19
+     78c:	00b7e7b3          	or	a5,a5,a1
+     790:	00d61613          	slli	a2,a2,0xd
+     794:	00c7e7b3          	or	a5,a5,a2
+     798:	00177713          	andi	a4,a4,1
+     79c:	00c71713          	slli	a4,a4,0xc
+     7a0:	00e7e7b3          	or	a5,a5,a4
+     7a4:	0026d713          	srli	a4,a3,0x2
+     7a8:	01571713          	slli	a4,a4,0x15
+     7ac:	00e7e7b3          	or	a5,a5,a4
+     7b0:	02b7e793          	ori	a5,a5,43
+     7b4:	ef9ff06f          	jal	zero,6ac <main+0x558>
+     7b8:	00000793          	addi	a5,zero,0
+     7bc:	ef1ff06f          	jal	zero,6ac <main+0x558>
+     7c0:	00000713          	addi	a4,zero,0
+     7c4:	00000793          	addi	a5,zero,0
+     7c8:	00e12423          	sw	a4,8(sp)
+     7cc:	82f42023          	sw	a5,-2016(s0)
+     7d0:	04070663          	beq	a4,zero,81c <main+0x6c8>
+     7d4:	0134e7b3          	or	a5,s1,s3
+     7d8:	80f42c23          	sw	a5,-2024(s0)
+     7dc:	b800d073          	csrrwi	zero,mcycleh,1
+     7e0:	ff000513          	addi	a0,zero,-16
+     7e4:	b0051573          	csrrw	a0,mcycle,a0
+     7e8:	b8002773          	csrrs	a4,mcycleh,zero
+     7ec:	b00027f3          	csrrs	a5,mcycle,zero
+     7f0:	b80026f3          	csrrs	a3,mcycleh,zero
+     7f4:	fed71ae3          	bne	a4,a3,7e8 <main+0x694>
+     7f8:	82f42223          	sw	a5,-2012(s0)
+     7fc:	00048513          	addi	a0,s1,0
+     800:	068000ef          	jal	ra,868 <MatrixRunSelectedAccumStepNoEbreak>
+     804:	0164e4b3          	or	s1,s1,s6
+     808:	80942c23          	sw	s1,-2024(s0)
+     80c:	9d1ff06f          	jal	zero,1dc <main+0x88>
+     810:	00000713          	addi	a4,zero,0
+     814:	00000793          	addi	a5,zero,0
+     818:	fb1ff06f          	jal	zero,7c8 <main+0x674>
+     81c:	0804c4b3          	zext.h	s1,s1
+     820:	bad107b7          	lui	a5,0xbad10
+     824:	00f4e4b3          	or	s1,s1,a5
+     828:	0091ac23          	sw	s1,24(gp) # 10818 <matrix_accum_step_status>
+     82c:	00100073          	ebreak
+     830:	00100513          	addi	a0,zero,1
+     834:	a09ff06f          	jal	zero,23c <main+0xe8>
+     838:	00000513          	addi	a0,zero,0
+     83c:	00b00593          	addi	a1,zero,11
+     840:	00000893          	addi	a7,zero,0
+     844:	00000613          	addi	a2,zero,0
+     848:	00000713          	addi	a4,zero,0
+     84c:	a31ff06f          	jal	zero,27c <main+0x128>
+     850:	00000513          	addi	a0,zero,0
+     854:	00d00593          	addi	a1,zero,13
+     858:	00200893          	addi	a7,zero,2
+     85c:	00000613          	addi	a2,zero,0
+     860:	00000713          	addi	a4,zero,0
+     864:	a19ff06f          	jal	zero,27c <main+0x128>
+
+00000868 <MatrixRunSelectedAccumStepNoEbreak>:
+     868:	16800793          	addi	a5,zero,360
+     86c:	34a7eee3          	bltu	a5,a0,13c8 <MatrixRunSelectedAccumStepNoEbreak+0xb60>
+     870:	00251513          	slli	a0,a0,0x2
+     874:	00001717          	auipc	a4,0x1
+     878:	d4c70713          	addi	a4,a4,-692 # 15c0 <__fini_array_end+0xb0>
+     87c:	00e50533          	add	a0,a0,a4
+     880:	00052783          	lw	a5,0(a0)
+     884:	00e787b3          	add	a5,a5,a4
+     888:	00078067          	jalr	zero,0(a5) # bad10000 <__ddr_bss_end__+0x3ad10000>
+     88c:	1628662b          	smopa	0,1,4,2,19
+     890:	00008067          	jalr	zero,0(ra)
+     894:	165aac2b          	smopa	0,2,5,5,22
+     898:	00008067          	jalr	zero,0(ra)
+     89c:	168cf22b          	smopa	0,3,6,8,25
+     8a0:	00008067          	jalr	zero,0(ra)
+     8a4:	16bf382b          	smopa	0,4,7,11,28
+     8a8:	00008067          	jalr	zero,0(ra)
+     8ac:	16e17e2b          	smopa	0,5,0,14,31
+     8b0:	00008067          	jalr	zero,0(ra)
+     8b4:	1713842b          	smopa	0,6,1,17,2
+     8b8:	00008067          	jalr	zero,0(ra)
+     8bc:	1745ca2b          	smopa	0,7,2,20,5
+     8c0:	00008067          	jalr	zero,0(ra)
+     8c4:	1776102b          	smopa	0,0,3,23,8
+     8c8:	00008067          	jalr	zero,0(ra)
+     8cc:	17aa562b          	smopa	0,1,5,26,11
+     8d0:	00008067          	jalr	zero,0(ra)
+     8d4:	17dc9c2b          	smopa	0,2,6,29,14
+     8d8:	00008067          	jalr	zero,0(ra)
+     8dc:	184aaaab          	smops	1,2,5,4,21
+     8e0:	00008067          	jalr	zero,0(ra)
+     8e4:	187cf0ab          	smops	1,3,6,7,24
+     8e8:	00008067          	jalr	zero,0(ra)
+     8ec:	18af36ab          	smops	1,4,7,10,27
+     8f0:	00008067          	jalr	zero,0(ra)
+     8f4:	18d17cab          	smops	1,5,0,13,30
+     8f8:	00008067          	jalr	zero,0(ra)
+     8fc:	190382ab          	smops	1,6,1,16,1
+     900:	00008067          	jalr	zero,0(ra)
+     904:	1935c8ab          	smops	1,7,2,19,4
+     908:	00008067          	jalr	zero,0(ra)
+     90c:	19660eab          	smops	1,0,3,22,7
+     910:	00008067          	jalr	zero,0(ra)
+     914:	199854ab          	smops	1,1,4,25,10
+     918:	00008067          	jalr	zero,0(ra)
+     91c:	19cc9aab          	smops	1,2,6,28,13
+     920:	00008067          	jalr	zero,0(ra)
+     924:	19fee0ab          	smops	1,3,7,31,16
+     928:	00008067          	jalr	zero,0(ra)
+     92c:	1a6cef2b          	sumopa	2,3,6,6,23
+     930:	00008067          	jalr	zero,0(ra)
+     934:	1a9f352b          	sumopa	2,4,7,9,26
+     938:	00008067          	jalr	zero,0(ra)
+     93c:	1ac17b2b          	sumopa	2,5,0,12,29
+     940:	00008067          	jalr	zero,0(ra)
+     944:	1af3812b          	sumopa	2,6,1,15,0
+     948:	00008067          	jalr	zero,0(ra)
+     94c:	1b25c72b          	sumopa	2,7,2,18,3
+     950:	00008067          	jalr	zero,0(ra)
+     954:	1b560d2b          	sumopa	2,0,3,21,6
+     958:	00008067          	jalr	zero,0(ra)
+     95c:	1b88532b          	sumopa	2,1,4,24,9
+     960:	00008067          	jalr	zero,0(ra)
+     964:	1bba992b          	sumopa	2,2,5,27,12
+     968:	00008067          	jalr	zero,0(ra)
+     96c:	1beedf2b          	sumopa	2,3,7,30,15
+     970:	00008067          	jalr	zero,0(ra)
+     974:	1a11252b          	sumopa	2,4,0,1,18
+     978:	00008067          	jalr	zero,0(ra)
+     97c:	1c8f33ab          	sumops	3,4,7,8,25
+     980:	00008067          	jalr	zero,0(ra)
+     984:	1cb179ab          	sumops	3,5,0,11,28
+     988:	00008067          	jalr	zero,0(ra)
+     98c:	1ce3bfab          	sumops	3,6,1,14,31
+     990:	00008067          	jalr	zero,0(ra)
+     994:	1d15c5ab          	sumops	3,7,2,17,2
+     998:	00008067          	jalr	zero,0(ra)
+     99c:	1d460bab          	sumops	3,0,3,20,5
+     9a0:	00008067          	jalr	zero,0(ra)
+     9a4:	1d7851ab          	sumops	3,1,4,23,8
+     9a8:	00008067          	jalr	zero,0(ra)
+     9ac:	1daa97ab          	sumops	3,2,5,26,11
+     9b0:	00008067          	jalr	zero,0(ra)
+     9b4:	1ddcddab          	sumops	3,3,6,29,14
+     9b8:	00008067          	jalr	zero,0(ra)
+     9bc:	1c0123ab          	sumops	3,4,0,0,17
+     9c0:	00008067          	jalr	zero,0(ra)
+     9c4:	1c3369ab          	sumops	3,5,1,3,20
+     9c8:	00008067          	jalr	zero,0(ra)
+     9cc:	1ea1762b          	umopa	0,5,0,10,27
+     9d0:	00008067          	jalr	zero,0(ra)
+     9d4:	1ed3bc2b          	umopa	0,6,1,13,30
+     9d8:	00008067          	jalr	zero,0(ra)
+     9dc:	1f05c22b          	umopa	0,7,2,16,1
+     9e0:	00008067          	jalr	zero,0(ra)
+     9e4:	1f36082b          	umopa	0,0,3,19,4
+     9e8:	00008067          	jalr	zero,0(ra)
+     9ec:	1f684e2b          	umopa	0,1,4,22,7
+     9f0:	00008067          	jalr	zero,0(ra)
+     9f4:	1f9a942b          	umopa	0,2,5,25,10
+     9f8:	00008067          	jalr	zero,0(ra)
+     9fc:	1fccda2b          	umopa	0,3,6,28,13
+     a00:	00008067          	jalr	zero,0(ra)
+     a04:	1fff202b          	umopa	0,4,7,31,16
+     a08:	00008067          	jalr	zero,0(ra)
+     a0c:	1e23662b          	umopa	0,5,1,2,19
+     a10:	00008067          	jalr	zero,0(ra)
+     a14:	1e55ac2b          	umopa	0,6,2,5,22
+     a18:	00008067          	jalr	zero,0(ra)
+     a1c:	20c3baab          	umops	1,6,1,12,29
+     a20:	00008067          	jalr	zero,0(ra)
+     a24:	20f5c0ab          	umops	1,7,2,15,0
+     a28:	00008067          	jalr	zero,0(ra)
+     a2c:	212606ab          	umops	1,0,3,18,3
+     a30:	00008067          	jalr	zero,0(ra)
+     a34:	21584cab          	umops	1,1,4,21,6
+     a38:	00008067          	jalr	zero,0(ra)
+     a3c:	218a92ab          	umops	1,2,5,24,9
+     a40:	00008067          	jalr	zero,0(ra)
+     a44:	21bcd8ab          	umops	1,3,6,27,12
+     a48:	00008067          	jalr	zero,0(ra)
+     a4c:	21ef1eab          	umops	1,4,7,30,15
+     a50:	00008067          	jalr	zero,0(ra)
+     a54:	201164ab          	umops	1,5,0,1,18
+     a58:	00008067          	jalr	zero,0(ra)
+     a5c:	2045aaab          	umops	1,6,2,4,21
+     a60:	00008067          	jalr	zero,0(ra)
+     a64:	2077f0ab          	umops	1,7,3,7,24
+     a68:	00008067          	jalr	zero,0(ra)
+     a6c:	22e5ff2b          	usmopa	2,7,2,14,31
+     a70:	00008067          	jalr	zero,0(ra)
+     a74:	2316052b          	usmopa	2,0,3,17,2
+     a78:	00008067          	jalr	zero,0(ra)
+     a7c:	23484b2b          	usmopa	2,1,4,20,5
+     a80:	00008067          	jalr	zero,0(ra)
+     a84:	237a912b          	usmopa	2,2,5,23,8
+     a88:	00008067          	jalr	zero,0(ra)
+     a8c:	23acd72b          	usmopa	2,3,6,26,11
+     a90:	00008067          	jalr	zero,0(ra)
+     a94:	23df1d2b          	usmopa	2,4,7,29,14
+     a98:	00008067          	jalr	zero,0(ra)
+     a9c:	2201632b          	usmopa	2,5,0,0,17
+     aa0:	00008067          	jalr	zero,0(ra)
+     aa4:	2233a92b          	usmopa	2,6,1,3,20
+     aa8:	00008067          	jalr	zero,0(ra)
+     aac:	2267ef2b          	usmopa	2,7,3,6,23
+     ab0:	00008067          	jalr	zero,0(ra)
+     ab4:	2298352b          	usmopa	2,0,4,9,26
+     ab8:	00008067          	jalr	zero,0(ra)
+     abc:	250603ab          	usmops	3,0,3,16,1
+     ac0:	00008067          	jalr	zero,0(ra)
+     ac4:	253849ab          	usmops	3,1,4,19,4
+     ac8:	00008067          	jalr	zero,0(ra)
+     acc:	256a8fab          	usmops	3,2,5,22,7
+     ad0:	00008067          	jalr	zero,0(ra)
+     ad4:	259cd5ab          	usmops	3,3,6,25,10
+     ad8:	00008067          	jalr	zero,0(ra)
+     adc:	25cf1bab          	usmops	3,4,7,28,13
+     ae0:	00008067          	jalr	zero,0(ra)
+     ae4:	25f161ab          	usmops	3,5,0,31,16
+     ae8:	00008067          	jalr	zero,0(ra)
+     aec:	2423a7ab          	usmops	3,6,1,2,19
+     af0:	00008067          	jalr	zero,0(ra)
+     af4:	2455edab          	usmops	3,7,2,5,22
+     af8:	00008067          	jalr	zero,0(ra)
+     afc:	248833ab          	usmops	3,0,4,8,25
+     b00:	00008067          	jalr	zero,0(ra)
+     b04:	24ba79ab          	usmops	3,1,5,11,28
+     b08:	00008067          	jalr	zero,0(ra)
+     b0c:	0728462b          	fmopah	0,1,4,18,3
+     b10:	00008067          	jalr	zero,0(ra)
+     b14:	075a8c2b          	fmopah	0,2,5,21,6
+     b18:	00008067          	jalr	zero,0(ra)
+     b1c:	078cd22b          	fmopah	0,3,6,24,9
+     b20:	00008067          	jalr	zero,0(ra)
+     b24:	07bf182b          	fmopah	0,4,7,27,12
+     b28:	00008067          	jalr	zero,0(ra)
+     b2c:	07e15e2b          	fmopah	0,5,0,30,15
+     b30:	00008067          	jalr	zero,0(ra)
+     b34:	0613a42b          	fmopah	0,6,1,1,18
+     b38:	00008067          	jalr	zero,0(ra)
+     b3c:	0645ea2b          	fmopah	0,7,2,4,21
+     b40:	00008067          	jalr	zero,0(ra)
+     b44:	0676302b          	fmopah	0,0,3,7,24
+     b48:	00008067          	jalr	zero,0(ra)
+     b4c:	06aa762b          	fmopah	0,1,5,10,27
+     b50:	00008067          	jalr	zero,0(ra)
+     b54:	06dcbc2b          	fmopah	0,2,6,13,30
+     b58:	00008067          	jalr	zero,0(ra)
+     b5c:	094a8aab          	fmopas	1,2,5,20,5
+     b60:	00008067          	jalr	zero,0(ra)
+     b64:	097cd0ab          	fmopas	1,3,6,23,8
+     b68:	00008067          	jalr	zero,0(ra)
+     b6c:	09af16ab          	fmopas	1,4,7,26,11
+     b70:	00008067          	jalr	zero,0(ra)
+     b74:	09d15cab          	fmopas	1,5,0,29,14
+     b78:	00008067          	jalr	zero,0(ra)
+     b7c:	0803a2ab          	fmopas	1,6,1,0,17
+     b80:	00008067          	jalr	zero,0(ra)
+     b84:	0835e8ab          	fmopas	1,7,2,3,20
+     b88:	00008067          	jalr	zero,0(ra)
+     b8c:	08662eab          	fmopas	1,0,3,6,23
+     b90:	00008067          	jalr	zero,0(ra)
+     b94:	089874ab          	fmopas	1,1,4,9,26
+     b98:	00008067          	jalr	zero,0(ra)
+     b9c:	08ccbaab          	fmopas	1,2,6,12,29
+     ba0:	00008067          	jalr	zero,0(ra)
+     ba4:	08fec0ab          	fmopas	1,3,7,15,0
+     ba8:	00008067          	jalr	zero,0(ra)
+     bac:	0b6cceab          	fmopsh	1,3,6,22,7
+     bb0:	00008067          	jalr	zero,0(ra)
+     bb4:	0b9f14ab          	fmopsh	1,4,7,25,10
+     bb8:	00008067          	jalr	zero,0(ra)
+     bbc:	0bc15aab          	fmopsh	1,5,0,28,13
+     bc0:	00008067          	jalr	zero,0(ra)
+     bc4:	0bf3a0ab          	fmopsh	1,6,1,31,16
+     bc8:	00008067          	jalr	zero,0(ra)
+     bcc:	0a25e6ab          	fmopsh	1,7,2,2,19
+     bd0:	00008067          	jalr	zero,0(ra)
+     bd4:	0a562cab          	fmopsh	1,0,3,5,22
+     bd8:	00008067          	jalr	zero,0(ra)
+     bdc:	0a8872ab          	fmopsh	1,1,4,8,25
+     be0:	00008067          	jalr	zero,0(ra)
+     be4:	0abab8ab          	fmopsh	1,2,5,11,28
+     be8:	00008067          	jalr	zero,0(ra)
+     bec:	0aeefeab          	fmopsh	1,3,7,14,31
+     bf0:	00008067          	jalr	zero,0(ra)
+     bf4:	0b1104ab          	fmopsh	1,4,0,17,2
+     bf8:	00008067          	jalr	zero,0(ra)
+     bfc:	0d8f132b          	fmopss	2,4,7,24,9
+     c00:	00008067          	jalr	zero,0(ra)
+     c04:	0db1592b          	fmopss	2,5,0,27,12
+     c08:	00008067          	jalr	zero,0(ra)
+     c0c:	0de39f2b          	fmopss	2,6,1,30,15
+     c10:	00008067          	jalr	zero,0(ra)
+     c14:	0c15e52b          	fmopss	2,7,2,1,18
+     c18:	00008067          	jalr	zero,0(ra)
+     c1c:	0c462b2b          	fmopss	2,0,3,4,21
+     c20:	00008067          	jalr	zero,0(ra)
+     c24:	0c78712b          	fmopss	2,1,4,7,24
+     c28:	00008067          	jalr	zero,0(ra)
+     c2c:	0caab72b          	fmopss	2,2,5,10,27
+     c30:	00008067          	jalr	zero,0(ra)
+     c34:	0cdcfd2b          	fmopss	2,3,6,13,30
+     c38:	00008067          	jalr	zero,0(ra)
+     c3c:	0d01032b          	fmopss	2,4,0,16,1
+     c40:	00008067          	jalr	zero,0(ra)
+     c44:	0d33492b          	fmopss	2,5,1,19,4
+     c48:	00008067          	jalr	zero,0(ra)
+     c4c:	0fa157ab          	fmopa	3,5,0,26,11
+     c50:	00008067          	jalr	zero,0(ra)
+     c54:	0fd39dab          	fmopa	3,6,1,29,14
+     c58:	00008067          	jalr	zero,0(ra)
+     c5c:	0e05e3ab          	fmopa	3,7,2,0,17
+     c60:	00008067          	jalr	zero,0(ra)
+     c64:	0e3629ab          	fmopa	3,0,3,3,20
+     c68:	00008067          	jalr	zero,0(ra)
+     c6c:	0e686fab          	fmopa	3,1,4,6,23
+     c70:	00008067          	jalr	zero,0(ra)
+     c74:	0e9ab5ab          	fmopa	3,2,5,9,26
+     c78:	00008067          	jalr	zero,0(ra)
+     c7c:	0eccfbab          	fmopa	3,3,6,12,29
+     c80:	00008067          	jalr	zero,0(ra)
+     c84:	0eff01ab          	fmopa	3,4,7,15,0
+     c88:	00008067          	jalr	zero,0(ra)
+     c8c:	0f2347ab          	fmopa	3,5,1,18,3
+     c90:	00008067          	jalr	zero,0(ra)
+     c94:	0f558dab          	fmopa	3,6,2,21,6
+     c98:	00008067          	jalr	zero,0(ra)
+     c9c:	11c39a2b          	fmops	0,6,1,28,13
+     ca0:	00008067          	jalr	zero,0(ra)
+     ca4:	11f5e02b          	fmops	0,7,2,31,16
+     ca8:	00008067          	jalr	zero,0(ra)
+     cac:	1026262b          	fmops	0,0,3,2,19
+     cb0:	00008067          	jalr	zero,0(ra)
+     cb4:	10586c2b          	fmops	0,1,4,5,22
+     cb8:	00008067          	jalr	zero,0(ra)
+     cbc:	108ab22b          	fmops	0,2,5,8,25
+     cc0:	00008067          	jalr	zero,0(ra)
+     cc4:	10bcf82b          	fmops	0,3,6,11,28
+     cc8:	00008067          	jalr	zero,0(ra)
+     ccc:	10ef3e2b          	fmops	0,4,7,14,31
+     cd0:	00008067          	jalr	zero,0(ra)
+     cd4:	1111442b          	fmops	0,5,0,17,2
+     cd8:	00008067          	jalr	zero,0(ra)
+     cdc:	11458a2b          	fmops	0,6,2,20,5
+     ce0:	00008067          	jalr	zero,0(ra)
+     ce4:	1177d02b          	fmops	0,7,3,23,8
+     ce8:	00008067          	jalr	zero,0(ra)
+     cec:	13e5deab          	bfmopa	1,7,2,30,15
+     cf0:	00008067          	jalr	zero,0(ra)
+     cf4:	121624ab          	bfmopa	1,0,3,1,18
+     cf8:	00008067          	jalr	zero,0(ra)
+     cfc:	12486aab          	bfmopa	1,1,4,4,21
+     d00:	00008067          	jalr	zero,0(ra)
+     d04:	127ab0ab          	bfmopa	1,2,5,7,24
+     d08:	00008067          	jalr	zero,0(ra)
+     d0c:	12acf6ab          	bfmopa	1,3,6,10,27
+     d10:	00008067          	jalr	zero,0(ra)
+     d14:	12df3cab          	bfmopa	1,4,7,13,30
+     d18:	00008067          	jalr	zero,0(ra)
+     d1c:	130142ab          	bfmopa	1,5,0,16,1
+     d20:	00008067          	jalr	zero,0(ra)
+     d24:	133388ab          	bfmopa	1,6,1,19,4
+     d28:	00008067          	jalr	zero,0(ra)
+     d2c:	1367ceab          	bfmopa	1,7,3,22,7
+     d30:	00008067          	jalr	zero,0(ra)
+     d34:	139814ab          	bfmopa	1,0,4,25,10
+     d38:	00008067          	jalr	zero,0(ra)
+     d3c:	1406232b          	bfmops	2,0,3,0,17
+     d40:	00008067          	jalr	zero,0(ra)
+     d44:	1438692b          	bfmops	2,1,4,3,20
+     d48:	00008067          	jalr	zero,0(ra)
+     d4c:	146aaf2b          	bfmops	2,2,5,6,23
+     d50:	00008067          	jalr	zero,0(ra)
+     d54:	149cf52b          	bfmops	2,3,6,9,26
+     d58:	00008067          	jalr	zero,0(ra)
+     d5c:	14cf3b2b          	bfmops	2,4,7,12,29
+     d60:	00008067          	jalr	zero,0(ra)
+     d64:	14f1412b          	bfmops	2,5,0,15,0
+     d68:	00008067          	jalr	zero,0(ra)
+     d6c:	1523872b          	bfmops	2,6,1,18,3
+     d70:	00008067          	jalr	zero,0(ra)
+     d74:	1555cd2b          	bfmops	2,7,2,21,6
+     d78:	00008067          	jalr	zero,0(ra)
+     d7c:	1588132b          	bfmops	2,0,4,24,9
+     d80:	00008067          	jalr	zero,0(ra)
+     d84:	15ba592b          	bfmops	2,1,5,27,12
+     d88:	00008067          	jalr	zero,0(ra)
+     d8c:	3b20822b          	fdot.2	0,1,1,9
+     d90:	00008067          	jalr	zero,0(ra)
+     d94:	3b41022b          	fdot.2	0,1,2,10
+     d98:	00008067          	jalr	zero,0(ra)
+     d9c:	3b61822b          	fdot.2	0,1,3,11
+     da0:	00008067          	jalr	zero,0(ra)
+     da4:	3b82022b          	fdot.2	0,1,4,12
+     da8:	00008067          	jalr	zero,0(ra)
+     dac:	3ba2822b          	fdot.2	0,1,5,13
+     db0:	00008067          	jalr	zero,0(ra)
+     db4:	3bc3022b          	fdot.2	0,1,6,14
+     db8:	00008067          	jalr	zero,0(ra)
+     dbc:	3be3822b          	fdot.2	0,1,7,15
+     dc0:	00008067          	jalr	zero,0(ra)
+     dc4:	3a04022b          	fdot.2	0,1,8,0
+     dc8:	00008067          	jalr	zero,0(ra)
+     dcc:	3a24822b          	fdot.2	0,1,9,1
+     dd0:	00008067          	jalr	zero,0(ra)
+     dd4:	3a45022b          	fdot.2	0,1,10,2
+     dd8:	00008067          	jalr	zero,0(ra)
+     ddc:	3cc1242b          	fdot.4	1,2,2,6
+     de0:	00008067          	jalr	zero,0(ra)
+     de4:	3ce1a42b          	fdot.4	1,2,3,7
+     de8:	00008067          	jalr	zero,0(ra)
+     dec:	3c02242b          	fdot.4	1,2,4,0
+     df0:	00008067          	jalr	zero,0(ra)
+     df4:	3c22a42b          	fdot.4	1,2,5,1
+     df8:	00008067          	jalr	zero,0(ra)
+     dfc:	3c43242b          	fdot.4	1,2,6,2
+     e00:	00008067          	jalr	zero,0(ra)
+     e04:	3c63a42b          	fdot.4	1,2,7,3
+     e08:	00008067          	jalr	zero,0(ra)
+     e0c:	3c80242b          	fdot.4	1,2,0,4
+     e10:	00008067          	jalr	zero,0(ra)
+     e14:	3ca0a42b          	fdot.4	1,2,1,5
+     e18:	00008067          	jalr	zero,0(ra)
+     e1c:	3cc1242b          	fdot.4	1,2,2,6
+     e20:	00008067          	jalr	zero,0(ra)
+     e24:	3ce1a42b          	fdot.4	1,2,3,7
+     e28:	00008067          	jalr	zero,0(ra)
+     e2c:	3f61c62b          	fmla.2s	2,3,0,3,11
+     e30:	00008067          	jalr	zero,0(ra)
+     e34:	3f82462b          	fmla.2s	2,3,0,4,12
+     e38:	00008067          	jalr	zero,0(ra)
+     e3c:	3fa2c62b          	fmla.2s	2,3,0,5,13
+     e40:	00008067          	jalr	zero,0(ra)
+     e44:	3fc3462b          	fmla.2s	2,3,0,6,14
+     e48:	00008067          	jalr	zero,0(ra)
+     e4c:	3fe3c62b          	fmla.2s	2,3,0,7,15
+     e50:	00008067          	jalr	zero,0(ra)
+     e54:	3e04462b          	fmla.2s	2,3,0,8,0
+     e58:	00008067          	jalr	zero,0(ra)
+     e5c:	3e24c62b          	fmla.2s	2,3,0,9,1
+     e60:	00008067          	jalr	zero,0(ra)
+     e64:	3e45462b          	fmla.2s	2,3,0,10,2
+     e68:	00008067          	jalr	zero,0(ra)
+     e6c:	3e65c62b          	fmla.2s	2,3,0,11,3
+     e70:	00008067          	jalr	zero,0(ra)
+     e74:	3e86462b          	fmla.2s	2,3,0,12,4
+     e78:	00008067          	jalr	zero,0(ra)
+     e7c:	4182682b          	fmla.2sh	3,4,0,4,12
+     e80:	00008067          	jalr	zero,0(ra)
+     e84:	41a2e82b          	fmla.2sh	3,4,0,5,13
+     e88:	00008067          	jalr	zero,0(ra)
+     e8c:	41c3682b          	fmla.2sh	3,4,0,6,14
+     e90:	00008067          	jalr	zero,0(ra)
+     e94:	41e3e82b          	fmla.2sh	3,4,0,7,15
+     e98:	00008067          	jalr	zero,0(ra)
+     e9c:	4004682b          	fmla.2sh	3,4,0,8,0
+     ea0:	00008067          	jalr	zero,0(ra)
+     ea4:	4024e82b          	fmla.2sh	3,4,0,9,1
+     ea8:	00008067          	jalr	zero,0(ra)
+     eac:	4045682b          	fmla.2sh	3,4,0,10,2
+     eb0:	00008067          	jalr	zero,0(ra)
+     eb4:	4065e82b          	fmla.2sh	3,4,0,11,3
+     eb8:	00008067          	jalr	zero,0(ra)
+     ebc:	4086682b          	fmla.2sh	3,4,0,12,4
+     ec0:	00008067          	jalr	zero,0(ra)
+     ec4:	40a6e82b          	fmla.2sh	3,4,0,13,5
+     ec8:	00008067          	jalr	zero,0(ra)
+     ecc:	42228a2b          	fmla.4s	0,5,0,5,1
+     ed0:	00008067          	jalr	zero,0(ra)
+     ed4:	42430a2b          	fmla.4s	0,5,0,6,2
+     ed8:	00008067          	jalr	zero,0(ra)
+     edc:	42638a2b          	fmla.4s	0,5,0,7,3
+     ee0:	00008067          	jalr	zero,0(ra)
+     ee4:	42800a2b          	fmla.4s	0,5,0,0,4
+     ee8:	00008067          	jalr	zero,0(ra)
+     eec:	42a08a2b          	fmla.4s	0,5,0,1,5
+     ef0:	00008067          	jalr	zero,0(ra)
+     ef4:	42c10a2b          	fmla.4s	0,5,0,2,6
+     ef8:	00008067          	jalr	zero,0(ra)
+     efc:	42e18a2b          	fmla.4s	0,5,0,3,7
+     f00:	00008067          	jalr	zero,0(ra)
+     f04:	42020a2b          	fmla.4s	0,5,0,4,0
+     f08:	00008067          	jalr	zero,0(ra)
+     f0c:	42228a2b          	fmla.4s	0,5,0,5,1
+     f10:	00008067          	jalr	zero,0(ra)
+     f14:	42430a2b          	fmla.4s	0,5,0,6,2
+     f18:	00008067          	jalr	zero,0(ra)
+     f1c:	44432c2b          	fmla.4sh	1,6,0,6,2
+     f20:	00008067          	jalr	zero,0(ra)
+     f24:	4463ac2b          	fmla.4sh	1,6,0,7,3
+     f28:	00008067          	jalr	zero,0(ra)
+     f2c:	44802c2b          	fmla.4sh	1,6,0,0,4
+     f30:	00008067          	jalr	zero,0(ra)
+     f34:	44a0ac2b          	fmla.4sh	1,6,0,1,5
+     f38:	00008067          	jalr	zero,0(ra)
+     f3c:	44c12c2b          	fmla.4sh	1,6,0,2,6
+     f40:	00008067          	jalr	zero,0(ra)
+     f44:	44e1ac2b          	fmla.4sh	1,6,0,3,7
+     f48:	00008067          	jalr	zero,0(ra)
+     f4c:	44022c2b          	fmla.4sh	1,6,0,4,0
+     f50:	00008067          	jalr	zero,0(ra)
+     f54:	4422ac2b          	fmla.4sh	1,6,0,5,1
+     f58:	00008067          	jalr	zero,0(ra)
+     f5c:	44432c2b          	fmla.4sh	1,6,0,6,2
+     f60:	00008067          	jalr	zero,0(ra)
+     f64:	4463ac2b          	fmla.4sh	1,6,0,7,3
+     f68:	00008067          	jalr	zero,0(ra)
+     f6c:	47e3c22b          	fmlal.2d	2,1,0,7,15
+     f70:	00008067          	jalr	zero,0(ra)
+     f74:	4604422b          	fmlal.2d	2,1,0,8,0
+     f78:	00008067          	jalr	zero,0(ra)
+     f7c:	4624c22b          	fmlal.2d	2,1,0,9,1
+     f80:	00008067          	jalr	zero,0(ra)
+     f84:	4645422b          	fmlal.2d	2,1,0,10,2
+     f88:	00008067          	jalr	zero,0(ra)
+     f8c:	4665c22b          	fmlal.2d	2,1,0,11,3
+     f90:	00008067          	jalr	zero,0(ra)
+     f94:	4686422b          	fmlal.2d	2,1,0,12,4
+     f98:	00008067          	jalr	zero,0(ra)
+     f9c:	46a6c22b          	fmlal.2d	2,1,0,13,5
+     fa0:	00008067          	jalr	zero,0(ra)
+     fa4:	46c7422b          	fmlal.2d	2,1,0,14,6
+     fa8:	00008067          	jalr	zero,0(ra)
+     fac:	46e7c22b          	fmlal.2d	2,1,0,15,7
+     fb0:	00008067          	jalr	zero,0(ra)
+     fb4:	4700422b          	fmlal.2d	2,1,0,0,8
+     fb8:	00008067          	jalr	zero,0(ra)
+     fbc:	4880642b          	fmlal.4d	3,2,0,0,4
+     fc0:	00008067          	jalr	zero,0(ra)
+     fc4:	48a0e42b          	fmlal.4d	3,2,0,1,5
+     fc8:	00008067          	jalr	zero,0(ra)
+     fcc:	48c1642b          	fmlal.4d	3,2,0,2,6
+     fd0:	00008067          	jalr	zero,0(ra)
+     fd4:	48e1e42b          	fmlal.4d	3,2,0,3,7
+     fd8:	00008067          	jalr	zero,0(ra)
+     fdc:	4802642b          	fmlal.4d	3,2,0,4,0
+     fe0:	00008067          	jalr	zero,0(ra)
+     fe4:	4822e42b          	fmlal.4d	3,2,0,5,1
+     fe8:	00008067          	jalr	zero,0(ra)
+     fec:	4843642b          	fmlal.4d	3,2,0,6,2
+     ff0:	00008067          	jalr	zero,0(ra)
+     ff4:	4863e42b          	fmlal.4d	3,2,0,7,3
+     ff8:	00008067          	jalr	zero,0(ra)
+     ffc:	4880642b          	fmlal.4d	3,2,0,0,4
+    1000:	00008067          	jalr	zero,0(ra)
+    1004:	48a0e42b          	fmlal.4d	3,2,0,1,5
+    1008:	00008067          	jalr	zero,0(ra)
+    100c:	4a248e2b          	sdot.2	0,7,9,1
+    1010:	00008067          	jalr	zero,0(ra)
+    1014:	4a450e2b          	sdot.2	0,7,10,2
+    1018:	00008067          	jalr	zero,0(ra)
+    101c:	4a658e2b          	sdot.2	0,7,11,3
+    1020:	00008067          	jalr	zero,0(ra)
+    1024:	4a860e2b          	sdot.2	0,7,12,4
+    1028:	00008067          	jalr	zero,0(ra)
+    102c:	4aa68e2b          	sdot.2	0,7,13,5
+    1030:	00008067          	jalr	zero,0(ra)
+    1034:	4ac70e2b          	sdot.2	0,7,14,6
+    1038:	00008067          	jalr	zero,0(ra)
+    103c:	4ae78e2b          	sdot.2	0,7,15,7
+    1040:	00008067          	jalr	zero,0(ra)
+    1044:	4b000e2b          	sdot.2	0,7,0,8
+    1048:	00008067          	jalr	zero,0(ra)
+    104c:	4b208e2b          	sdot.2	0,7,1,9
+    1050:	00008067          	jalr	zero,0(ra)
+    1054:	4b410e2b          	sdot.2	0,7,2,10
+    1058:	00008067          	jalr	zero,0(ra)
+    105c:	4cc1202b          	sdot.4	1,0,2,6
+    1060:	00008067          	jalr	zero,0(ra)
+    1064:	4ce1a02b          	sdot.4	1,0,3,7
+    1068:	00008067          	jalr	zero,0(ra)
+    106c:	4c02202b          	sdot.4	1,0,4,0
+    1070:	00008067          	jalr	zero,0(ra)
+    1074:	4c22a02b          	sdot.4	1,0,5,1
+    1078:	00008067          	jalr	zero,0(ra)
+    107c:	4c43202b          	sdot.4	1,0,6,2
+    1080:	00008067          	jalr	zero,0(ra)
+    1084:	4c63a02b          	sdot.4	1,0,7,3
+    1088:	00008067          	jalr	zero,0(ra)
+    108c:	4c80202b          	sdot.4	1,0,0,4
+    1090:	00008067          	jalr	zero,0(ra)
+    1094:	4ca0a02b          	sdot.4	1,0,1,5
+    1098:	00008067          	jalr	zero,0(ra)
+    109c:	4cc1202b          	sdot.4	1,0,2,6
+    10a0:	00008067          	jalr	zero,0(ra)
+    10a4:	4ce1a02b          	sdot.4	1,0,3,7
+    10a8:	00008067          	jalr	zero,0(ra)
+    10ac:	4e65c42b          	udot.2	2,2,11,3
+    10b0:	00008067          	jalr	zero,0(ra)
+    10b4:	4e86442b          	udot.2	2,2,12,4
+    10b8:	00008067          	jalr	zero,0(ra)
+    10bc:	4ea6c42b          	udot.2	2,2,13,5
+    10c0:	00008067          	jalr	zero,0(ra)
+    10c4:	4ec7442b          	udot.2	2,2,14,6
+    10c8:	00008067          	jalr	zero,0(ra)
+    10cc:	4ee7c42b          	udot.2	2,2,15,7
+    10d0:	00008067          	jalr	zero,0(ra)
+    10d4:	4f00442b          	udot.2	2,2,0,8
+    10d8:	00008067          	jalr	zero,0(ra)
+    10dc:	4f20c42b          	udot.2	2,2,1,9
+    10e0:	00008067          	jalr	zero,0(ra)
+    10e4:	4f41442b          	udot.2	2,2,2,10
+    10e8:	00008067          	jalr	zero,0(ra)
+    10ec:	4f61c42b          	udot.2	2,2,3,11
+    10f0:	00008067          	jalr	zero,0(ra)
+    10f4:	4f82442b          	udot.2	2,2,4,12
+    10f8:	00008067          	jalr	zero,0(ra)
+    10fc:	5002662b          	udot.4	3,3,4,0
+    1100:	00008067          	jalr	zero,0(ra)
+    1104:	5022e62b          	udot.4	3,3,5,1
+    1108:	00008067          	jalr	zero,0(ra)
+    110c:	5043662b          	udot.4	3,3,6,2
+    1110:	00008067          	jalr	zero,0(ra)
+    1114:	5063e62b          	udot.4	3,3,7,3
+    1118:	00008067          	jalr	zero,0(ra)
+    111c:	5080662b          	udot.4	3,3,0,4
+    1120:	00008067          	jalr	zero,0(ra)
+    1124:	50a0e62b          	udot.4	3,3,1,5
+    1128:	00008067          	jalr	zero,0(ra)
+    112c:	50c1662b          	udot.4	3,3,2,6
+    1130:	00008067          	jalr	zero,0(ra)
+    1134:	50e1e62b          	udot.4	3,3,3,7
+    1138:	00008067          	jalr	zero,0(ra)
+    113c:	5002662b          	udot.4	3,3,4,0
+    1140:	00008067          	jalr	zero,0(ra)
+    1144:	5022e62b          	udot.4	3,3,5,1
+    1148:	00008067          	jalr	zero,0(ra)
+    114c:	52a6862b          	smlal.2	0,3,13,5
+    1150:	00008067          	jalr	zero,0(ra)
+    1154:	52c7062b          	smlal.2	0,3,14,6
+    1158:	00008067          	jalr	zero,0(ra)
+    115c:	52e7862b          	smlal.2	0,3,15,7
+    1160:	00008067          	jalr	zero,0(ra)
+    1164:	5300062b          	smlal.2	0,3,0,8
+    1168:	00008067          	jalr	zero,0(ra)
+    116c:	5320862b          	smlal.2	0,3,1,9
+    1170:	00008067          	jalr	zero,0(ra)
+    1174:	5341062b          	smlal.2	0,3,2,10
+    1178:	00008067          	jalr	zero,0(ra)
+    117c:	5361862b          	smlal.2	0,3,3,11
+    1180:	00008067          	jalr	zero,0(ra)
+    1184:	5382062b          	smlal.2	0,3,4,12
+    1188:	00008067          	jalr	zero,0(ra)
+    118c:	53a2862b          	smlal.2	0,3,5,13
+    1190:	00008067          	jalr	zero,0(ra)
+    1194:	53c3062b          	smlal.2	0,3,6,14
+    1198:	00008067          	jalr	zero,0(ra)
+    119c:	5443202b          	smlal.4	1,0,6,2
+    11a0:	00008067          	jalr	zero,0(ra)
+    11a4:	5463a02b          	smlal.4	1,0,7,3
+    11a8:	00008067          	jalr	zero,0(ra)
+    11ac:	5480202b          	smlal.4	1,0,0,4
+    11b0:	00008067          	jalr	zero,0(ra)
+    11b4:	54a0a02b          	smlal.4	1,0,1,5
+    11b8:	00008067          	jalr	zero,0(ra)
+    11bc:	54c1202b          	smlal.4	1,0,2,6
+    11c0:	00008067          	jalr	zero,0(ra)
+    11c4:	54e1a02b          	smlal.4	1,0,3,7
+    11c8:	00008067          	jalr	zero,0(ra)
+    11cc:	5402202b          	smlal.4	1,0,4,0
+    11d0:	00008067          	jalr	zero,0(ra)
+    11d4:	5422a02b          	smlal.4	1,0,5,1
+    11d8:	00008067          	jalr	zero,0(ra)
+    11dc:	5443202b          	smlal.4	1,0,6,2
+    11e0:	00008067          	jalr	zero,0(ra)
+    11e4:	5463a02b          	smlal.4	1,0,7,3
+    11e8:	00008067          	jalr	zero,0(ra)
+    11ec:	56e7c02b          	smlall.2	2,0,0,15,7
+    11f0:	00008067          	jalr	zero,0(ra)
+    11f4:	5700402b          	smlall.2	2,0,0,0,8
+    11f8:	00008067          	jalr	zero,0(ra)
+    11fc:	5720c02b          	smlall.2	2,0,0,1,9
+    1200:	00008067          	jalr	zero,0(ra)
+    1204:	5741402b          	smlall.2	2,0,0,2,10
+    1208:	00008067          	jalr	zero,0(ra)
+    120c:	5761c02b          	smlall.2	2,0,0,3,11
+    1210:	00008067          	jalr	zero,0(ra)
+    1214:	5782402b          	smlall.2	2,0,0,4,12
+    1218:	00008067          	jalr	zero,0(ra)
+    121c:	57a2c02b          	smlall.2	2,0,0,5,13
+    1220:	00008067          	jalr	zero,0(ra)
+    1224:	57c3402b          	smlall.2	2,0,0,6,14
+    1228:	00008067          	jalr	zero,0(ra)
+    122c:	57e3c02b          	smlall.2	2,0,0,7,15
+    1230:	00008067          	jalr	zero,0(ra)
+    1234:	5604402b          	smlall.2	2,0,0,8,0
+    1238:	00008067          	jalr	zero,0(ra)
+    123c:	5880702b          	smlall.4	3,0,1,0,4
+    1240:	00008067          	jalr	zero,0(ra)
+    1244:	58a0f02b          	smlall.4	3,0,1,1,5
+    1248:	00008067          	jalr	zero,0(ra)
+    124c:	58c1702b          	smlall.4	3,0,1,2,6
+    1250:	00008067          	jalr	zero,0(ra)
+    1254:	58e1f02b          	smlall.4	3,0,1,3,7
+    1258:	00008067          	jalr	zero,0(ra)
+    125c:	5802702b          	smlall.4	3,0,1,4,0
+    1260:	00008067          	jalr	zero,0(ra)
+    1264:	5822f02b          	smlall.4	3,0,1,5,1
+    1268:	00008067          	jalr	zero,0(ra)
+    126c:	5843702b          	smlall.4	3,0,1,6,2
+    1270:	00008067          	jalr	zero,0(ra)
+    1274:	5863f02b          	smlall.4	3,0,1,7,3
+    1278:	00008067          	jalr	zero,0(ra)
+    127c:	5880702b          	smlall.4	3,0,1,0,4
+    1280:	00008067          	jalr	zero,0(ra)
+    1284:	58a0f02b          	smlall.4	3,0,1,1,5
+    1288:	00008067          	jalr	zero,0(ra)
+    128c:	5b20822b          	umlal.2	0,1,1,9
+    1290:	00008067          	jalr	zero,0(ra)
+    1294:	5b41022b          	umlal.2	0,1,2,10
+    1298:	00008067          	jalr	zero,0(ra)
+    129c:	5b61822b          	umlal.2	0,1,3,11
+    12a0:	00008067          	jalr	zero,0(ra)
+    12a4:	5b82022b          	umlal.2	0,1,4,12
+    12a8:	00008067          	jalr	zero,0(ra)
+    12ac:	5ba2822b          	umlal.2	0,1,5,13
+    12b0:	00008067          	jalr	zero,0(ra)
+    12b4:	5bc3022b          	umlal.2	0,1,6,14
+    12b8:	00008067          	jalr	zero,0(ra)
+    12bc:	5be3822b          	umlal.2	0,1,7,15
+    12c0:	00008067          	jalr	zero,0(ra)
+    12c4:	5a04022b          	umlal.2	0,1,8,0
+    12c8:	00008067          	jalr	zero,0(ra)
+    12cc:	5a24822b          	umlal.2	0,1,9,1
+    12d0:	00008067          	jalr	zero,0(ra)
+    12d4:	5a45022b          	umlal.2	0,1,10,2
+    12d8:	00008067          	jalr	zero,0(ra)
+    12dc:	5cc1242b          	umlal.4	1,2,2,6
+    12e0:	00008067          	jalr	zero,0(ra)
+    12e4:	5ce1a42b          	umlal.4	1,2,3,7
+    12e8:	00008067          	jalr	zero,0(ra)
+    12ec:	5c02242b          	umlal.4	1,2,4,0
+    12f0:	00008067          	jalr	zero,0(ra)
+    12f4:	5c22a42b          	umlal.4	1,2,5,1
+    12f8:	00008067          	jalr	zero,0(ra)
+    12fc:	5c43242b          	umlal.4	1,2,6,2
+    1300:	00008067          	jalr	zero,0(ra)
+    1304:	5c63a42b          	umlal.4	1,2,7,3
+    1308:	00008067          	jalr	zero,0(ra)
+    130c:	5c80242b          	umlal.4	1,2,0,4
+    1310:	00008067          	jalr	zero,0(ra)
+    1314:	5ca0a42b          	umlal.4	1,2,1,5
+    1318:	00008067          	jalr	zero,0(ra)
+    131c:	5cc1242b          	umlal.4	1,2,2,6
+    1320:	00008067          	jalr	zero,0(ra)
+    1324:	5ce1a42b          	umlal.4	1,2,3,7
+    1328:	00008067          	jalr	zero,0(ra)
+    132c:	5f61d02b          	umlall.2	2,0,1,3,11
+    1330:	00008067          	jalr	zero,0(ra)
+    1334:	5f82502b          	umlall.2	2,0,1,4,12
+    1338:	00008067          	jalr	zero,0(ra)
+    133c:	5fa2d02b          	umlall.2	2,0,1,5,13
+    1340:	00008067          	jalr	zero,0(ra)
+    1344:	5fc3502b          	umlall.2	2,0,1,6,14
+    1348:	00008067          	jalr	zero,0(ra)
+    134c:	5fe3d02b          	umlall.2	2,0,1,7,15
+    1350:	00008067          	jalr	zero,0(ra)
+    1354:	5e04502b          	umlall.2	2,0,1,8,0
+    1358:	00008067          	jalr	zero,0(ra)
+    135c:	5e24d02b          	umlall.2	2,0,1,9,1
+    1360:	00008067          	jalr	zero,0(ra)
+    1364:	5e45502b          	umlall.2	2,0,1,10,2
+    1368:	00008067          	jalr	zero,0(ra)
+    136c:	5e65d02b          	umlall.2	2,0,1,11,3
+    1370:	00008067          	jalr	zero,0(ra)
+    1374:	5e86502b          	umlall.2	2,0,1,12,4
+    1378:	00008067          	jalr	zero,0(ra)
+    137c:	6002602b          	umlall.4	3,0,0,4,0
+    1380:	00008067          	jalr	zero,0(ra)
+    1384:	6022e02b          	umlall.4	3,0,0,5,1
+    1388:	00008067          	jalr	zero,0(ra)
+    138c:	6043602b          	umlall.4	3,0,0,6,2
+    1390:	00008067          	jalr	zero,0(ra)
+    1394:	6063e02b          	umlall.4	3,0,0,7,3
+    1398:	00008067          	jalr	zero,0(ra)
+    139c:	6080602b          	umlall.4	3,0,0,0,4
+    13a0:	00008067          	jalr	zero,0(ra)
+    13a4:	60a0e02b          	umlall.4	3,0,0,1,5
+    13a8:	00008067          	jalr	zero,0(ra)
+    13ac:	60c1602b          	umlall.4	3,0,0,2,6
+    13b0:	00008067          	jalr	zero,0(ra)
+    13b4:	60e1e02b          	umlall.4	3,0,0,3,7
+    13b8:	00008067          	jalr	zero,0(ra)
+    13bc:	6002602b          	umlall.4	3,0,0,4,0
+    13c0:	00008067          	jalr	zero,0(ra)
+    13c4:	6022e02b          	umlall.4	3,0,0,5,1
+    13c8:	00008067          	jalr	zero,0(ra)
+
+000013cc <coralnpu_exception_handler>:
+    13cc:	00100073          	ebreak
+    13d0:	0000006f          	jal	zero,13d0 <coralnpu_exception_handler+0x4>
+
+000013d4 <__cxa_guard_acquire>:
+    13d4:	00054503          	lbu	a0,0(a0)
+    13d8:	00153513          	sltiu	a0,a0,1
+    13dc:	00008067          	jalr	zero,0(ra)
+
+000013e0 <__cxa_guard_release>:
+    13e0:	00100793          	addi	a5,zero,1
+    13e4:	00f50023          	sb	a5,0(a0)
+    13e8:	00008067          	jalr	zero,0(ra)
+
+000013ec <__cxa_guard_abort>:
+    13ec:	00008067          	jalr	zero,0(ra)
+
+000013f0 <__cxa_atexit>:
+    13f0:	0301a783          	lw	a5,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    13f4:	00700713          	addi	a4,zero,7
+    13f8:	02f74463          	blt	a4,a5,1420 <__cxa_atexit+0x30>
+    13fc:	00379693          	slli	a3,a5,0x3
+    1400:	03418713          	addi	a4,gp,52 # 10834 <_ZN10__cxxabiv1L14atexit_entriesE>
+    1404:	00d70733          	add	a4,a4,a3
+    1408:	00a72023          	sw	a0,0(a4)
+    140c:	00b72223          	sw	a1,4(a4)
+    1410:	00178793          	addi	a5,a5,1
+    1414:	02f1a823          	sw	a5,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    1418:	00000513          	addi	a0,zero,0
+    141c:	00008067          	jalr	zero,0(ra)
+    1420:	fff00513          	addi	a0,zero,-1
+    1424:	00008067          	jalr	zero,0(ra)
+
+00001428 <__cxa_finalize>:
+    1428:	ff010113          	addi	sp,sp,-16
+    142c:	00112623          	sw	ra,12(sp)
+    1430:	00912223          	sw	s1,4(sp)
+    1434:	0301a783          	lw	a5,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    1438:	fff78493          	addi	s1,a5,-1
+    143c:	0404c463          	blt	s1,zero,1484 <__cxa_finalize+0x5c>
+    1440:	00812423          	sw	s0,8(sp)
+    1444:	01212023          	sw	s2,0(sp)
+    1448:	00379793          	slli	a5,a5,0x3
+    144c:	03418413          	addi	s0,gp,52 # 10834 <_ZN10__cxxabiv1L14atexit_entriesE>
+    1450:	00f40433          	add	s0,s0,a5
+    1454:	fff00913          	addi	s2,zero,-1
+    1458:	0100006f          	jal	zero,1468 <__cxa_finalize+0x40>
+    145c:	fff48493          	addi	s1,s1,-1
+    1460:	ff840413          	addi	s0,s0,-8
+    1464:	01248c63          	beq	s1,s2,147c <__cxa_finalize+0x54>
+    1468:	ff842783          	lw	a5,-8(s0)
+    146c:	fe0788e3          	beq	a5,zero,145c <__cxa_finalize+0x34>
+    1470:	ffc42503          	lw	a0,-4(s0)
+    1474:	000780e7          	jalr	ra,0(a5)
+    1478:	fe5ff06f          	jal	zero,145c <__cxa_finalize+0x34>
+    147c:	00812403          	lw	s0,8(sp)
+    1480:	00012903          	lw	s2,0(sp)
+    1484:	0201a823          	sw	zero,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    1488:	00c12083          	lw	ra,12(sp)
+    148c:	00412483          	lw	s1,4(sp)
+    1490:	01010113          	addi	sp,sp,16
+    1494:	00008067          	jalr	zero,0(ra)
+
+00001498 <__cxa_pure_virtual>:
+    1498:	00100073          	ebreak
+    149c:	00008067          	jalr	zero,0(ra)
+
+Disassembly of section .crt:
+
+000014a0 <crt_section_clear>:
+    14a0:	02b57063          	bgeu	a0,a1,14c0 <crt_section_clear+0x20>
+    14a4:	00b562b3          	or	t0,a0,a1
+    14a8:	0032f293          	andi	t0,t0,3
+    14ac:	00029e63          	bne	t0,zero,14c8 <crt_section_clear+0x28>
+    14b0:	00052023          	sw	zero,0(a0)
+    14b4:	00450513          	addi	a0,a0,4
+    14b8:	feb56ce3          	bltu	a0,a1,14b0 <crt_section_clear+0x10>
+    14bc:	00008067          	jalr	zero,0(ra)
+    14c0:	00b51463          	bne	a0,a1,14c8 <crt_section_clear+0x28>
+    14c4:	00008067          	jalr	zero,0(ra)
+    14c8:	00100073          	ebreak
+
+000014cc <crt_section_copy>:
+    14cc:	02b57c63          	bgeu	a0,a1,1504 <crt_section_copy+0x38>
+    14d0:	00b562b3          	or	t0,a0,a1
+    14d4:	00c2e2b3          	or	t0,t0,a2
+    14d8:	0032f293          	andi	t0,t0,3
+    14dc:	02029863          	bne	t0,zero,150c <crt_section_copy+0x40>
+    14e0:	40c502b3          	sub	t0,a0,a2
+    14e4:	40a58333          	sub	t1,a1,a0
+    14e8:	0262e263          	bltu	t0,t1,150c <crt_section_copy+0x40>
+    14ec:	00062283          	lw	t0,0(a2)
+    14f0:	00460613          	addi	a2,a2,4
+    14f4:	00552023          	sw	t0,0(a0)
+    14f8:	00450513          	addi	a0,a0,4
+    14fc:	feb568e3          	bltu	a0,a1,14ec <crt_section_copy+0x20>
+    1500:	00008067          	jalr	zero,0(ra)
+    1504:	00b51463          	bne	a0,a1,150c <crt_section_copy+0x40>
+    1508:	00008067          	jalr	zero,0(ra)
+    150c:	00100073          	ebreak

@@ -1,0 +1,51 @@
+bazel-*
+.bazelrc.user
+# Robot
+log.html
+report.html
+robot_output.xml
+# VCS generated things
+novas.fsdb
+ucli.key
+internal
+*vcst*
+novas*
+*csrc*
+# Build artifacts for UVM
+tests/uvm/rtl
+tests/uvm/sim_work
+tests/uvm/vc_hdrs.h
+# python
+__pycache__
+# downloaded bitstreams
+fpga/bitstreams
+# Codex GitHub upload exclusions (2026-07-21)
+.codex/
+.agents/
+*.pyc
+
+# Temporary backups used while flattening nested Git repositories for upload.
+**/.git.codex-upload-backup/
+**/.git.codex-upload-backup-file
+
+# GitHub single-file limit / duplicated package archive.
+fpga/my_onestep_to_fpga/phine_vu9p.zip
+
+# Local generated simulation/cache outputs.
+scratch/xsim.dir/
+scratch/*.log
+scratch/*.pb
+hdl/verilog/rvv/sve/rvv_backend_tb/coverage/
+tests/cocotb/**/__pycache__/
+
+# Common FPGA/Bazel generated outputs.
+.Xil/
+**/.Xil/
+bazel-*/
+.bazel_output_user_root/
+*.jou
+*.wdb
+*.vcd
+*.fst
+*.saif
+*.dcp

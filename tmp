@@ -1,0 +1,79 @@
+========== MATRIX_STEP_ID=37 ==========
+Computing main repo mapping: 
+WARNING: Streamed test output requested. All tests will be run locally, without sharding, one at a time
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured).
+========== MATRIX_STEP_ID=38 ==========
+========== MATRIX_STEP_ID=39 ==========
+Computing main repo mapping: 
+WARNING: Streamed test output requested. All tests will be run locally, without sharding, one at a time
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --test_env has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 19549 targets configured).
+========== MATRIX_STEP_ID=40 ==========
+========== MATRIX_STEP_ID=41 ==========
+Computing main repo mapping: 
+WARNING: Streamed test output requested. All tests will be run locally, without sharding, one at a time
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --test_env has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+========== MATRIX_STEP_ID=42 ==========
+Computing main repo mapping: 
+WARNING: Streamed test output requested. All tests will be run locally, without sharding, one at a time
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --test_env has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+
+========== MATRIX_STEP_ID=43 ==========
+Computing main repo mapping: 
+========== MATRIX_STEP_ID=44 ==========
+Computing main repo mapping: 
+========== MATRIX_STEP_ID=45 ==========
+Computing main repo mapping: 
+WARNING: Streamed test output requested. All tests will be run locally, without sharding, one at a time
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --test_env has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+
+========== MATRIX_STEP_ID=46 ==========
+Computing main repo mapping: 
+WARNING: Streamed test output requested. All tests will be run locally, without sharding, one at a time
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --test_env has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+Analyzing: target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tests/cocotb:matrix_ml_ops_cocotb_test_core_mini_matrix_instr_step_smoke (0 packages loaded, 19549 targets configured).
+========== MATRIX_STEP_ID=37 ==========
+========== MATRIX_STEP_ID=38 ==========
+========== MATRIX_STEP_ID=39 ==========
+========== MATRIX_STEP_ID=40 ==========
+========== MATRIX_STEP_ID=41 ==========
+========== MATRIX_STEP_ID=42 ==========
+========== MATRIX_STEP_ID=43 ==========
+========== MATRIX_STEP_ID=44 ==========
+========== MATRIX_STEP_ID=45 ==========
+========== MATRIX_STEP_ID=46 ==========
+========== MATRIX_STEP_ID=47 ==========
+========== MATRIX_STEP_ID=48 ==========
+========== MATRIX_STEP_ID=49 ==========
+========== MATRIX_STEP_ID=50 ==========
+========== MATRIX_STEP_ID=51 ==========
+========== MATRIX_STEP_ID=52 ==========
+========== MATRIX_STEP_ID=53 ==========
+========== MATRIX_STEP_ID=54 ==========
+========== MATRIX_STEP_ID=55 ==========
+========== MATRIX_STEP_ID=56 ==========

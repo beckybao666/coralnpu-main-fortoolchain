@@ -1,0 +1,877 @@
+--  (c) Copyright 2016 Xilinx, Inc. All rights reserved.
+-- 
+--  This file contains confidential and proprietary information
+--  of Xilinx, Inc. and is protected under U.S. and
+--  international copyright and other intellectual property
+--  laws.
+-- 
+--  DISCLAIMER
+--  This disclaimer is not a license and does not grant any
+--  rights to the materials distributed herewith. Except as
+--  otherwise provided in a valid license issued to you by
+--  Xilinx, and to the maximum extent permitted by applicable
+--  law: (1) THESE MATERIALS ARE MADE AVAILABLE "AS IS" AND
+--  WITH ALL FAULTS, AND XILINX HEREBY DISCLAIMS ALL WARRANTIES
+--  AND CONDITIONS, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING
+--  BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, NON-
+--  INFRINGEMENT, OR FITNESS FOR ANY PARTICULAR PURPOSE; and
+--  (2) Xilinx shall not be liable (whether in contract or tort,
+--  including negligence, or under any other theory of
+--  liability) for any loss or damage of any kind or nature
+--  related to, arising under or in connection with these
+--  materials, including for any direct, or any indirect,
+--  special, incidental, or consequential loss or damage
+--  (including loss of data, profits, goodwill, or any type of
+--  loss or damage suffered as a result of any action brought
+--  by a third party) even if such damage or loss was
+--  reasonably foreseeable or Xilinx had been advised of the
+--  possibility of the same.
+-- 
+--  CRITICAL APPLICATIONS
+--  Xilinx products are not designed or intended to be fail-
+--  safe, or for use in any application requiring fail-safe
+--  performance, such as life-support or safety devices or
+--  systems, Class III medical devices, nuclear facilities,
+--  applications related to the deployment of airbags, or any
+--  other applications that could lead to death, personal
+--  injury, or severe property or environmental damage
+--  (individually and collectively, "Critical
+--  Applications"). Customer assumes the sole risk and
+--  liability of any use of Xilinx products in Critical
+--  Applications, subject only to applicable laws and
+--  regulations governing limitations on product liability.
+-- 
+--  THIS COPYRIGHT NOTICE AND DISCLAIMER MUST BE RETAINED AS
+--  PART OF THIS FILE AT ALL TIMES.
+-- 
+------------------------------------------------------------------------
+--  ASCII Pinout File
+-- 
+--  Device   : xcsu150psbvg784
+--  Date     : 1/6/2026 21:57:28
+--  Revision : 1.3
+--  Status   : Production
+-- 
+--  Production package specifications are released coincident
+--  with production release of a particular device.
+-- 
+------------------------------------------------------------------------
+--  Modification History
+--  | Date    : 1/28/2025
+--  | Revision: 0.1
+--  | Status  : Evaluation Only
+--  | Details : Pkg file with freeze bump
+------------------------------------------------------------------------
+--  | Date    : 3/19/2025
+--  | Revision: 0.2
+--  | Status  : Evaluation Only
+--  | Details : With HW label change
+------------------------------------------------------------------------
+--  | Date    : 4/23/2025
+--  | Revision: 1.0
+--  | Status  : Engineering Sample
+--  | Details : Released to Engineering_Sample with FDR pinmap
+------------------------------------------------------------------------
+--  | Date    : 5/10/2025
+--  | Revision: 1.1
+--  | Status  : Engineering Sample
+--  | Details : With updated HW labels
+------------------------------------------------------------------------
+--  | Date    : 7/7/2025
+--  | Revision: 1.2
+--  | Status  : Engineering Sample
+--  | Details : Updated H/W labels for 16 HDGC nets
+------------------------------------------------------------------------
+--  | Date    : 1/6/2026
+--  | Revision: 1.3
+--  | Status  : Production
+--  | Details : Moved to Production
+------------------------------------------------------------------------
+                                                                                                
+Pin   Pin Name                            Memory Byte Group  Bank  I/O Type  Super Logic Region 
+F16   CCLK_0                              NA                 0     CONFIG    NA                 
+F17   D00_MOSI_DOUT_0                     NA                 0     CONFIG    NA                 
+G15   D01_DIN_0                           NA                 0     CONFIG    NA                 
+D17   D02_CS_B_0                          NA                 0     CONFIG    NA                 
+E16   D03_READY_0                         NA                 0     CONFIG    NA                 
+B17   DONE_0                              NA                 0     CONFIG    NA                 
+M14   DXN                                 NA                 NA    NA        NA                 
+N14   DXP                                 NA                 NA    NA        NA                 
+G14   INIT_B_0                            NA                 0     CONFIG    NA                 
+B15   M0_0                                NA                 0     CONFIG    NA                 
+B14   M1_0                                NA                 0     CONFIG    NA                 
+B16   M2_0                                NA                 0     CONFIG    NA                 
+E17   POR_OVERRIDE                        NA                 NA    NA        NA                 
+C15   PROGRAM_B_0                         NA                 0     CONFIG    NA                 
+C16   PUDC_B                              NA                 0     CONFIG    NA                 
+C17   RDWR_FCS_B_0                        NA                 0     CONFIG    NA                 
+G17   TCK_0                               NA                 0     CONFIG    NA                 
+D16   TDI_0                               NA                 0     CONFIG    NA                 
+E15   TDO_0                               NA                 0     CONFIG    NA                 
+G16   TMS_0                               NA                 0     CONFIG    NA                 
+N13   VN                                  NA                 NA    NA        NA                 
+M13   VP                                  NA                 NA    NA        NA                 
+P13   VREFN                               NA                 NA    NA        NA                 
+P14   VREFP                               NA                 NA    NA        NA                 
+A25   IO_L24N_T3U_N11_46                  3U                 46    HP        NA                 
+B25   IO_L24P_T3U_N10_46                  3U                 46    HP        NA                 
+A27   IO_L23N_T3U_N9_46                   3U                 46    HP        NA                 
+B26   IO_L23P_T3U_N8_46                   3U                 46    HP        NA                 
+D25   IO_L22N_T3U_N7_DBC_46               3U                 46    HP        NA                 
+E25   IO_L22P_T3U_N6_DBC_46               3U                 46    HP        NA                 
+B28   IO_L21N_T3L_N5_46                   3L                 46    HP        NA                 
+B27   IO_L21P_T3L_N4_46                   3L                 46    HP        NA                 
+C28   IO_L20N_T3L_N3_46                   3L                 46    HP        NA                 
+D28   IO_L20P_T3L_N2_46                   3L                 46    HP        NA                 
+C27   IO_L19N_T3L_N1_DBC_46               3L                 46    HP        NA                 
+C26   IO_L19P_T3L_N0_DBC_46               3L                 46    HP        NA                 
+D26   IO_T3U_N12_46                       3U                 46    HP        NA                 
+G24   IO_T2U_N12_46                       2U                 46    HP        NA                 
+F25   IO_L18N_T2U_N11_46                  2U                 46    HP        NA                 
+F24   IO_L18P_T2U_N10_46                  2U                 46    HP        NA                 
+E27   IO_L17N_T2U_N9_46                   2U                 46    HP        NA                 
+E26   IO_L17P_T2U_N8_46                   2U                 46    HP        NA                 
+H24   IO_L16N_T2U_N7_QBC_46               2U                 46    HP        NA                 
+H23   IO_L16P_T2U_N6_QBC_46               2U                 46    HP        NA                 
+E28   IO_L15N_T2L_N5_46                   2L                 46    HP        NA                 
+F27   IO_L15P_T2L_N4_46                   2L                 46    HP        NA                 
+G26   IO_L14N_T2L_N3_GC_46                2L                 46    HP        NA                 
+G25   IO_L14P_T2L_N2_GC_46                2L                 46    HP        NA                 
+G28   IO_L13N_T2L_N1_GC_QBC_46            2L                 46    HP        NA                 
+G27   IO_L13P_T2L_N0_GC_QBC_46            2L                 46    HP        NA                 
+H27   IO_L12N_T1U_N11_GC_46               1U                 46    HP        NA                 
+H26   IO_L12P_T1U_N10_GC_46               1U                 46    HP        NA                 
+J24   IO_L11N_T1U_N9_GC_46                1U                 46    HP        NA                 
+J23   IO_L11P_T1U_N8_GC_46                1U                 46    HP        NA                 
+H28   IO_L10N_T1U_N7_QBC_46               1U                 46    HP        NA                 
+J28   IO_L10P_T1U_N6_QBC_46               1U                 46    HP        NA                 
+J26   IO_L9N_T1L_N5_46                    1L                 46    HP        NA                 
+J25   IO_L9P_T1L_N4_46                    1L                 46    HP        NA                 
+L27   IO_L8N_T1L_N3_46                    1L                 46    HP        NA                 
+M27   IO_L8P_T1L_N2_46                    1L                 46    HP        NA                 
+K23   IO_L7N_T1L_N1_QBC_46                1L                 46    HP        NA                 
+L23   IO_L7P_T1L_N0_QBC_46                1L                 46    HP        NA                 
+K27   IO_T1U_N12_46                       1U                 46    HP        NA                 
+K28   IO_T0U_N12_VRP_46                   0U                 46    HP        NA                 
+N27   IO_L6N_T0U_N11_46                   0U                 46    HP        NA                 
+N26   IO_L6P_T0U_N10_46                   0U                 46    HP        NA                 
+K26   IO_L5N_T0U_N9_46                    0U                 46    HP        NA                 
+K25   IO_L5P_T0U_N8_46                    0U                 46    HP        NA                 
+M26   IO_L4N_T0U_N7_DBC_46                0U                 46    HP        NA                 
+M25   IO_L4P_T0U_N6_DBC_46                0U                 46    HP        NA                 
+M28   IO_L3N_T0L_N5_46                    0L                 46    HP        NA                 
+N28   IO_L3P_T0L_N4_46                    0L                 46    HP        NA                 
+M24   IO_L2N_T0L_N3_46                    0L                 46    HP        NA                 
+N24   IO_L2P_T0L_N2_46                    0L                 46    HP        NA                 
+L25   IO_L1N_T0L_N1_DBC_46                0L                 46    HP        NA                 
+L24   IO_L1P_T0L_N0_DBC_46                0L                 46    HP        NA                 
+J22   VREF_46                             NA                 46    HP        NA                 
+R26   IO_L24N_T3U_N11_45                  3U                 45    HP        NA                 
+P26   IO_L24P_T3U_N10_45                  3U                 45    HP        NA                 
+P24   IO_L23N_T3U_N9_45                   3U                 45    HP        NA                 
+P23   IO_L23P_T3U_N8_45                   3U                 45    HP        NA                 
+R28   IO_L22N_T3U_N7_DBC_45               3U                 45    HP        NA                 
+P28   IO_L22P_T3U_N6_DBC_45               3U                 45    HP        NA                 
+R25   IO_L21N_T3L_N5_45                   3L                 45    HP        NA                 
+P25   IO_L21P_T3L_N4_45                   3L                 45    HP        NA                 
+U28   IO_L20N_T3L_N3_45                   3L                 45    HP        NA                 
+U27   IO_L20P_T3L_N2_45                   3L                 45    HP        NA                 
+W28   IO_L19N_T3L_N1_DBC_45               3L                 45    HP        NA                 
+V28   IO_L19P_T3L_N0_DBC_45               3L                 45    HP        NA                 
+R27   IO_T3U_N12_45                       3U                 45    HP        NA                 
+T27   IO_T2U_N12_45                       2U                 45    HP        NA                 
+V27   IO_L18N_T2U_N11_45                  2U                 45    HP        NA                 
+U26   IO_L18P_T2U_N10_45                  2U                 45    HP        NA                 
+T25   IO_L17N_T2U_N9_45                   2U                 45    HP        NA                 
+T24   IO_L17P_T2U_N8_45                   2U                 45    HP        NA                 
+U25   IO_L16N_T2U_N7_QBC_45               2U                 45    HP        NA                 
+U24   IO_L16P_T2U_N6_QBC_45               2U                 45    HP        NA                 
+T23   IO_L15N_T2L_N5_45                   2L                 45    HP        NA                 
+R23   IO_L15P_T2L_N4_45                   2L                 45    HP        NA                 
+W26   IO_L14N_T2L_N3_GC_45                2L                 45    HP        NA                 
+V26   IO_L14P_T2L_N2_GC_45                2L                 45    HP        NA                 
+W24   IO_L13N_T2L_N1_GC_QBC_45            2L                 45    HP        NA                 
+V24   IO_L13P_T2L_N0_GC_QBC_45            2L                 45    HP        NA                 
+Y25   IO_L12N_T1U_N11_GC_45               1U                 45    HP        NA                 
+W25   IO_L12P_T1U_N10_GC_45               1U                 45    HP        NA                 
+AA27  IO_L11N_T1U_N9_GC_45                1U                 45    HP        NA                 
+Y26   IO_L11P_T1U_N8_GC_45                1U                 45    HP        NA                 
+Y28   IO_L10N_T1U_N7_QBC_45               1U                 45    HP        NA                 
+Y27   IO_L10P_T1U_N6_QBC_45               1U                 45    HP        NA                 
+AB27  IO_L9N_T1L_N5_45                    1L                 45    HP        NA                 
+AB26  IO_L9P_T1L_N4_45                    1L                 45    HP        NA                 
+AB25  IO_L8N_T1L_N3_45                    1L                 45    HP        NA                 
+AA25  IO_L8P_T1L_N2_45                    1L                 45    HP        NA                 
+AC28  IO_L7N_T1L_N1_QBC_45                1L                 45    HP        NA                 
+AB28  IO_L7P_T1L_N0_QBC_45                1L                 45    HP        NA                 
+AC26  IO_T1U_N12_45                       1U                 45    HP        NA                 
+AD26  IO_T0U_N12_VRP_45                   0U                 45    HP        NA                 
+AE28  IO_L6N_T0U_N11_45                   0U                 45    HP        NA                 
+AE27  IO_L6P_T0U_N10_45                   0U                 45    HP        NA                 
+AD28  IO_L5N_T0U_N9_45                    0U                 45    HP        NA                 
+AC27  IO_L5P_T0U_N8_45                    0U                 45    HP        NA                 
+AH27  IO_L4N_T0U_N7_DBC_45                0U                 45    HP        NA                 
+AG26  IO_L4P_T0U_N6_DBC_45                0U                 45    HP        NA                 
+AF27  IO_L3N_T0L_N5_45                    0L                 45    HP        NA                 
+AE26  IO_L3P_T0L_N4_45                    0L                 45    HP        NA                 
+AH26  IO_L2N_T0L_N3_45                    0L                 45    HP        NA                 
+AH25  IO_L2P_T0L_N2_45                    0L                 45    HP        NA                 
+AG28  IO_L1N_T0L_N1_DBC_45                0L                 45    HP        NA                 
+AG27  IO_L1P_T0L_N0_DBC_45                0L                 45    HP        NA                 
+P22   VREF_45                             NA                 45    HP        NA                 
+AD25  IO_L42N_42                          NA                 42    HD        NA                 
+AC24  IO_L42P_42                          NA                 42    HD        NA                 
+AE24  IO_L41N_42                          NA                 42    HD        NA                 
+AD24  IO_L41P_42                          NA                 42    HD        NA                 
+AF25  IO_L40N_42                          NA                 42    HD        NA                 
+AF24  IO_L40P_42                          NA                 42    HD        NA                 
+AE23  IO_L39N_42                          NA                 42    HD        NA                 
+AD23  IO_L39P_42                          NA                 42    HD        NA                 
+AG24  IO_L38N_42                          NA                 42    HD        NA                 
+Y23   IO_L31N_42                          NA                 42    HD        NA                 
+AF23  IO_L38P_42                          NA                 42    HD        NA                 
+W23   IO_L31P_42                          NA                 42    HD        NA                 
+AC22  IO_L37N_42                          NA                 42    HD        NA                 
+AE22  IO_L30N_42                          NA                 42    HD        NA                 
+AA24  IO_L23N_HDGC_42                     NA                 42    HD        NA                 
+AB22  IO_L37P_42                          NA                 42    HD        NA                 
+AD21  IO_L30P_42                          NA                 42    HD        NA                 
+AA23  IO_L23P_HDGC_42                     NA                 42    HD        NA                 
+AB23  IO_L36N_42                          NA                 42    HD        NA                 
+AH23  IO_L29N_42                          NA                 42    HD        NA                 
+AC21  IO_L22N_HDGC_42                     NA                 42    HD        NA                 
+AA22  IO_L36P_42                          NA                 42    HD        NA                 
+AG23  IO_L29P_42                          NA                 42    HD        NA                 
+AB21  IO_L22P_HDGC_42                     NA                 42    HD        NA                 
+AF22  IO_L7N_HDGC_41                      NA                 41    HD        NA                 
+AE21  IO_L7P_HDGC_41                      NA                 41    HD        NA                 
+AD20  IO_L6N_HDGC_41                      NA                 41    HD        NA                 
+AC19  IO_L6P_HDGC_41                      NA                 41    HD        NA                 
+AH22  IO_L19N_41                          NA                 41    HD        NA                 
+AA18  IO_L5N_41                           NA                 41    HD        NA                 
+AG22  IO_L19P_41                          NA                 41    HD        NA                 
+AA17  IO_L5P_41                           NA                 41    HD        NA                 
+AB20  IO_L18N_41                          NA                 41    HD        NA                 
+AB19  IO_L18P_41                          NA                 41    HD        NA                 
+AH21  IO_L17N_41                          NA                 41    HD        NA                 
+AC18  IO_L10N_41                          NA                 41    HD        NA                 
+AG21  IO_L17P_41                          NA                 41    HD        NA                 
+AB17  IO_L10P_41                          NA                 41    HD        NA                 
+AD19  IO_L16N_41                          NA                 41    HD        NA                 
+AF20  IO_L9N_41                           NA                 41    HD        NA                 
+AD18  IO_L16P_41                          NA                 41    HD        NA                 
+AE20  IO_L9P_41                           NA                 41    HD        NA                 
+AH20  IO_L15N_41                          NA                 41    HD        NA                 
+AG20  IO_L8N_41                           NA                 41    HD        NA                 
+AA20  IO_L1N_41                           NA                 41    HD        NA                 
+AH19  IO_L15P_41                          NA                 41    HD        NA                 
+AF19  IO_L8P_41                           NA                 41    HD        NA                 
+AA19  IO_L1P_41                           NA                 41    HD        NA                 
+E21   IO_L17N_AD0N_66                     NA                 66    HD        NA                 
+F21   IO_L17P_AD0P_66                     NA                 66    HD        NA                 
+A19   IO_L21N_AD2N_66                     NA                 66    HD        NA                 
+C22   IO_L16N_AD1N_66                     NA                 66    HD        NA                 
+A18   IO_L21P_AD2P_66                     NA                 66    HD        NA                 
+C21   IO_L16P_AD1P_66                     NA                 66    HD        NA                 
+A22   IO_L15N_AD3N_66                     NA                 66    HD        NA                 
+B22   IO_L15P_AD3P_66                     NA                 66    HD        NA                 
+C19   IO_L20N_AD4N_66                     NA                 66    HD        NA                 
+D19   IO_L20P_AD4P_66                     NA                 66    HD        NA                 
+A20   IO_L19N_AD6N_66                     NA                 66    HD        NA                 
+A23   IO_L13N_HDGC_AD5N_66                NA                 66    HD        NA                 
+B19   IO_L19P_AD6P_66                     NA                 66    HD        NA                 
+B23   IO_L13P_HDGC_AD5P_66                NA                 66    HD        NA                 
+B21   IO_L18N_AD7N_66                     NA                 66    HD        NA                 
+C24   IO_L12N_HDGC_66                     NA                 66    HD        NA                 
+B20   IO_L18P_AD7P_66                     NA                 66    HD        NA                 
+C23   IO_L12P_HDGC_66                     NA                 66    HD        NA                 
+A17   IO_L11N_AD8N_66                     NA                 66    HD        NA                 
+C18   IO_L6N_HDGC_66                      NA                 66    HD        NA                 
+A16   IO_L11P_AD8P_66                     NA                 66    HD        NA                 
+D18   IO_L6P_HDGC_66                      NA                 66    HD        NA                 
+D20   IO_L10N_AD10N_66                    NA                 66    HD        NA                 
+E18   IO_L5N_HDGC_AD9N_66                 NA                 66    HD        NA                 
+E20   IO_L10P_AD10P_66                    NA                 66    HD        NA                 
+F18   IO_L5P_HDGC_AD9P_66                 NA                 66    HD        NA                 
+F19   IO_L9N_AD11N_66                     NA                 66    HD        NA                 
+G19   IO_L9P_AD11P_66                     NA                 66    HD        NA                 
+D23   IO_L3N_AD12N_66                     NA                 66    HD        NA                 
+E23   IO_L3P_AD12P_66                     NA                 66    HD        NA                 
+G21   IO_L7N_AD14N_66                     NA                 66    HD        NA                 
+D22   IO_L2N_AD13N_66                     NA                 66    HD        NA                 
+G20   IO_L7P_AD14P_66                     NA                 66    HD        NA                 
+E22   IO_L2P_AD13P_66                     NA                 66    HD        NA                 
+F22   IO_L1N_AD15N_66                     NA                 66    HD        NA                 
+G22   IO_L1P_AD15P_66                     NA                 66    HD        NA                 
+AB12  IO_L17N_SMBALERT_65                 NA                 65    HD        NA                 
+AA11  IO_L17P_PERSTN0_B_65                NA                 65    HD        NA                 
+Y12   IO_L21N_OSPI_ECC_FAIL_65            NA                 65    HD        NA                 
+AC11  IO_L16N_I2C_SCLK_65                 NA                 65    HD        NA                 
+Y11   IO_L21P_OSPI_RST_B_65               NA                 65    HD        NA                 
+AC10  IO_L16P_I2C_SDA_65                  NA                 65    HD        NA                 
+AG18  IO_L15N_CSI_B_65                    NA                 65    HD        NA                 
+AG17  IO_L15P_FCS1_B_65                   NA                 65    HD        NA                 
+AB10  IO_L20N_D04_OSPID00_65              NA                 65    HD        NA                 
+AA13  IO_L14N_BUSY_65                     NA                 65    HD        NA                 
+AA10  IO_L20P_D06_OSPID02_65              NA                 65    HD        NA                 
+Y13   IO_L14P_D05_OSPID01_65              NA                 65    HD        NA                 
+AH14  IO_L19N_OSPI_DS_65                  NA                 65    HD        NA                 
+AF18  IO_L13N_HDGC_D07_OSPID03_65         NA                 65    HD        NA                 
+AH13  IO_L19P_D09_OSPID05_65              NA                 65    HD        NA                 
+AE18  IO_L13P_HDGC_D08_OSPID04_65         NA                 65    HD        NA                 
+AF14  IO_L18N_D10_OSPID06_65              NA                 65    HD        NA                 
+AB16  IO_L12N_HDGC_65                     NA                 65    HD        NA                 
+AE14  IO_L18P_D11_OSPID07_65              NA                 65    HD        NA                 
+AA16  IO_L12P_HDGC_EMCCLK_65              NA                 65    HD        NA                 
+AD14  IO_L11N_D12_65                      NA                 65    HD        NA                 
+AB14  IO_L6N_HDGC_65                      NA                 65    HD        NA                 
+AC13  IO_L11P_D13_65                      NA                 65    HD        NA                 
+AA14  IO_L6P_HDGC_65                      NA                 65    HD        NA                 
+AH15  IO_L10N_D15_65                      NA                 65    HD        NA                 
+AC12  IO_L5N_HDGC_D14_65                  NA                 65    HD        NA                 
+AG14  IO_L10P_D17_65                      NA                 65    HD        NA                 
+AB11  IO_L5P_HDGC_D16_65                  NA                 65    HD        NA                 
+AH16  IO_L9N_D19_65                       NA                 65    HD        NA                 
+AC16  IO_L4N_D18_65                       NA                 65    HD        NA                 
+AG15  IO_L9P_D21_65                       NA                 65    HD        NA                 
+AB15  IO_L4P_D20_65                       NA                 65    HD        NA                 
+AF17  IO_L8N_D23_65                       NA                 65    HD        NA                 
+AD15  IO_L3N_D22_65                       NA                 65    HD        NA                 
+AE16  IO_L8P_D25_65                       NA                 65    HD        NA                 
+AC15  IO_L3P_D24_65                       NA                 65    HD        NA                 
+AH17  IO_L7N_D27_65                       NA                 65    HD        NA                 
+AF16  IO_L2N_D26_65                       NA                 65    HD        NA                 
+AG16  IO_L7P_D29_65                       NA                 65    HD        NA                 
+AE15  IO_L2P_D28_65                       NA                 65    HD        NA                 
+AE17  IO_L1N_D30_65                       NA                 65    HD        NA                 
+AD17  IO_L1P_D31_65                       NA                 65    HD        NA                 
+J8    VR_86                               NA                 86    XP        NA                 
+E7    IO_L32N_GC_N10P5_86                 NA                 86    XP        NA                 
+F7    IO_L32P_GC_N10P4_86                 NA                 86    XP        NA                 
+E5    IO_L31N_N10P3_86                    NA                 86    XP        NA                 
+E6    IO_L31P_N10P2_86                    NA                 86    XP        NA                 
+C6    IO_L30N_GC_XCC_N10P1_86             NA                 86    XP        NA                 
+C7    IO_L30P_GC_XCC_N10P0_86             NA                 86    XP        NA                 
+J6    IO_L29N_N9P5_86                     NA                 86    XP        NA                 
+K6    IO_L29P_N9P4_86                     NA                 86    XP        NA                 
+H6    IO_L28N_N9P3_86                     NA                 86    XP        NA                 
+H7    IO_L28P_N9P2_86                     NA                 86    XP        NA                 
+K7    IO_L27N_XCC_N9P1_86                 NA                 86    XP        NA                 
+L7    IO_L27P_XCC_N9P0_86                 NA                 86    XP        NA                 
+G4    IO_L26N_N8P5_86                     NA                 86    XP        NA                 
+H4    IO_L26P_N8P4_86                     NA                 86    XP        NA                 
+F5    IO_L25N_N8P3_86                     NA                 86    XP        NA                 
+G5    IO_L25P_N8P2_86                     NA                 86    XP        NA                 
+G6    IO_L24N_XCC_N8P1_86                 NA                 86    XP        NA                 
+G7    IO_L24P_XCC_N8P0_86                 NA                 86    XP        NA                 
+C4    IO_L23N_N7P5_86                     NA                 86    XP        NA                 
+D4    IO_L23P_N7P4_86                     NA                 86    XP        NA                 
+D5    IO_L22N_N7P3_86                     NA                 86    XP        NA                 
+D6    IO_L22P_N7P2_86                     NA                 86    XP        NA                 
+A3    IO_L21N_XCC_N7P1_86                 NA                 86    XP        NA                 
+B4    IO_L21P_XCC_N7P0_86                 NA                 86    XP        NA                 
+A5    IO_L20N_GC_N6P5_86                  NA                 86    XP        NA                 
+B6    IO_L20P_GC_N6P4_86                  NA                 86    XP        NA                 
+A7    IO_L19N_N6P3_86                     NA                 86    XP        NA                 
+B7    IO_L19P_N6P2_86                     NA                 86    XP        NA                 
+A4    IO_L18N_GC_XCC_N6P1_86              NA                 86    XP        NA                 
+B5    IO_L18P_GC_XCC_N6P0_86              NA                 86    XP        NA                 
+E8    IO_L17N_GC_N5P5_86                  NA                 86    XP        NA                 
+F8    IO_L17P_GC_N5P4_86                  NA                 86    XP        NA                 
+C8    IO_L16N_N5P3_86                     NA                 86    XP        NA                 
+D8    IO_L16P_N5P2_86                     NA                 86    XP        NA                 
+C9    IO_L15N_GC_XCC_N5P1_86              NA                 86    XP        NA                 
+D9    IO_L15P_GC_XCC_N5P0_86              NA                 86    XP        NA                 
+G9    IO_L14N_GC_N4P5_86                  NA                 86    XP        NA                 
+G10   IO_L14P_GC_N4P4_86                  NA                 86    XP        NA                 
+A8    IO_L13N_N4P3_86                     NA                 86    XP        NA                 
+B9    IO_L13P_N4P2_86                     NA                 86    XP        NA                 
+D10   IO_L12N_GC_XCC_N4P1_86              NA                 86    XP        NA                 
+E10   IO_L12P_GC_XCC_N4P0_86              NA                 86    XP        NA                 
+A9    IO_L11N_N3P5_86                     NA                 86    XP        NA                 
+B10   IO_L11P_N3P4_86                     NA                 86    XP        NA                 
+C11   IO_L10N_N3P3_86                     NA                 86    XP        NA                 
+D11   IO_L10P_N3P2_86                     NA                 86    XP        NA                 
+A10   IO_L9N_XCC_N3P1_86                  NA                 86    XP        NA                 
+B11   IO_L9P_XCC_N3P0_86                  NA                 86    XP        NA                 
+A12   IO_L8N_N2P5_86                      NA                 86    XP        NA                 
+B12   IO_L8P_N2P4_86                      NA                 86    XP        NA                 
+A13   IO_L7N_N2P3_86                      NA                 86    XP        NA                 
+A14   IO_L7P_N2P2_86                      NA                 86    XP        NA                 
+C12   IO_L6N_XCC_N2P1_86                  NA                 86    XP        NA                 
+C13   IO_L6P_XCC_N2P0_86                  NA                 86    XP        NA                 
+D13   IO_L5N_N1P5_86                      NA                 86    XP        NA                 
+D14   IO_L5P_N1P4_86                      NA                 86    XP        NA                 
+F9    IO_L4N_N1P3_86                      NA                 86    XP        NA                 
+F10   IO_L4P_N1P2_86                      NA                 86    XP        NA                 
+E12   IO_L3N_XCC_N1P1_86                  NA                 86    XP        NA                 
+E13   IO_L3P_XCC_N1P0_86                  NA                 86    XP        NA                 
+E11   IO_L2N_N0P5_86                      NA                 86    XP        NA                 
+F12   IO_L2P_N0P4_86                      NA                 86    XP        NA                 
+F13   IO_L1N_N0P3_86                      NA                 86    XP        NA                 
+F14   IO_L1P_N0P2_86                      NA                 86    XP        NA                 
+G11   IO_L0N_XCC_N0P1_86                  NA                 86    XP        NA                 
+G12   IO_L0P_XCC_N0P0_86                  NA                 86    XP        NA                 
+N3    IO_L32N_GC_N10P5_85                 NA                 85    XP        NA                 
+P3    IO_L32P_GC_N10P4_85                 NA                 85    XP        NA                 
+M1    IO_L31N_N10P3_85                    NA                 85    XP        NA                 
+N1    IO_L31P_N10P2_85                    NA                 85    XP        NA                 
+M4    IO_L30N_GC_XCC_N10P1_85             NA                 85    XP        NA                 
+M5    IO_L30P_GC_XCC_N10P0_85             NA                 85    XP        NA                 
+V2    IO_L29N_N9P5_85                     NA                 85    XP        NA                 
+V3    IO_L29P_N9P4_85                     NA                 85    XP        NA                 
+R3    IO_L28N_N9P3_85                     NA                 85    XP        NA                 
+T3    IO_L28P_N9P2_85                     NA                 85    XP        NA                 
+V1    IO_L27N_XCC_N9P1_85                 NA                 85    XP        NA                 
+W1    IO_L27P_XCC_N9P0_85                 NA                 85    XP        NA                 
+U1    IO_L26N_N8P5_85                     NA                 85    XP        NA                 
+U2    IO_L26P_N8P4_85                     NA                 85    XP        NA                 
+P1    IO_L25N_N8P3_85                     NA                 85    XP        NA                 
+R2    IO_L25P_N8P2_85                     NA                 85    XP        NA                 
+R1    IO_L24N_XCC_N8P1_85                 NA                 85    XP        NA                 
+T2    IO_L24P_XCC_N8P0_85                 NA                 85    XP        NA                 
+U4    IO_L23N_N7P5_85                     NA                 85    XP        NA                 
+U5    IO_L23P_N7P4_85                     NA                 85    XP        NA                 
+R6    IO_L22N_N7P3_85                     NA                 85    XP        NA                 
+R7    IO_L22P_N7P2_85                     NA                 85    XP        NA                 
+T4    IO_L21N_XCC_N7P1_85                 NA                 85    XP        NA                 
+T5    IO_L21P_XCC_N7P0_85                 NA                 85    XP        NA                 
+P4    IO_L20N_GC_N6P5_85                  NA                 85    XP        NA                 
+R5    IO_L20P_GC_N6P4_85                  NA                 85    XP        NA                 
+N4    IO_L19N_N6P3_85                     NA                 85    XP        NA                 
+P5    IO_L19P_N6P2_85                     NA                 85    XP        NA                 
+N6    IO_L18N_GC_XCC_N6P1_85              NA                 85    XP        NA                 
+P6    IO_L18P_GC_XCC_N6P0_85              NA                 85    XP        NA                 
+L5    IO_L17N_GC_N5P5_85                  NA                 85    XP        NA                 
+M6    IO_L17P_GC_N5P4_85                  NA                 85    XP        NA                 
+M2    IO_L16N_N5P3_85                     NA                 85    XP        NA                 
+N2    IO_L16P_N5P2_85                     NA                 85    XP        NA                 
+K1    IO_L15N_GC_XCC_N5P1_85              NA                 85    XP        NA                 
+L2    IO_L15P_GC_XCC_N5P0_85              NA                 85    XP        NA                 
+M7    IO_L14N_GC_N4P5_85                  NA                 85    XP        NA                 
+N7    IO_L14P_GC_N4P4_85                  NA                 85    XP        NA                 
+L3    IO_L13N_N4P3_85                     NA                 85    XP        NA                 
+L4    IO_L13P_N4P2_85                     NA                 85    XP        NA                 
+F3    IO_L12N_GC_XCC_N4P1_85              NA                 85    XP        NA                 
+F4    IO_L12P_GC_XCC_N4P0_85              NA                 85    XP        NA                 
+J3    IO_L11N_N3P5_85                     NA                 85    XP        NA                 
+J4    IO_L11P_N3P4_85                     NA                 85    XP        NA                 
+K2    IO_L10N_N3P3_85                     NA                 85    XP        NA                 
+K3    IO_L10P_N3P2_85                     NA                 85    XP        NA                 
+J5    IO_L9N_XCC_N3P1_85                  NA                 85    XP        NA                 
+K5    IO_L9P_XCC_N3P0_85                  NA                 85    XP        NA                 
+H1    IO_L8N_N2P5_85                      NA                 85    XP        NA                 
+J1    IO_L8P_N2P4_85                      NA                 85    XP        NA                 
+G1    IO_L7N_N2P3_85                      NA                 85    XP        NA                 
+G2    IO_L7P_N2P2_85                      NA                 85    XP        NA                 
+H2    IO_L6N_XCC_N2P1_85                  NA                 85    XP        NA                 
+H3    IO_L6P_XCC_N2P0_85                  NA                 85    XP        NA                 
+E2    IO_L5N_N1P5_85                      NA                 85    XP        NA                 
+F2    IO_L5P_N1P4_85                      NA                 85    XP        NA                 
+D1    IO_L4N_N1P3_85                      NA                 85    XP        NA                 
+E1    IO_L4P_N1P2_85                      NA                 85    XP        NA                 
+D3    IO_L3N_XCC_N1P1_85                  NA                 85    XP        NA                 
+E3    IO_L3P_XCC_N1P0_85                  NA                 85    XP        NA                 
+C2    IO_L2N_N0P5_85                      NA                 85    XP        NA                 
+C3    IO_L2P_N0P4_85                      NA                 85    XP        NA                 
+A2    IO_L1N_N0P3_85                      NA                 85    XP        NA                 
+B2    IO_L1P_N0P2_85                      NA                 85    XP        NA                 
+B1    IO_L0N_XCC_N0P1_85                  NA                 85    XP        NA                 
+C1    IO_L0P_XCC_N0P0_85                  NA                 85    XP        NA                 
+AH11  MGTHRXN0_221                        NA                 221   GTH       NA                 
+AH9   MGTHRXN1_221                        NA                 221   GTH       NA                 
+AH7   MGTHRXN2_221                        NA                 221   GTH       NA                 
+AH5   MGTHRXN3_221                        NA                 221   GTH       NA                 
+AG11  MGTHRXP0_221                        NA                 221   GTH       NA                 
+AG9   MGTHRXP1_221                        NA                 221   GTH       NA                 
+AG7   MGTHRXP2_221                        NA                 221   GTH       NA                 
+AG5   MGTHRXP3_221                        NA                 221   GTH       NA                 
+AF12  MGTHTXN0_221                        NA                 221   GTH       NA                 
+AF10  MGTHTXN1_221                        NA                 221   GTH       NA                 
+AF8   MGTHTXN2_221                        NA                 221   GTH       NA                 
+AF6   MGTHTXN3_221                        NA                 221   GTH       NA                 
+AE12  MGTHTXP0_221                        NA                 221   GTH       NA                 
+AE10  MGTHTXP1_221                        NA                 221   GTH       NA                 
+AE8   MGTHTXP2_221                        NA                 221   GTH       NA                 
+AE6   MGTHTXP3_221                        NA                 221   GTH       NA                 
+AB7   MGTREFCLK0N_221                     NA                 221   GTH       NA                 
+AB8   MGTREFCLK0P_221                     NA                 221   GTH       NA                 
+AC5   MGTREFCLK1N_221                     NA                 221   GTH       NA                 
+AC6   MGTREFCLK1P_221                     NA                 221   GTH       NA                 
+AA5   MGTAVTTRCAL_R                       NA                 NA    NA        NA                 
+AG1   MGTHRXN0_223                        NA                 223   GTH       NA                 
+AE1   MGTHRXN1_223                        NA                 223   GTH       NA                 
+AC1   MGTHRXN2_223                        NA                 223   GTH       NA                 
+AA1   MGTHRXN3_223                        NA                 223   GTH       NA                 
+AG2   MGTHRXP0_223                        NA                 223   GTH       NA                 
+AE2   MGTHRXP1_223                        NA                 223   GTH       NA                 
+AC2   MGTHRXP2_223                        NA                 223   GTH       NA                 
+AA2   MGTHRXP3_223                        NA                 223   GTH       NA                 
+AF3   MGTHTXN0_223                        NA                 223   GTH       NA                 
+AD3   MGTHTXN1_223                        NA                 223   GTH       NA                 
+AB3   MGTHTXN2_223                        NA                 223   GTH       NA                 
+Y3    MGTHTXN3_223                        NA                 223   GTH       NA                 
+AF4   MGTHTXP0_223                        NA                 223   GTH       NA                 
+AD4   MGTHTXP1_223                        NA                 223   GTH       NA                 
+AB4   MGTHTXP2_223                        NA                 223   GTH       NA                 
+Y4    MGTHTXP3_223                        NA                 223   GTH       NA                 
+Y7    MGTREFCLK0N_223                     NA                 223   GTH       NA                 
+Y8    MGTREFCLK0P_223                     NA                 223   GTH       NA                 
+W5    MGTREFCLK1N_223                     NA                 223   GTH       NA                 
+W6    MGTREFCLK1P_223                     NA                 223   GTH       NA                 
+AA6   MGTRREF_R                           NA                 NA    NA        NA                 
+H14   VCCO_0                              NA                 0     NA        NA                 
+J14   VCCO_0                              NA                 0     NA        NA                 
+W18   VCCO_41                             NA                 41    NA        NA                 
+W20   VCCO_41                             NA                 41    NA        NA                 
+Y21   VCCO_41                             NA                 41    NA        NA                 
+V21   VCCO_42                             NA                 42    NA        NA                 
+V22   VCCO_42                             NA                 42    NA        NA                 
+W22   VCCO_42                             NA                 42    NA        NA                 
+N21   VCCO_45                             NA                 45    NA        NA                 
+P21   VCCO_45                             NA                 45    NA        NA                 
+R22   VCCO_45                             NA                 45    NA        NA                 
+U23   VCCO_45                             NA                 45    NA        NA                 
+J21   VCCO_46                             NA                 46    NA        NA                 
+K21   VCCO_46                             NA                 46    NA        NA                 
+L22   VCCO_46                             NA                 46    NA        NA                 
+M22   VCCO_46                             NA                 46    NA        NA                 
+N18   VCCO_65                             NA                 65    NA        NA                 
+P17   VCCO_65                             NA                 65    NA        NA                 
+P19   VCCO_65                             NA                 65    NA        NA                 
+R20   VCCO_65                             NA                 65    NA        NA                 
+H19   VCCO_66                             NA                 66    NA        NA                 
+H20   VCCO_66                             NA                 66    NA        NA                 
+J18   VCCO_66                             NA                 66    NA        NA                 
+L18   VCCO_66                             NA                 66    NA        NA                 
+N9    VCCO_85                             NA                 85    NA        NA                 
+P8    VCCO_85                             NA                 85    NA        NA                 
+R8    VCCO_85                             NA                 85    NA        NA                 
+T7    VCCO_85                             NA                 85    NA        NA                 
+H8    VCCO_86                             NA                 86    NA        NA                 
+J9    VCCO_86                             NA                 86    NA        NA                 
+K8    VCCO_86                             NA                 86    NA        NA                 
+L8    VCCO_86                             NA                 86    NA        NA                 
+A1    GND                                 NA                 NA    NA        NA                 
+A11   GND                                 NA                 NA    NA        NA                 
+A15   GND                                 NA                 NA    NA        NA                 
+A21   GND                                 NA                 NA    NA        NA                 
+A26   GND                                 NA                 NA    NA        NA                 
+A28   GND                                 NA                 NA    NA        NA                 
+A6    GND                                 NA                 NA    NA        NA                 
+AA12  GND                                 NA                 NA    NA        NA                 
+AA15  GND                                 NA                 NA    NA        NA                 
+AA26  GND                                 NA                 NA    NA        NA                 
+AA28  GND                                 NA                 NA    NA        NA                 
+AA3   GND                                 NA                 NA    NA        NA                 
+AA7   GND                                 NA                 NA    NA        NA                 
+AA9   GND                                 NA                 NA    NA        NA                 
+AB1   GND                                 NA                 NA    NA        NA                 
+AB13  GND                                 NA                 NA    NA        NA                 
+AB18  GND                                 NA                 NA    NA        NA                 
+AB2   GND                                 NA                 NA    NA        NA                 
+AB24  GND                                 NA                 NA    NA        NA                 
+AB5   GND                                 NA                 NA    NA        NA                 
+AB9   GND                                 NA                 NA    NA        NA                 
+AC14  GND                                 NA                 NA    NA        NA                 
+AC17  GND                                 NA                 NA    NA        NA                 
+AC20  GND                                 NA                 NA    NA        NA                 
+AC23  GND                                 NA                 NA    NA        NA                 
+AC25  GND                                 NA                 NA    NA        NA                 
+AC3   GND                                 NA                 NA    NA        NA                 
+AC7   GND                                 NA                 NA    NA        NA                 
+AC9   GND                                 NA                 NA    NA        NA                 
+AD1   GND                                 NA                 NA    NA        NA                 
+AD10  GND                                 NA                 NA    NA        NA                 
+AD11  GND                                 NA                 NA    NA        NA                 
+AD12  GND                                 NA                 NA    NA        NA                 
+AD13  GND                                 NA                 NA    NA        NA                 
+AD16  GND                                 NA                 NA    NA        NA                 
+AD2   GND                                 NA                 NA    NA        NA                 
+AD22  GND                                 NA                 NA    NA        NA                 
+AD27  GND                                 NA                 NA    NA        NA                 
+AD5   GND                                 NA                 NA    NA        NA                 
+AD6   GND                                 NA                 NA    NA        NA                 
+AD8   GND                                 NA                 NA    NA        NA                 
+AD9   GND                                 NA                 NA    NA        NA                 
+AE13  GND                                 NA                 NA    NA        NA                 
+AE19  GND                                 NA                 NA    NA        NA                 
+AE25  GND                                 NA                 NA    NA        NA                 
+AE3   GND                                 NA                 NA    NA        NA                 
+AF1   GND                                 NA                 NA    NA        NA                 
+AF11  GND                                 NA                 NA    NA        NA                 
+AF13  GND                                 NA                 NA    NA        NA                 
+AF15  GND                                 NA                 NA    NA        NA                 
+AF2   GND                                 NA                 NA    NA        NA                 
+AF21  GND                                 NA                 NA    NA        NA                 
+AF26  GND                                 NA                 NA    NA        NA                 
+AF28  GND                                 NA                 NA    NA        NA                 
+AF5   GND                                 NA                 NA    NA        NA                 
+AF7   GND                                 NA                 NA    NA        NA                 
+AF9   GND                                 NA                 NA    NA        NA                 
+AG10  GND                                 NA                 NA    NA        NA                 
+AG12  GND                                 NA                 NA    NA        NA                 
+AG13  GND                                 NA                 NA    NA        NA                 
+AG19  GND                                 NA                 NA    NA        NA                 
+AG25  GND                                 NA                 NA    NA        NA                 
+AG3   GND                                 NA                 NA    NA        NA                 
+AG4   GND                                 NA                 NA    NA        NA                 
+AG6   GND                                 NA                 NA    NA        NA                 
+AG8   GND                                 NA                 NA    NA        NA                 
+AH1   GND                                 NA                 NA    NA        NA                 
+AH10  GND                                 NA                 NA    NA        NA                 
+AH12  GND                                 NA                 NA    NA        NA                 
+AH18  GND                                 NA                 NA    NA        NA                 
+AH2   GND                                 NA                 NA    NA        NA                 
+AH24  GND                                 NA                 NA    NA        NA                 
+AH28  GND                                 NA                 NA    NA        NA                 
+AH3   GND                                 NA                 NA    NA        NA                 
+AH4   GND                                 NA                 NA    NA        NA                 
+AH6   GND                                 NA                 NA    NA        NA                 
+AH8   GND                                 NA                 NA    NA        NA                 
+B13   GND                                 NA                 NA    NA        NA                 
+B18   GND                                 NA                 NA    NA        NA                 
+B24   GND                                 NA                 NA    NA        NA                 
+B3    GND                                 NA                 NA    NA        NA                 
+B8    GND                                 NA                 NA    NA        NA                 
+C10   GND                                 NA                 NA    NA        NA                 
+C14   GND                                 NA                 NA    NA        NA                 
+C20   GND                                 NA                 NA    NA        NA                 
+C25   GND                                 NA                 NA    NA        NA                 
+C5    GND                                 NA                 NA    NA        NA                 
+D12   GND                                 NA                 NA    NA        NA                 
+D15   GND                                 NA                 NA    NA        NA                 
+D2    GND                                 NA                 NA    NA        NA                 
+D21   GND                                 NA                 NA    NA        NA                 
+D27   GND                                 NA                 NA    NA        NA                 
+D7    GND                                 NA                 NA    NA        NA                 
+E14   GND                                 NA                 NA    NA        NA                 
+E19   GND                                 NA                 NA    NA        NA                 
+E24   GND                                 NA                 NA    NA        NA                 
+E4    GND                                 NA                 NA    NA        NA                 
+E9    GND                                 NA                 NA    NA        NA                 
+F1    GND                                 NA                 NA    NA        NA                 
+F11   GND                                 NA                 NA    NA        NA                 
+F15   GND                                 NA                 NA    NA        NA                 
+F20   GND                                 NA                 NA    NA        NA                 
+F26   GND                                 NA                 NA    NA        NA                 
+F28   GND                                 NA                 NA    NA        NA                 
+F6    GND                                 NA                 NA    NA        NA                 
+G13   GND                                 NA                 NA    NA        NA                 
+G18   GND                                 NA                 NA    NA        NA                 
+G23   GND                                 NA                 NA    NA        NA                 
+G3    GND                                 NA                 NA    NA        NA                 
+G8    GND                                 NA                 NA    NA        NA                 
+H12   GND                                 NA                 NA    NA        NA                 
+H15   GND                                 NA                 NA    NA        NA                 
+H16   GND                                 NA                 NA    NA        NA                 
+H21   GND                                 NA                 NA    NA        NA                 
+H25   GND                                 NA                 NA    NA        NA                 
+H5    GND                                 NA                 NA    NA        NA                 
+H9    GND                                 NA                 NA    NA        NA                 
+J11   GND                                 NA                 NA    NA        NA                 
+J13   GND                                 NA                 NA    NA        NA                 
+J17   GND                                 NA                 NA    NA        NA                 
+J19   GND                                 NA                 NA    NA        NA                 
+J2    GND                                 NA                 NA    NA        NA                 
+J27   GND                                 NA                 NA    NA        NA                 
+J7    GND                                 NA                 NA    NA        NA                 
+K10   GND                                 NA                 NA    NA        NA                 
+K12   GND                                 NA                 NA    NA        NA                 
+K14   GND                                 NA                 NA    NA        NA                 
+K16   GND                                 NA                 NA    NA        NA                 
+K18   GND                                 NA                 NA    NA        NA                 
+K20   GND                                 NA                 NA    NA        NA                 
+K22   GND                                 NA                 NA    NA        NA                 
+K24   GND                                 NA                 NA    NA        NA                 
+K4    GND                                 NA                 NA    NA        NA                 
+L1    GND                                 NA                 NA    NA        NA                 
+L11   GND                                 NA                 NA    NA        NA                 
+L15   GND                                 NA                 NA    NA        NA                 
+L17   GND                                 NA                 NA    NA        NA                 
+L19   GND                                 NA                 NA    NA        NA                 
+L21   GND                                 NA                 NA    NA        NA                 
+L26   GND                                 NA                 NA    NA        NA                 
+L28   GND                                 NA                 NA    NA        NA                 
+L6    GND                                 NA                 NA    NA        NA                 
+L9    GND                                 NA                 NA    NA        NA                 
+M10   GND                                 NA                 NA    NA        NA                 
+M12   GND                                 NA                 NA    NA        NA                 
+M16   GND                                 NA                 NA    NA        NA                 
+M18   GND                                 NA                 NA    NA        NA                 
+M20   GND                                 NA                 NA    NA        NA                 
+M23   GND                                 NA                 NA    NA        NA                 
+M3    GND                                 NA                 NA    NA        NA                 
+M8    GND                                 NA                 NA    NA        NA                 
+N11   GND                                 NA                 NA    NA        NA                 
+N15   GND                                 NA                 NA    NA        NA                 
+N17   GND                                 NA                 NA    NA        NA                 
+N19   GND                                 NA                 NA    NA        NA                 
+N22   GND                                 NA                 NA    NA        NA                 
+N25   GND                                 NA                 NA    NA        NA                 
+N5    GND                                 NA                 NA    NA        NA                 
+P12   GND                                 NA                 NA    NA        NA                 
+P16   GND                                 NA                 NA    NA        NA                 
+P18   GND                                 NA                 NA    NA        NA                 
+P2    GND                                 NA                 NA    NA        NA                 
+P20   GND                                 NA                 NA    NA        NA                 
+P27   GND                                 NA                 NA    NA        NA                 
+P7    GND                                 NA                 NA    NA        NA                 
+P9    GND                                 NA                 NA    NA        NA                 
+R10   GND                                 NA                 NA    NA        NA                 
+R13   GND                                 NA                 NA    NA        NA                 
+R15   GND                                 NA                 NA    NA        NA                 
+R17   GND                                 NA                 NA    NA        NA                 
+R19   GND                                 NA                 NA    NA        NA                 
+R21   GND                                 NA                 NA    NA        NA                 
+R24   GND                                 NA                 NA    NA        NA                 
+R4    GND                                 NA                 NA    NA        NA                 
+T1    GND                                 NA                 NA    NA        NA                 
+T10   GND                                 NA                 NA    NA        NA                 
+T12   GND                                 NA                 NA    NA        NA                 
+T14   GND                                 NA                 NA    NA        NA                 
+T16   GND                                 NA                 NA    NA        NA                 
+T18   GND                                 NA                 NA    NA        NA                 
+T20   GND                                 NA                 NA    NA        NA                 
+T22   GND                                 NA                 NA    NA        NA                 
+T26   GND                                 NA                 NA    NA        NA                 
+T28   GND                                 NA                 NA    NA        NA                 
+T6    GND                                 NA                 NA    NA        NA                 
+T8    GND                                 NA                 NA    NA        NA                 
+T9    GND                                 NA                 NA    NA        NA                 
+U10   GND                                 NA                 NA    NA        NA                 
+U11   GND                                 NA                 NA    NA        NA                 
+U13   GND                                 NA                 NA    NA        NA                 
+U15   GND                                 NA                 NA    NA        NA                 
+U17   GND                                 NA                 NA    NA        NA                 
+U19   GND                                 NA                 NA    NA        NA                 
+U21   GND                                 NA                 NA    NA        NA                 
+U3    GND                                 NA                 NA    NA        NA                 
+U6    GND                                 NA                 NA    NA        NA                 
+U7    GND                                 NA                 NA    NA        NA                 
+U8    GND                                 NA                 NA    NA        NA                 
+V10   GND                                 NA                 NA    NA        NA                 
+V12   GND                                 NA                 NA    NA        NA                 
+V14   GND                                 NA                 NA    NA        NA                 
+V16   GND                                 NA                 NA    NA        NA                 
+V18   GND                                 NA                 NA    NA        NA                 
+V20   GND                                 NA                 NA    NA        NA                 
+V23   GND                                 NA                 NA    NA        NA                 
+V25   GND                                 NA                 NA    NA        NA                 
+V4    GND                                 NA                 NA    NA        NA                 
+V5    GND                                 NA                 NA    NA        NA                 
+V6    GND                                 NA                 NA    NA        NA                 
+V9    GND                                 NA                 NA    NA        NA                 
+W11   GND                                 NA                 NA    NA        NA                 
+W13   GND                                 NA                 NA    NA        NA                 
+W15   GND                                 NA                 NA    NA        NA                 
+W17   GND                                 NA                 NA    NA        NA                 
+W19   GND                                 NA                 NA    NA        NA                 
+W2    GND                                 NA                 NA    NA        NA                 
+W21   GND                                 NA                 NA    NA        NA                 
+W27   GND                                 NA                 NA    NA        NA                 
+W3    GND                                 NA                 NA    NA        NA                 
+W4    GND                                 NA                 NA    NA        NA                 
+W7    GND                                 NA                 NA    NA        NA                 
+W9    GND                                 NA                 NA    NA        NA                 
+Y1    GND                                 NA                 NA    NA        NA                 
+Y14   GND                                 NA                 NA    NA        NA                 
+Y16   GND                                 NA                 NA    NA        NA                 
+Y18   GND                                 NA                 NA    NA        NA                 
+Y2    GND                                 NA                 NA    NA        NA                 
+Y20   GND                                 NA                 NA    NA        NA                 
+Y22   GND                                 NA                 NA    NA        NA                 
+Y24   GND                                 NA                 NA    NA        NA                 
+Y5    GND                                 NA                 NA    NA        NA                 
+Y9    GND                                 NA                 NA    NA        NA                 
+L14   GNDADC                              NA                 NA    NA        NA                 
+AB6   MGTAVCC_R                           NA                 NA    NA        NA                 
+AD7   MGTAVCC_R                           NA                 NA    NA        NA                 
+U9    MGTAVCC_R                           NA                 NA    NA        NA                 
+V8    MGTAVCC_R                           NA                 NA    NA        NA                 
+Y6    MGTAVCC_R                           NA                 NA    NA        NA                 
+AA4   MGTAVTT_R                           NA                 NA    NA        NA                 
+AC4   MGTAVTT_R                           NA                 NA    NA        NA                 
+AE11  MGTAVTT_R                           NA                 NA    NA        NA                 
+AE4   MGTAVTT_R                           NA                 NA    NA        NA                 
+AE5   MGTAVTT_R                           NA                 NA    NA        NA                 
+AE7   MGTAVTT_R                           NA                 NA    NA        NA                 
+AE9   MGTAVTT_R                           NA                 NA    NA        NA                 
+V7    MGTAVTT_R                           NA                 NA    NA        NA                 
+AA8   MGTVCCAUX_R                         NA                 NA    NA        NA                 
+AC8   MGTVCCAUX_R                         NA                 NA    NA        NA                 
+W8    MGTVCCAUX_R                         NA                 NA    NA        NA                 
+L13   VCCADC                              NA                 NA    NA        NA                 
+J15   VCCAUX                              NA                 NA    NA        NA                 
+K11   VCCAUX                              NA                 NA    NA        NA                 
+L16   VCCAUX                              NA                 NA    NA        NA                 
+P11   VCCAUX                              NA                 NA    NA        NA                 
+R16   VCCAUX                              NA                 NA    NA        NA                 
+T19   VCCAUX                              NA                 NA    NA        NA                 
+V11   VCCAUX                              NA                 NA    NA        NA                 
+W14   VCCAUX                              NA                 NA    NA        NA                 
+W16   VCCAUX                              NA                 NA    NA        NA                 
+Y17   VCCAUX                              NA                 NA    NA        NA                 
+AA21  VCCAUX_HDIO                         NA                 NA    NA        NA                 
+H18   VCCAUX_HDIO                         NA                 NA    NA        NA                 
+M17   VCCAUX_HDIO                         NA                 NA    NA        NA                 
+N16   VCCAUX_HDIO                         NA                 NA    NA        NA                 
+T17   VCCAUX_HDIO                         NA                 NA    NA        NA                 
+T21   VCCAUX_HDIO                         NA                 NA    NA        NA                 
+U20   VCCAUX_HDIO                         NA                 NA    NA        NA                 
+F23   VCCAUX_HPIO                         NA                 NA    NA        NA                 
+J20   VCCAUX_HPIO                         NA                 NA    NA        NA                 
+L20   VCCAUX_HPIO                         NA                 NA    NA        NA                 
+N20   VCCAUX_HPIO                         NA                 NA    NA        NA                 
+N23   VCCAUX_HPIO                         NA                 NA    NA        NA                 
+U22   VCCAUX_HPIO                         NA                 NA    NA        NA                 
+H10   VCCAUX_XP5IO                        NA                 NA    NA        NA                 
+K9    VCCAUX_XP5IO                        NA                 NA    NA        NA                 
+N8    VCCAUX_XP5IO                        NA                 NA    NA        NA                 
+R11   VCCAUX_XP5IO                        NA                 NA    NA        NA                 
+R9    VCCAUX_XP5IO                        NA                 NA    NA        NA                 
+K13   VCCBRAM                             NA                 NA    NA        NA                 
+K17   VCCBRAM                             NA                 NA    NA        NA                 
+T15   VCCBRAM                             NA                 NA    NA        NA                 
+V13   VCCBRAM                             NA                 NA    NA        NA                 
+V17   VCCBRAM                             NA                 NA    NA        NA                 
+H13   VCCINT                              NA                 NA    NA        NA                 
+H17   VCCINT                              NA                 NA    NA        NA                 
+J12   VCCINT                              NA                 NA    NA        NA                 
+J16   VCCINT                              NA                 NA    NA        NA                 
+K15   VCCINT                              NA                 NA    NA        NA                 
+L12   VCCINT                              NA                 NA    NA        NA                 
+M11   VCCINT                              NA                 NA    NA        NA                 
+M15   VCCINT                              NA                 NA    NA        NA                 
+N12   VCCINT                              NA                 NA    NA        NA                 
+P15   VCCINT                              NA                 NA    NA        NA                 
+R12   VCCINT                              NA                 NA    NA        NA                 
+R14   VCCINT                              NA                 NA    NA        NA                 
+R18   VCCINT                              NA                 NA    NA        NA                 
+T11   VCCINT                              NA                 NA    NA        NA                 
+T13   VCCINT                              NA                 NA    NA        NA                 
+U12   VCCINT                              NA                 NA    NA        NA                 
+U14   VCCINT                              NA                 NA    NA        NA                 
+U16   VCCINT                              NA                 NA    NA        NA                 
+U18   VCCINT                              NA                 NA    NA        NA                 
+V15   VCCINT                              NA                 NA    NA        NA                 
+V19   VCCINT                              NA                 NA    NA        NA                 
+W10   VCCINT                              NA                 NA    NA        NA                 
+W12   VCCINT                              NA                 NA    NA        NA                 
+Y10   VCCINT                              NA                 NA    NA        NA                 
+Y15   VCCINT                              NA                 NA    NA        NA                 
+Y19   VCCINT                              NA                 NA    NA        NA                 
+A24   VCCINT_HPIO                         NA                 NA    NA        NA                 
+D24   VCCINT_HPIO                         NA                 NA    NA        NA                 
+H22   VCCINT_HPIO                         NA                 NA    NA        NA                 
+K19   VCCINT_HPIO                         NA                 NA    NA        NA                 
+M19   VCCINT_HPIO                         NA                 NA    NA        NA                 
+M21   VCCINT_HPIO                         NA                 NA    NA        NA                 
+H11   VCCINT_XP5IO                        NA                 NA    NA        NA                 
+J10   VCCINT_XP5IO                        NA                 NA    NA        NA                 
+L10   VCCINT_XP5IO                        NA                 NA    NA        NA                 
+M9    VCCINT_XP5IO                        NA                 NA    NA        NA                 
+N10   VCCINT_XP5IO                        NA                 NA    NA        NA                 
+P10   VCCINT_XP5IO                        NA                 NA    NA        NA                 
+                                                                                                
+Total Number of Pins 784                                                                                           

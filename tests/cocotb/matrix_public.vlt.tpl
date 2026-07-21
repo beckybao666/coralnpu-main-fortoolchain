@@ -1,0 +1,26 @@
+`verilator_config
+public -module "{HDL_TOPLEVEL}" -var "io_*"
+public -module "{HDL_TOPLEVEL}" -var "clock"
+public -module "{HDL_TOPLEVEL}" -var "clk"
+public -module "{HDL_TOPLEVEL}" -var "reset"
+public -module "{HDL_TOPLEVEL}" -var "rst"
+public -module "{HDL_TOPLEVEL}" -var "rst_ni"
+
+public -module "MatrixRvvCoreMini" -var "_matrixCore_io_*"
+public -module "MatrixCoreShim" -var "io_*"
+public -module "MatrixCoreTop" -var "*"
+public -module "matrix_backend" -var "*"
+public -module "matrix_backend_zrf" -var "*"
+public -module "matrix_backend_prf" -var "*"
+public -module "matrix_backend_msrf" -var "*"
+
+public -module "matrix_backend_compute_unit" -var "pe_za_array"
+public -module "PE_ZA_Array" -var "o_ZA_Array"
+public -module "PE_Array" -var "o_ZA_Array"
+public -module "PE_Node" -var "o_za_val_*"
+public -module "PE_ZA_RegFile" -var "za_slots"
+public -module "PE_ZA_RegFile" -var "o_za_val_*"
+
+public -module "Z_Register_File" -var "mem"
+public -module "P_Register_File" -var "mem"
+public -module "matrix_backend_msrf" -var "mem"

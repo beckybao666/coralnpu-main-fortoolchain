@@ -1,0 +1,37 @@
+workspace(name = "coralnpu_hw")
+
+load(
+    "//rules:chisel_repos_minimal.bzl",
+    "chisel_repos_minimal",
+    "external_rtl_vendor_repos",
+)
+
+# 只为在服务器上生成 CoralNPUChiselSubsystem.sv 准备最小外部仓库。
+# OpenTitan 和 ISPYocto 也在这里登记，由 Bazel 在 Linux 服务器上下载。
+chisel_repos_minimal()
+external_rtl_vendor_repos()
+
+# Scala/Chisel 工具链版本沿用原工程：
+#   Scala 2.13.12
+#   Chisel 7.0.0-RC1
+#   firtool 1.114.0
+load("@io_bazel_rules_scala//:scala_config.bzl", "scala_config")
+
+scala_config(scala_version = "2.13.12")
+
+load(
+    "@io_bazel_rules_scala//scala:scala.bzl",
+    "rules_scala_setup",
+    "rules_scala_toolchain_deps_repositories",
+)
+
+rules_scala_setup()
+rules_scala_toolchain_deps_repositories(fetch_sources = True)
+
+load("@io_bazel_rules_scala//scala:toolchains.bzl", "scala_register_toolchains")
+
+scala_register_toolchains()
+
+load("//rules:chisel_maven_deps.bzl", "chisel_maven_deps")
+
+chisel_maven_deps()

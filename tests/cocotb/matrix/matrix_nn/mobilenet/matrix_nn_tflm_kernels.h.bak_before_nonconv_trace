@@ -1,0 +1,14 @@
+#ifndef TESTS_COCOTB_MATRIX_MATRIX_NN_MOBILENET_MATRIX_NN_TFLM_KERNELS_H_
+#define TESTS_COCOTB_MATRIX_MATRIX_NN_MOBILENET_MATRIX_NN_TFLM_KERNELS_H_
+
+#include "tensorflow/lite/micro/kernels/conv.h"
+#include "tensorflow/lite/micro/kernels/depthwise_conv.h"
+
+namespace coralnpu_v2::matrix_nn::mobilenet {
+
+TFLMRegistration Register_MATRIX_CONV_2D();
+TFLMRegistration Register_MATRIX_DEPTHWISE_CONV_2D();
+
+}  // namespace coralnpu_v2::matrix_nn::mobilenet
+
+#endif  // TESTS_COCOTB_MATRIX_MATRIX_NN_MOBILENET_MATRIX_NN_TFLM_KERNELS_H_

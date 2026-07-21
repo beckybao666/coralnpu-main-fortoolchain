@@ -1,0 +1,84 @@
+# Copyright 2026
+
+# 复用原工程裸机程序构建规则。这个规则会选中 Coral NPU 的 RISC-V
+# toolchain/platform，把 C++ 源码链接成能被 Fixture.load_elf_and_lookup_symbols()
+# 加载的 ELF。
+load("//rules:coralnpu_v2.bzl", "coralnpu_v2_binary")
+
+coralnpu_v2_binary(
+    name = "matrix_instr_step",
+    srcs = [
+        "matrix_instr_asm.h",
+        "matrix_instr_encoding.h",
+        "matrix_instr_step_runner.cc",
+        "matrix_instr_steps.cc",
+    ],
+    # runner.cc 使用 cycle_counter_reset()/mcycle_read()，这些 helper 来自 sw/utils。
+    hdrs = ["//sw/utils:utils.h"],
+)
+
+coralnpu_v2_binary(
+    name = "matrix_instr_accum",
+    srcs = [
+        "matrix_instr_accum_encoding.h",
+        "matrix_instr_accum_runner.cc",
+        "matrix_instr_accum_steps.cc",
+    ],
+    hdrs = ["//sw/utils:utils.h"],
+)
+
+coralnpu_v2_binary(
+    name = "matrix_instr_sequence",
+    srcs = [
+        "matrix_instr_asm.h",
+        "matrix_instr_sequence_encoding.h",
+        "matrix_instr_sequence_runner.cc",
+        "matrix_instr_sequence_steps.cc",
+    ],
+)
+
+coralnpu_v2_binary(
+    name = "matrix_frontdoor_data_path",
+    srcs = [
+        "matrix_frontdoor_data_path.cc",
+    ],
+    hdrs = [
+        "matrix_frontdoor_encoding.h",
+    ],
+    linker_script = "matrix_frontdoor_data_path.ld",
+)
+
+filegroup(
+    name = "matrix_mlop_tests",
+    srcs = [
+        # tests/cocotb/BUILD 会把这个 filegroup 放进 data，
+        # Python testbench 再通过 Bazel runfiles 定位这个 ELF。
+        ":matrix_instr_step.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
+    name = "matrix_frontdoor_tests",
+    srcs = [
+        ":matrix_frontdoor_data_path.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
+    name = "matrix_mlop_accum_tests",
+    srcs = [
+        ":matrix_instr_accum.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+
+filegroup(
+    name = "matrix_mlop_sequence_tests",
+    srcs = [
+        ":matrix_instr_sequence.elf",
+    ],
+    visibility = ["//tests/cocotb:__pkg__"],
+)
+

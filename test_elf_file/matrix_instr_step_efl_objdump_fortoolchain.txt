@@ -1,0 +1,1739 @@
+
+./test_elf_file/matrix_instr_step.elf：     文件格式 elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+       0:	b0205073          	csrrwi	zero,minstret,0
+       4:	b8205073          	csrrwi	zero,minstreth,0
+       8:	b0202573          	csrrs	a0,minstret,zero
+       c:	b82025f3          	csrrs	a1,minstreth,zero
+      10:	00018117          	auipc	sp,0x18
+      14:	ff010113          	addi	sp,sp,-16 # 18000 <__stack_end__>
+      18:	00010197          	auipc	gp,0x10
+      1c:	7e818193          	addi	gp,gp,2024 # 10800 <matrix_msrf_address_plan>
+      20:	00000213          	addi	tp,zero,0
+      24:	00000313          	addi	t1,zero,0
+      28:	00000393          	addi	t2,zero,0
+      2c:	00000413          	addi	s0,zero,0
+      30:	00000493          	addi	s1,zero,0
+      34:	00000593          	addi	a1,zero,0
+      38:	00000613          	addi	a2,zero,0
+      3c:	00000693          	addi	a3,zero,0
+      40:	00000713          	addi	a4,zero,0
+      44:	00000793          	addi	a5,zero,0
+      48:	00000813          	addi	a6,zero,0
+      4c:	00000893          	addi	a7,zero,0
+      50:	00000913          	addi	s2,zero,0
+      54:	00000993          	addi	s3,zero,0
+      58:	00000a13          	addi	s4,zero,0
+      5c:	00000a93          	addi	s5,zero,0
+      60:	00000b13          	addi	s6,zero,0
+      64:	00000b93          	addi	s7,zero,0
+      68:	00000c13          	addi	s8,zero,0
+      6c:	00000c93          	addi	s9,zero,0
+      70:	00000d13          	addi	s10,zero,0
+      74:	00000d93          	addi	s11,zero,0
+      78:	00000e13          	addi	t3,zero,0
+      7c:	00000e93          	addi	t4,zero,0
+      80:	00000f13          	addi	t5,zero,0
+      84:	00000f93          	addi	t6,zero,0
+      88:	03018513          	addi	a0,gp,48 # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+      8c:	00010597          	auipc	a1,0x10
+      90:	7e858593          	addi	a1,a1,2024 # 10874 <__bss_end>
+      94:	7ac010ef          	jal	ra,1840 <crt_section_clear>
+      98:	00002417          	auipc	s0,0x2
+      9c:	81840413          	addi	s0,s0,-2024 # 18b0 <__fini_array_end>
+      a0:	00002497          	auipc	s1,0x2
+      a4:	81048493          	addi	s1,s1,-2032 # 18b0 <__fini_array_end>
+      a8:	00947a63          	bgeu	s0,s1,bc <init_array_loop_end>
+
+000000ac <init_array_loop>:
+      ac:	00042283          	lw	t0,0(s0)
+      b0:	000280e7          	jalr	ra,0(t0)
+      b4:	00440413          	addi	s0,s0,4
+      b8:	fe946ae3          	bltu	s0,s1,ac <init_array_loop>
+
+000000bc <init_array_loop_end>:
+      bc:	00001297          	auipc	t0,0x1
+      c0:	6a428293          	addi	t0,t0,1700 # 1760 <coralnpu_exception_handler>
+      c4:	30529073          	csrrw	zero,mtvec,t0
+      c8:	000062b7          	lui	t0,0x6
+      cc:	60028293          	addi	t0,t0,1536 # 6600 <__fini_array_end+0x4d50>
+      d0:	3002a073          	csrrs	zero,mstatus,t0
+      d4:	00010297          	auipc	t0,0x10
+      d8:	75828293          	addi	t0,t0,1880 # 1082c <_ret>
+      dc:	0badd537          	lui	a0,0xbadd
+      e0:	00d50513          	addi	a0,a0,13 # badd00d <__stack_end__+0xbac500d>
+      e4:	00a2a023          	sw	a0,0(t0)
+      e8:	00000513          	addi	a0,zero,0
+      ec:	00000593          	addi	a1,zero,0
+      f0:	00001097          	auipc	ra,0x1
+      f4:	b2808093          	addi	ra,ra,-1240 # c18 <main>
+      f8:	000080e7          	jalr	ra,0(ra)
+      fc:	00050913          	addi	s2,a0,0
+     100:	6bc010ef          	jal	ra,17bc <__cxa_finalize>
+     104:	00001417          	auipc	s0,0x1
+     108:	7ac40413          	addi	s0,s0,1964 # 18b0 <__fini_array_end>
+     10c:	00001497          	auipc	s1,0x1
+     110:	7a448493          	addi	s1,s1,1956 # 18b0 <__fini_array_end>
+     114:	00940a63          	beq	s0,s1,128 <fini_array_loop_end>
+
+00000118 <fini_array_loop>:
+     118:	ffc48493          	addi	s1,s1,-4
+     11c:	0004a283          	lw	t0,0(s1)
+     120:	000280e7          	jalr	ra,0(t0)
+     124:	fe941ae3          	bne	s0,s1,118 <fini_array_loop>
+
+00000128 <fini_array_loop_end>:
+     128:	00090513          	addi	a0,s2,0
+     12c:	00010297          	auipc	t0,0x10
+     130:	70028293          	addi	t0,t0,1792 # 1082c <_ret>
+     134:	00a2a023          	sw	a0,0(t0)
+     138:	00050663          	beq	a0,zero,144 <success>
+
+0000013c <failure>:
+     13c:	00100073          	ebreak
+     140:	0100006f          	jal	zero,150 <loop>
+
+00000144 <success>:
+     144:	b0202573          	csrrs	a0,minstret,zero
+     148:	b82025f3          	csrrs	a1,minstreth,zero
+     14c:	08000073          	.insn	4, 0x08000073
+
+00000150 <loop>:
+     150:	0000006f          	jal	zero,150 <loop>
+
+00000154 <_ZL16matrix_step_descm>:
+     154:	03800793          	addi	a5,zero,56
+     158:	2ab7e0e3          	bltu	a5,a1,bf8 <_ZL16matrix_step_descm+0xaa4>
+     15c:	00259593          	slli	a1,a1,0x2
+     160:	00001717          	auipc	a4,0x1
+     164:	75070713          	addi	a4,a4,1872 # 18b0 <__fini_array_end>
+     168:	00e585b3          	add	a1,a1,a4
+     16c:	0005a783          	lw	a5,0(a1)
+     170:	00e787b3          	add	a5,a5,a4
+     174:	00078067          	jalr	zero,0(a5)
+     178:	00050693          	addi	a3,a0,0
+     17c:	00002617          	auipc	a2,0x2
+     180:	81860613          	addi	a2,a2,-2024 # 1994 <__fini_array_end+0xe4>
+     184:	01000713          	addi	a4,zero,16
+     188:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     18c:	02060087          	vle8.v	v1,(a2)
+     190:	020680a7          	vse8.v	v1,(a3)
+     194:	00f60633          	add	a2,a2,a5
+     198:	00f686b3          	add	a3,a3,a5
+     19c:	40f70733          	sub	a4,a4,a5
+     1a0:	fe0714e3          	bne	a4,zero,188 <_ZL16matrix_step_descm+0x34>
+     1a4:	00008067          	jalr	zero,0(ra)
+     1a8:	00050693          	addi	a3,a0,0
+     1ac:	00001617          	auipc	a2,0x1
+     1b0:	7f860613          	addi	a2,a2,2040 # 19a4 <__fini_array_end+0xf4>
+     1b4:	01000713          	addi	a4,zero,16
+     1b8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     1bc:	02060087          	vle8.v	v1,(a2)
+     1c0:	020680a7          	vse8.v	v1,(a3)
+     1c4:	00f60633          	add	a2,a2,a5
+     1c8:	00f686b3          	add	a3,a3,a5
+     1cc:	40f70733          	sub	a4,a4,a5
+     1d0:	fe0714e3          	bne	a4,zero,1b8 <_ZL16matrix_step_descm+0x64>
+     1d4:	00008067          	jalr	zero,0(ra)
+     1d8:	00050693          	addi	a3,a0,0
+     1dc:	00001617          	auipc	a2,0x1
+     1e0:	7d860613          	addi	a2,a2,2008 # 19b4 <__fini_array_end+0x104>
+     1e4:	01000713          	addi	a4,zero,16
+     1e8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     1ec:	02060087          	vle8.v	v1,(a2)
+     1f0:	020680a7          	vse8.v	v1,(a3)
+     1f4:	00f60633          	add	a2,a2,a5
+     1f8:	00f686b3          	add	a3,a3,a5
+     1fc:	40f70733          	sub	a4,a4,a5
+     200:	fe0714e3          	bne	a4,zero,1e8 <_ZL16matrix_step_descm+0x94>
+     204:	00008067          	jalr	zero,0(ra)
+     208:	00050693          	addi	a3,a0,0
+     20c:	00001617          	auipc	a2,0x1
+     210:	7b860613          	addi	a2,a2,1976 # 19c4 <__fini_array_end+0x114>
+     214:	01000713          	addi	a4,zero,16
+     218:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     21c:	02060087          	vle8.v	v1,(a2)
+     220:	020680a7          	vse8.v	v1,(a3)
+     224:	00f60633          	add	a2,a2,a5
+     228:	00f686b3          	add	a3,a3,a5
+     22c:	40f70733          	sub	a4,a4,a5
+     230:	fe0714e3          	bne	a4,zero,218 <_ZL16matrix_step_descm+0xc4>
+     234:	00008067          	jalr	zero,0(ra)
+     238:	00050693          	addi	a3,a0,0
+     23c:	00001617          	auipc	a2,0x1
+     240:	79860613          	addi	a2,a2,1944 # 19d4 <__fini_array_end+0x124>
+     244:	01000713          	addi	a4,zero,16
+     248:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     24c:	02060087          	vle8.v	v1,(a2)
+     250:	020680a7          	vse8.v	v1,(a3)
+     254:	00f60633          	add	a2,a2,a5
+     258:	00f686b3          	add	a3,a3,a5
+     25c:	40f70733          	sub	a4,a4,a5
+     260:	fe0714e3          	bne	a4,zero,248 <_ZL16matrix_step_descm+0xf4>
+     264:	00008067          	jalr	zero,0(ra)
+     268:	00050693          	addi	a3,a0,0
+     26c:	00001617          	auipc	a2,0x1
+     270:	77860613          	addi	a2,a2,1912 # 19e4 <__fini_array_end+0x134>
+     274:	01000713          	addi	a4,zero,16
+     278:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     27c:	02060087          	vle8.v	v1,(a2)
+     280:	020680a7          	vse8.v	v1,(a3)
+     284:	00f60633          	add	a2,a2,a5
+     288:	00f686b3          	add	a3,a3,a5
+     28c:	40f70733          	sub	a4,a4,a5
+     290:	fe0714e3          	bne	a4,zero,278 <_ZL16matrix_step_descm+0x124>
+     294:	00008067          	jalr	zero,0(ra)
+     298:	00050693          	addi	a3,a0,0
+     29c:	00001617          	auipc	a2,0x1
+     2a0:	75860613          	addi	a2,a2,1880 # 19f4 <__fini_array_end+0x144>
+     2a4:	01000713          	addi	a4,zero,16
+     2a8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     2ac:	02060087          	vle8.v	v1,(a2)
+     2b0:	020680a7          	vse8.v	v1,(a3)
+     2b4:	00f60633          	add	a2,a2,a5
+     2b8:	00f686b3          	add	a3,a3,a5
+     2bc:	40f70733          	sub	a4,a4,a5
+     2c0:	fe0714e3          	bne	a4,zero,2a8 <_ZL16matrix_step_descm+0x154>
+     2c4:	00008067          	jalr	zero,0(ra)
+     2c8:	00050693          	addi	a3,a0,0
+     2cc:	00001617          	auipc	a2,0x1
+     2d0:	73860613          	addi	a2,a2,1848 # 1a04 <__fini_array_end+0x154>
+     2d4:	01000713          	addi	a4,zero,16
+     2d8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     2dc:	02060087          	vle8.v	v1,(a2)
+     2e0:	020680a7          	vse8.v	v1,(a3)
+     2e4:	00f60633          	add	a2,a2,a5
+     2e8:	00f686b3          	add	a3,a3,a5
+     2ec:	40f70733          	sub	a4,a4,a5
+     2f0:	fe0714e3          	bne	a4,zero,2d8 <_ZL16matrix_step_descm+0x184>
+     2f4:	00008067          	jalr	zero,0(ra)
+     2f8:	00050693          	addi	a3,a0,0
+     2fc:	00001617          	auipc	a2,0x1
+     300:	71860613          	addi	a2,a2,1816 # 1a14 <__fini_array_end+0x164>
+     304:	01000713          	addi	a4,zero,16
+     308:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     30c:	02060087          	vle8.v	v1,(a2)
+     310:	020680a7          	vse8.v	v1,(a3)
+     314:	00f60633          	add	a2,a2,a5
+     318:	00f686b3          	add	a3,a3,a5
+     31c:	40f70733          	sub	a4,a4,a5
+     320:	fe0714e3          	bne	a4,zero,308 <_ZL16matrix_step_descm+0x1b4>
+     324:	00008067          	jalr	zero,0(ra)
+     328:	00050693          	addi	a3,a0,0
+     32c:	00001617          	auipc	a2,0x1
+     330:	6f860613          	addi	a2,a2,1784 # 1a24 <__fini_array_end+0x174>
+     334:	01000713          	addi	a4,zero,16
+     338:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     33c:	02060087          	vle8.v	v1,(a2)
+     340:	020680a7          	vse8.v	v1,(a3)
+     344:	00f60633          	add	a2,a2,a5
+     348:	00f686b3          	add	a3,a3,a5
+     34c:	40f70733          	sub	a4,a4,a5
+     350:	fe0714e3          	bne	a4,zero,338 <_ZL16matrix_step_descm+0x1e4>
+     354:	00008067          	jalr	zero,0(ra)
+     358:	00050693          	addi	a3,a0,0
+     35c:	00001617          	auipc	a2,0x1
+     360:	6d860613          	addi	a2,a2,1752 # 1a34 <__fini_array_end+0x184>
+     364:	01000713          	addi	a4,zero,16
+     368:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     36c:	02060087          	vle8.v	v1,(a2)
+     370:	020680a7          	vse8.v	v1,(a3)
+     374:	00f60633          	add	a2,a2,a5
+     378:	00f686b3          	add	a3,a3,a5
+     37c:	40f70733          	sub	a4,a4,a5
+     380:	fe0714e3          	bne	a4,zero,368 <_ZL16matrix_step_descm+0x214>
+     384:	00008067          	jalr	zero,0(ra)
+     388:	00050693          	addi	a3,a0,0
+     38c:	00001617          	auipc	a2,0x1
+     390:	6b860613          	addi	a2,a2,1720 # 1a44 <__fini_array_end+0x194>
+     394:	01000713          	addi	a4,zero,16
+     398:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     39c:	02060087          	vle8.v	v1,(a2)
+     3a0:	020680a7          	vse8.v	v1,(a3)
+     3a4:	00f60633          	add	a2,a2,a5
+     3a8:	00f686b3          	add	a3,a3,a5
+     3ac:	40f70733          	sub	a4,a4,a5
+     3b0:	fe0714e3          	bne	a4,zero,398 <_ZL16matrix_step_descm+0x244>
+     3b4:	00008067          	jalr	zero,0(ra)
+     3b8:	00050693          	addi	a3,a0,0
+     3bc:	00001617          	auipc	a2,0x1
+     3c0:	69860613          	addi	a2,a2,1688 # 1a54 <__fini_array_end+0x1a4>
+     3c4:	01000713          	addi	a4,zero,16
+     3c8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     3cc:	02060087          	vle8.v	v1,(a2)
+     3d0:	020680a7          	vse8.v	v1,(a3)
+     3d4:	00f60633          	add	a2,a2,a5
+     3d8:	00f686b3          	add	a3,a3,a5
+     3dc:	40f70733          	sub	a4,a4,a5
+     3e0:	fe0714e3          	bne	a4,zero,3c8 <_ZL16matrix_step_descm+0x274>
+     3e4:	00008067          	jalr	zero,0(ra)
+     3e8:	00050693          	addi	a3,a0,0
+     3ec:	00001617          	auipc	a2,0x1
+     3f0:	67860613          	addi	a2,a2,1656 # 1a64 <__fini_array_end+0x1b4>
+     3f4:	01000713          	addi	a4,zero,16
+     3f8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     3fc:	02060087          	vle8.v	v1,(a2)
+     400:	020680a7          	vse8.v	v1,(a3)
+     404:	00f60633          	add	a2,a2,a5
+     408:	00f686b3          	add	a3,a3,a5
+     40c:	40f70733          	sub	a4,a4,a5
+     410:	fe0714e3          	bne	a4,zero,3f8 <_ZL16matrix_step_descm+0x2a4>
+     414:	00008067          	jalr	zero,0(ra)
+     418:	00050693          	addi	a3,a0,0
+     41c:	00001617          	auipc	a2,0x1
+     420:	65860613          	addi	a2,a2,1624 # 1a74 <__fini_array_end+0x1c4>
+     424:	01000713          	addi	a4,zero,16
+     428:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     42c:	02060087          	vle8.v	v1,(a2)
+     430:	020680a7          	vse8.v	v1,(a3)
+     434:	00f60633          	add	a2,a2,a5
+     438:	00f686b3          	add	a3,a3,a5
+     43c:	40f70733          	sub	a4,a4,a5
+     440:	fe0714e3          	bne	a4,zero,428 <_ZL16matrix_step_descm+0x2d4>
+     444:	00008067          	jalr	zero,0(ra)
+     448:	00050693          	addi	a3,a0,0
+     44c:	00001617          	auipc	a2,0x1
+     450:	63860613          	addi	a2,a2,1592 # 1a84 <__fini_array_end+0x1d4>
+     454:	01000713          	addi	a4,zero,16
+     458:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     45c:	02060087          	vle8.v	v1,(a2)
+     460:	020680a7          	vse8.v	v1,(a3)
+     464:	00f60633          	add	a2,a2,a5
+     468:	00f686b3          	add	a3,a3,a5
+     46c:	40f70733          	sub	a4,a4,a5
+     470:	fe0714e3          	bne	a4,zero,458 <_ZL16matrix_step_descm+0x304>
+     474:	00008067          	jalr	zero,0(ra)
+     478:	00050693          	addi	a3,a0,0
+     47c:	00001617          	auipc	a2,0x1
+     480:	61860613          	addi	a2,a2,1560 # 1a94 <__fini_array_end+0x1e4>
+     484:	01000713          	addi	a4,zero,16
+     488:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     48c:	02060087          	vle8.v	v1,(a2)
+     490:	020680a7          	vse8.v	v1,(a3)
+     494:	00f60633          	add	a2,a2,a5
+     498:	00f686b3          	add	a3,a3,a5
+     49c:	40f70733          	sub	a4,a4,a5
+     4a0:	fe0714e3          	bne	a4,zero,488 <_ZL16matrix_step_descm+0x334>
+     4a4:	00008067          	jalr	zero,0(ra)
+     4a8:	00050693          	addi	a3,a0,0
+     4ac:	00001617          	auipc	a2,0x1
+     4b0:	5f860613          	addi	a2,a2,1528 # 1aa4 <__fini_array_end+0x1f4>
+     4b4:	01000713          	addi	a4,zero,16
+     4b8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     4bc:	02060087          	vle8.v	v1,(a2)
+     4c0:	020680a7          	vse8.v	v1,(a3)
+     4c4:	00f60633          	add	a2,a2,a5
+     4c8:	00f686b3          	add	a3,a3,a5
+     4cc:	40f70733          	sub	a4,a4,a5
+     4d0:	fe0714e3          	bne	a4,zero,4b8 <_ZL16matrix_step_descm+0x364>
+     4d4:	00008067          	jalr	zero,0(ra)
+     4d8:	00050693          	addi	a3,a0,0
+     4dc:	00001617          	auipc	a2,0x1
+     4e0:	5d860613          	addi	a2,a2,1496 # 1ab4 <__fini_array_end+0x204>
+     4e4:	01000713          	addi	a4,zero,16
+     4e8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     4ec:	02060087          	vle8.v	v1,(a2)
+     4f0:	020680a7          	vse8.v	v1,(a3)
+     4f4:	00f60633          	add	a2,a2,a5
+     4f8:	00f686b3          	add	a3,a3,a5
+     4fc:	40f70733          	sub	a4,a4,a5
+     500:	fe0714e3          	bne	a4,zero,4e8 <_ZL16matrix_step_descm+0x394>
+     504:	00008067          	jalr	zero,0(ra)
+     508:	00050693          	addi	a3,a0,0
+     50c:	00001617          	auipc	a2,0x1
+     510:	5b860613          	addi	a2,a2,1464 # 1ac4 <__fini_array_end+0x214>
+     514:	01000713          	addi	a4,zero,16
+     518:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     51c:	02060087          	vle8.v	v1,(a2)
+     520:	020680a7          	vse8.v	v1,(a3)
+     524:	00f60633          	add	a2,a2,a5
+     528:	00f686b3          	add	a3,a3,a5
+     52c:	40f70733          	sub	a4,a4,a5
+     530:	fe0714e3          	bne	a4,zero,518 <_ZL16matrix_step_descm+0x3c4>
+     534:	00008067          	jalr	zero,0(ra)
+     538:	00050693          	addi	a3,a0,0
+     53c:	00001617          	auipc	a2,0x1
+     540:	59860613          	addi	a2,a2,1432 # 1ad4 <__fini_array_end+0x224>
+     544:	01000713          	addi	a4,zero,16
+     548:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     54c:	02060087          	vle8.v	v1,(a2)
+     550:	020680a7          	vse8.v	v1,(a3)
+     554:	00f60633          	add	a2,a2,a5
+     558:	00f686b3          	add	a3,a3,a5
+     55c:	40f70733          	sub	a4,a4,a5
+     560:	fe0714e3          	bne	a4,zero,548 <_ZL16matrix_step_descm+0x3f4>
+     564:	00008067          	jalr	zero,0(ra)
+     568:	00050693          	addi	a3,a0,0
+     56c:	00001617          	auipc	a2,0x1
+     570:	57860613          	addi	a2,a2,1400 # 1ae4 <__fini_array_end+0x234>
+     574:	01000713          	addi	a4,zero,16
+     578:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     57c:	02060087          	vle8.v	v1,(a2)
+     580:	020680a7          	vse8.v	v1,(a3)
+     584:	00f60633          	add	a2,a2,a5
+     588:	00f686b3          	add	a3,a3,a5
+     58c:	40f70733          	sub	a4,a4,a5
+     590:	fe0714e3          	bne	a4,zero,578 <_ZL16matrix_step_descm+0x424>
+     594:	00008067          	jalr	zero,0(ra)
+     598:	00050693          	addi	a3,a0,0
+     59c:	00001617          	auipc	a2,0x1
+     5a0:	55860613          	addi	a2,a2,1368 # 1af4 <__fini_array_end+0x244>
+     5a4:	01000713          	addi	a4,zero,16
+     5a8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     5ac:	02060087          	vle8.v	v1,(a2)
+     5b0:	020680a7          	vse8.v	v1,(a3)
+     5b4:	00f60633          	add	a2,a2,a5
+     5b8:	00f686b3          	add	a3,a3,a5
+     5bc:	40f70733          	sub	a4,a4,a5
+     5c0:	fe0714e3          	bne	a4,zero,5a8 <_ZL16matrix_step_descm+0x454>
+     5c4:	00008067          	jalr	zero,0(ra)
+     5c8:	00050693          	addi	a3,a0,0
+     5cc:	00001617          	auipc	a2,0x1
+     5d0:	53860613          	addi	a2,a2,1336 # 1b04 <__fini_array_end+0x254>
+     5d4:	01000713          	addi	a4,zero,16
+     5d8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     5dc:	02060087          	vle8.v	v1,(a2)
+     5e0:	020680a7          	vse8.v	v1,(a3)
+     5e4:	00f60633          	add	a2,a2,a5
+     5e8:	00f686b3          	add	a3,a3,a5
+     5ec:	40f70733          	sub	a4,a4,a5
+     5f0:	fe0714e3          	bne	a4,zero,5d8 <_ZL16matrix_step_descm+0x484>
+     5f4:	00008067          	jalr	zero,0(ra)
+     5f8:	00050693          	addi	a3,a0,0
+     5fc:	00001617          	auipc	a2,0x1
+     600:	51860613          	addi	a2,a2,1304 # 1b14 <__fini_array_end+0x264>
+     604:	01000713          	addi	a4,zero,16
+     608:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     60c:	02060087          	vle8.v	v1,(a2)
+     610:	020680a7          	vse8.v	v1,(a3)
+     614:	00f60633          	add	a2,a2,a5
+     618:	00f686b3          	add	a3,a3,a5
+     61c:	40f70733          	sub	a4,a4,a5
+     620:	fe0714e3          	bne	a4,zero,608 <_ZL16matrix_step_descm+0x4b4>
+     624:	00008067          	jalr	zero,0(ra)
+     628:	00050693          	addi	a3,a0,0
+     62c:	00001617          	auipc	a2,0x1
+     630:	4f860613          	addi	a2,a2,1272 # 1b24 <__fini_array_end+0x274>
+     634:	01000713          	addi	a4,zero,16
+     638:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     63c:	02060087          	vle8.v	v1,(a2)
+     640:	020680a7          	vse8.v	v1,(a3)
+     644:	00f60633          	add	a2,a2,a5
+     648:	00f686b3          	add	a3,a3,a5
+     64c:	40f70733          	sub	a4,a4,a5
+     650:	fe0714e3          	bne	a4,zero,638 <_ZL16matrix_step_descm+0x4e4>
+     654:	00008067          	jalr	zero,0(ra)
+     658:	00050693          	addi	a3,a0,0
+     65c:	00001617          	auipc	a2,0x1
+     660:	4d860613          	addi	a2,a2,1240 # 1b34 <__fini_array_end+0x284>
+     664:	01000713          	addi	a4,zero,16
+     668:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     66c:	02060087          	vle8.v	v1,(a2)
+     670:	020680a7          	vse8.v	v1,(a3)
+     674:	00f60633          	add	a2,a2,a5
+     678:	00f686b3          	add	a3,a3,a5
+     67c:	40f70733          	sub	a4,a4,a5
+     680:	fe0714e3          	bne	a4,zero,668 <_ZL16matrix_step_descm+0x514>
+     684:	00008067          	jalr	zero,0(ra)
+     688:	00050693          	addi	a3,a0,0
+     68c:	00001617          	auipc	a2,0x1
+     690:	4b860613          	addi	a2,a2,1208 # 1b44 <__fini_array_end+0x294>
+     694:	01000713          	addi	a4,zero,16
+     698:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     69c:	02060087          	vle8.v	v1,(a2)
+     6a0:	020680a7          	vse8.v	v1,(a3)
+     6a4:	00f60633          	add	a2,a2,a5
+     6a8:	00f686b3          	add	a3,a3,a5
+     6ac:	40f70733          	sub	a4,a4,a5
+     6b0:	fe0714e3          	bne	a4,zero,698 <_ZL16matrix_step_descm+0x544>
+     6b4:	00008067          	jalr	zero,0(ra)
+     6b8:	00050693          	addi	a3,a0,0
+     6bc:	00001617          	auipc	a2,0x1
+     6c0:	49860613          	addi	a2,a2,1176 # 1b54 <__fini_array_end+0x2a4>
+     6c4:	01000713          	addi	a4,zero,16
+     6c8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     6cc:	02060087          	vle8.v	v1,(a2)
+     6d0:	020680a7          	vse8.v	v1,(a3)
+     6d4:	00f60633          	add	a2,a2,a5
+     6d8:	00f686b3          	add	a3,a3,a5
+     6dc:	40f70733          	sub	a4,a4,a5
+     6e0:	fe0714e3          	bne	a4,zero,6c8 <_ZL16matrix_step_descm+0x574>
+     6e4:	00008067          	jalr	zero,0(ra)
+     6e8:	00050693          	addi	a3,a0,0
+     6ec:	00001617          	auipc	a2,0x1
+     6f0:	47860613          	addi	a2,a2,1144 # 1b64 <__fini_array_end+0x2b4>
+     6f4:	01000713          	addi	a4,zero,16
+     6f8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     6fc:	02060087          	vle8.v	v1,(a2)
+     700:	020680a7          	vse8.v	v1,(a3)
+     704:	00f60633          	add	a2,a2,a5
+     708:	00f686b3          	add	a3,a3,a5
+     70c:	40f70733          	sub	a4,a4,a5
+     710:	fe0714e3          	bne	a4,zero,6f8 <_ZL16matrix_step_descm+0x5a4>
+     714:	00008067          	jalr	zero,0(ra)
+     718:	00050693          	addi	a3,a0,0
+     71c:	00001617          	auipc	a2,0x1
+     720:	45860613          	addi	a2,a2,1112 # 1b74 <__fini_array_end+0x2c4>
+     724:	01000713          	addi	a4,zero,16
+     728:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     72c:	02060087          	vle8.v	v1,(a2)
+     730:	020680a7          	vse8.v	v1,(a3)
+     734:	00f60633          	add	a2,a2,a5
+     738:	00f686b3          	add	a3,a3,a5
+     73c:	40f70733          	sub	a4,a4,a5
+     740:	fe0714e3          	bne	a4,zero,728 <_ZL16matrix_step_descm+0x5d4>
+     744:	00008067          	jalr	zero,0(ra)
+     748:	00050693          	addi	a3,a0,0
+     74c:	00001617          	auipc	a2,0x1
+     750:	43860613          	addi	a2,a2,1080 # 1b84 <__fini_array_end+0x2d4>
+     754:	01000713          	addi	a4,zero,16
+     758:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     75c:	02060087          	vle8.v	v1,(a2)
+     760:	020680a7          	vse8.v	v1,(a3)
+     764:	00f60633          	add	a2,a2,a5
+     768:	00f686b3          	add	a3,a3,a5
+     76c:	40f70733          	sub	a4,a4,a5
+     770:	fe0714e3          	bne	a4,zero,758 <_ZL16matrix_step_descm+0x604>
+     774:	00008067          	jalr	zero,0(ra)
+     778:	00050693          	addi	a3,a0,0
+     77c:	00001617          	auipc	a2,0x1
+     780:	41860613          	addi	a2,a2,1048 # 1b94 <__fini_array_end+0x2e4>
+     784:	01000713          	addi	a4,zero,16
+     788:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     78c:	02060087          	vle8.v	v1,(a2)
+     790:	020680a7          	vse8.v	v1,(a3)
+     794:	00f60633          	add	a2,a2,a5
+     798:	00f686b3          	add	a3,a3,a5
+     79c:	40f70733          	sub	a4,a4,a5
+     7a0:	fe0714e3          	bne	a4,zero,788 <_ZL16matrix_step_descm+0x634>
+     7a4:	00008067          	jalr	zero,0(ra)
+     7a8:	00050693          	addi	a3,a0,0
+     7ac:	00001617          	auipc	a2,0x1
+     7b0:	3f860613          	addi	a2,a2,1016 # 1ba4 <__fini_array_end+0x2f4>
+     7b4:	01000713          	addi	a4,zero,16
+     7b8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     7bc:	02060087          	vle8.v	v1,(a2)
+     7c0:	020680a7          	vse8.v	v1,(a3)
+     7c4:	00f60633          	add	a2,a2,a5
+     7c8:	00f686b3          	add	a3,a3,a5
+     7cc:	40f70733          	sub	a4,a4,a5
+     7d0:	fe0714e3          	bne	a4,zero,7b8 <_ZL16matrix_step_descm+0x664>
+     7d4:	00008067          	jalr	zero,0(ra)
+     7d8:	00050693          	addi	a3,a0,0
+     7dc:	00001617          	auipc	a2,0x1
+     7e0:	3d860613          	addi	a2,a2,984 # 1bb4 <__fini_array_end+0x304>
+     7e4:	01000713          	addi	a4,zero,16
+     7e8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     7ec:	02060087          	vle8.v	v1,(a2)
+     7f0:	020680a7          	vse8.v	v1,(a3)
+     7f4:	00f60633          	add	a2,a2,a5
+     7f8:	00f686b3          	add	a3,a3,a5
+     7fc:	40f70733          	sub	a4,a4,a5
+     800:	fe0714e3          	bne	a4,zero,7e8 <_ZL16matrix_step_descm+0x694>
+     804:	00008067          	jalr	zero,0(ra)
+     808:	00050693          	addi	a3,a0,0
+     80c:	00001617          	auipc	a2,0x1
+     810:	3b860613          	addi	a2,a2,952 # 1bc4 <__fini_array_end+0x314>
+     814:	01000713          	addi	a4,zero,16
+     818:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     81c:	02060087          	vle8.v	v1,(a2)
+     820:	020680a7          	vse8.v	v1,(a3)
+     824:	00f60633          	add	a2,a2,a5
+     828:	00f686b3          	add	a3,a3,a5
+     82c:	40f70733          	sub	a4,a4,a5
+     830:	fe0714e3          	bne	a4,zero,818 <_ZL16matrix_step_descm+0x6c4>
+     834:	00008067          	jalr	zero,0(ra)
+     838:	00050693          	addi	a3,a0,0
+     83c:	00001617          	auipc	a2,0x1
+     840:	39860613          	addi	a2,a2,920 # 1bd4 <__fini_array_end+0x324>
+     844:	01000713          	addi	a4,zero,16
+     848:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     84c:	02060087          	vle8.v	v1,(a2)
+     850:	020680a7          	vse8.v	v1,(a3)
+     854:	00f60633          	add	a2,a2,a5
+     858:	00f686b3          	add	a3,a3,a5
+     85c:	40f70733          	sub	a4,a4,a5
+     860:	fe0714e3          	bne	a4,zero,848 <_ZL16matrix_step_descm+0x6f4>
+     864:	00008067          	jalr	zero,0(ra)
+     868:	00050693          	addi	a3,a0,0
+     86c:	00001617          	auipc	a2,0x1
+     870:	37860613          	addi	a2,a2,888 # 1be4 <__fini_array_end+0x334>
+     874:	01000713          	addi	a4,zero,16
+     878:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     87c:	02060087          	vle8.v	v1,(a2)
+     880:	020680a7          	vse8.v	v1,(a3)
+     884:	00f60633          	add	a2,a2,a5
+     888:	00f686b3          	add	a3,a3,a5
+     88c:	40f70733          	sub	a4,a4,a5
+     890:	fe0714e3          	bne	a4,zero,878 <_ZL16matrix_step_descm+0x724>
+     894:	00008067          	jalr	zero,0(ra)
+     898:	00050693          	addi	a3,a0,0
+     89c:	00001617          	auipc	a2,0x1
+     8a0:	35860613          	addi	a2,a2,856 # 1bf4 <__fini_array_end+0x344>
+     8a4:	01000713          	addi	a4,zero,16
+     8a8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     8ac:	02060087          	vle8.v	v1,(a2)
+     8b0:	020680a7          	vse8.v	v1,(a3)
+     8b4:	00f60633          	add	a2,a2,a5
+     8b8:	00f686b3          	add	a3,a3,a5
+     8bc:	40f70733          	sub	a4,a4,a5
+     8c0:	fe0714e3          	bne	a4,zero,8a8 <_ZL16matrix_step_descm+0x754>
+     8c4:	00008067          	jalr	zero,0(ra)
+     8c8:	00050693          	addi	a3,a0,0
+     8cc:	00001617          	auipc	a2,0x1
+     8d0:	33860613          	addi	a2,a2,824 # 1c04 <__fini_array_end+0x354>
+     8d4:	01000713          	addi	a4,zero,16
+     8d8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     8dc:	02060087          	vle8.v	v1,(a2)
+     8e0:	020680a7          	vse8.v	v1,(a3)
+     8e4:	00f60633          	add	a2,a2,a5
+     8e8:	00f686b3          	add	a3,a3,a5
+     8ec:	40f70733          	sub	a4,a4,a5
+     8f0:	fe0714e3          	bne	a4,zero,8d8 <_ZL16matrix_step_descm+0x784>
+     8f4:	00008067          	jalr	zero,0(ra)
+     8f8:	00050693          	addi	a3,a0,0
+     8fc:	00001617          	auipc	a2,0x1
+     900:	31860613          	addi	a2,a2,792 # 1c14 <__fini_array_end+0x364>
+     904:	01000713          	addi	a4,zero,16
+     908:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     90c:	02060087          	vle8.v	v1,(a2)
+     910:	020680a7          	vse8.v	v1,(a3)
+     914:	00f60633          	add	a2,a2,a5
+     918:	00f686b3          	add	a3,a3,a5
+     91c:	40f70733          	sub	a4,a4,a5
+     920:	fe0714e3          	bne	a4,zero,908 <_ZL16matrix_step_descm+0x7b4>
+     924:	00008067          	jalr	zero,0(ra)
+     928:	00050693          	addi	a3,a0,0
+     92c:	00001617          	auipc	a2,0x1
+     930:	2f860613          	addi	a2,a2,760 # 1c24 <__fini_array_end+0x374>
+     934:	01000713          	addi	a4,zero,16
+     938:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     93c:	02060087          	vle8.v	v1,(a2)
+     940:	020680a7          	vse8.v	v1,(a3)
+     944:	00f60633          	add	a2,a2,a5
+     948:	00f686b3          	add	a3,a3,a5
+     94c:	40f70733          	sub	a4,a4,a5
+     950:	fe0714e3          	bne	a4,zero,938 <_ZL16matrix_step_descm+0x7e4>
+     954:	00008067          	jalr	zero,0(ra)
+     958:	00050693          	addi	a3,a0,0
+     95c:	00001617          	auipc	a2,0x1
+     960:	2d860613          	addi	a2,a2,728 # 1c34 <__fini_array_end+0x384>
+     964:	01000713          	addi	a4,zero,16
+     968:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     96c:	02060087          	vle8.v	v1,(a2)
+     970:	020680a7          	vse8.v	v1,(a3)
+     974:	00f60633          	add	a2,a2,a5
+     978:	00f686b3          	add	a3,a3,a5
+     97c:	40f70733          	sub	a4,a4,a5
+     980:	fe0714e3          	bne	a4,zero,968 <_ZL16matrix_step_descm+0x814>
+     984:	00008067          	jalr	zero,0(ra)
+     988:	00050693          	addi	a3,a0,0
+     98c:	00001617          	auipc	a2,0x1
+     990:	2b860613          	addi	a2,a2,696 # 1c44 <__fini_array_end+0x394>
+     994:	01000713          	addi	a4,zero,16
+     998:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     99c:	02060087          	vle8.v	v1,(a2)
+     9a0:	020680a7          	vse8.v	v1,(a3)
+     9a4:	00f60633          	add	a2,a2,a5
+     9a8:	00f686b3          	add	a3,a3,a5
+     9ac:	40f70733          	sub	a4,a4,a5
+     9b0:	fe0714e3          	bne	a4,zero,998 <_ZL16matrix_step_descm+0x844>
+     9b4:	00008067          	jalr	zero,0(ra)
+     9b8:	00050693          	addi	a3,a0,0
+     9bc:	00001617          	auipc	a2,0x1
+     9c0:	29860613          	addi	a2,a2,664 # 1c54 <__fini_array_end+0x3a4>
+     9c4:	01000713          	addi	a4,zero,16
+     9c8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     9cc:	02060087          	vle8.v	v1,(a2)
+     9d0:	020680a7          	vse8.v	v1,(a3)
+     9d4:	00f60633          	add	a2,a2,a5
+     9d8:	00f686b3          	add	a3,a3,a5
+     9dc:	40f70733          	sub	a4,a4,a5
+     9e0:	fe0714e3          	bne	a4,zero,9c8 <_ZL16matrix_step_descm+0x874>
+     9e4:	00008067          	jalr	zero,0(ra)
+     9e8:	00050693          	addi	a3,a0,0
+     9ec:	00001617          	auipc	a2,0x1
+     9f0:	27860613          	addi	a2,a2,632 # 1c64 <__fini_array_end+0x3b4>
+     9f4:	01000713          	addi	a4,zero,16
+     9f8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     9fc:	02060087          	vle8.v	v1,(a2)
+     a00:	020680a7          	vse8.v	v1,(a3)
+     a04:	00f60633          	add	a2,a2,a5
+     a08:	00f686b3          	add	a3,a3,a5
+     a0c:	40f70733          	sub	a4,a4,a5
+     a10:	fe0714e3          	bne	a4,zero,9f8 <_ZL16matrix_step_descm+0x8a4>
+     a14:	00008067          	jalr	zero,0(ra)
+     a18:	00050693          	addi	a3,a0,0
+     a1c:	00001617          	auipc	a2,0x1
+     a20:	25860613          	addi	a2,a2,600 # 1c74 <__fini_array_end+0x3c4>
+     a24:	01000713          	addi	a4,zero,16
+     a28:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     a2c:	02060087          	vle8.v	v1,(a2)
+     a30:	020680a7          	vse8.v	v1,(a3)
+     a34:	00f60633          	add	a2,a2,a5
+     a38:	00f686b3          	add	a3,a3,a5
+     a3c:	40f70733          	sub	a4,a4,a5
+     a40:	fe0714e3          	bne	a4,zero,a28 <_ZL16matrix_step_descm+0x8d4>
+     a44:	00008067          	jalr	zero,0(ra)
+     a48:	00050693          	addi	a3,a0,0
+     a4c:	00001617          	auipc	a2,0x1
+     a50:	23860613          	addi	a2,a2,568 # 1c84 <__fini_array_end+0x3d4>
+     a54:	01000713          	addi	a4,zero,16
+     a58:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     a5c:	02060087          	vle8.v	v1,(a2)
+     a60:	020680a7          	vse8.v	v1,(a3)
+     a64:	00f60633          	add	a2,a2,a5
+     a68:	00f686b3          	add	a3,a3,a5
+     a6c:	40f70733          	sub	a4,a4,a5
+     a70:	fe0714e3          	bne	a4,zero,a58 <_ZL16matrix_step_descm+0x904>
+     a74:	00008067          	jalr	zero,0(ra)
+     a78:	00050693          	addi	a3,a0,0
+     a7c:	00001617          	auipc	a2,0x1
+     a80:	21860613          	addi	a2,a2,536 # 1c94 <__fini_array_end+0x3e4>
+     a84:	01000713          	addi	a4,zero,16
+     a88:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     a8c:	02060087          	vle8.v	v1,(a2)
+     a90:	020680a7          	vse8.v	v1,(a3)
+     a94:	00f60633          	add	a2,a2,a5
+     a98:	00f686b3          	add	a3,a3,a5
+     a9c:	40f70733          	sub	a4,a4,a5
+     aa0:	fe0714e3          	bne	a4,zero,a88 <_ZL16matrix_step_descm+0x934>
+     aa4:	00008067          	jalr	zero,0(ra)
+     aa8:	00050693          	addi	a3,a0,0
+     aac:	00001617          	auipc	a2,0x1
+     ab0:	1f860613          	addi	a2,a2,504 # 1ca4 <__fini_array_end+0x3f4>
+     ab4:	01000713          	addi	a4,zero,16
+     ab8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     abc:	02060087          	vle8.v	v1,(a2)
+     ac0:	020680a7          	vse8.v	v1,(a3)
+     ac4:	00f60633          	add	a2,a2,a5
+     ac8:	00f686b3          	add	a3,a3,a5
+     acc:	40f70733          	sub	a4,a4,a5
+     ad0:	fe0714e3          	bne	a4,zero,ab8 <_ZL16matrix_step_descm+0x964>
+     ad4:	00008067          	jalr	zero,0(ra)
+     ad8:	00050693          	addi	a3,a0,0
+     adc:	00001617          	auipc	a2,0x1
+     ae0:	1d860613          	addi	a2,a2,472 # 1cb4 <__fini_array_end+0x404>
+     ae4:	01000713          	addi	a4,zero,16
+     ae8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     aec:	02060087          	vle8.v	v1,(a2)
+     af0:	020680a7          	vse8.v	v1,(a3)
+     af4:	00f60633          	add	a2,a2,a5
+     af8:	00f686b3          	add	a3,a3,a5
+     afc:	40f70733          	sub	a4,a4,a5
+     b00:	fe0714e3          	bne	a4,zero,ae8 <_ZL16matrix_step_descm+0x994>
+     b04:	00008067          	jalr	zero,0(ra)
+     b08:	00050693          	addi	a3,a0,0
+     b0c:	00001617          	auipc	a2,0x1
+     b10:	1b860613          	addi	a2,a2,440 # 1cc4 <__fini_array_end+0x414>
+     b14:	01000713          	addi	a4,zero,16
+     b18:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     b1c:	02060087          	vle8.v	v1,(a2)
+     b20:	020680a7          	vse8.v	v1,(a3)
+     b24:	00f60633          	add	a2,a2,a5
+     b28:	00f686b3          	add	a3,a3,a5
+     b2c:	40f70733          	sub	a4,a4,a5
+     b30:	fe0714e3          	bne	a4,zero,b18 <_ZL16matrix_step_descm+0x9c4>
+     b34:	00008067          	jalr	zero,0(ra)
+     b38:	00050693          	addi	a3,a0,0
+     b3c:	00001617          	auipc	a2,0x1
+     b40:	19860613          	addi	a2,a2,408 # 1cd4 <__fini_array_end+0x424>
+     b44:	01000713          	addi	a4,zero,16
+     b48:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     b4c:	02060087          	vle8.v	v1,(a2)
+     b50:	020680a7          	vse8.v	v1,(a3)
+     b54:	00f60633          	add	a2,a2,a5
+     b58:	00f686b3          	add	a3,a3,a5
+     b5c:	40f70733          	sub	a4,a4,a5
+     b60:	fe0714e3          	bne	a4,zero,b48 <_ZL16matrix_step_descm+0x9f4>
+     b64:	00008067          	jalr	zero,0(ra)
+     b68:	00050693          	addi	a3,a0,0
+     b6c:	00001617          	auipc	a2,0x1
+     b70:	17860613          	addi	a2,a2,376 # 1ce4 <__fini_array_end+0x434>
+     b74:	01000713          	addi	a4,zero,16
+     b78:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     b7c:	02060087          	vle8.v	v1,(a2)
+     b80:	020680a7          	vse8.v	v1,(a3)
+     b84:	00f60633          	add	a2,a2,a5
+     b88:	00f686b3          	add	a3,a3,a5
+     b8c:	40f70733          	sub	a4,a4,a5
+     b90:	fe0714e3          	bne	a4,zero,b78 <_ZL16matrix_step_descm+0xa24>
+     b94:	00008067          	jalr	zero,0(ra)
+     b98:	00050693          	addi	a3,a0,0
+     b9c:	00001617          	auipc	a2,0x1
+     ba0:	15860613          	addi	a2,a2,344 # 1cf4 <__fini_array_end+0x444>
+     ba4:	01000713          	addi	a4,zero,16
+     ba8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     bac:	02060087          	vle8.v	v1,(a2)
+     bb0:	020680a7          	vse8.v	v1,(a3)
+     bb4:	00f60633          	add	a2,a2,a5
+     bb8:	00f686b3          	add	a3,a3,a5
+     bbc:	40f70733          	sub	a4,a4,a5
+     bc0:	fe0714e3          	bne	a4,zero,ba8 <_ZL16matrix_step_descm+0xa54>
+     bc4:	00008067          	jalr	zero,0(ra)
+     bc8:	00050693          	addi	a3,a0,0
+     bcc:	00001617          	auipc	a2,0x1
+     bd0:	13860613          	addi	a2,a2,312 # 1d04 <__fini_array_end+0x454>
+     bd4:	01000713          	addi	a4,zero,16
+     bd8:	0c0777d7          	vsetvli	a5,a4,e8,m1,ta,ma
+     bdc:	02060087          	vle8.v	v1,(a2)
+     be0:	020680a7          	vse8.v	v1,(a3)
+     be4:	00f60633          	add	a2,a2,a5
+     be8:	00f686b3          	add	a3,a3,a5
+     bec:	40f70733          	sub	a4,a4,a5
+     bf0:	fe0714e3          	bne	a4,zero,bd8 <_ZL16matrix_step_descm+0xa84>
+     bf4:	00008067          	jalr	zero,0(ra)
+     bf8:	00052023          	sw	zero,0(a0)
+     bfc:	00052223          	sw	zero,4(a0)
+     c00:	00050423          	sb	zero,8(a0)
+     c04:	000504a3          	sb	zero,9(a0)
+     c08:	00050523          	sb	zero,10(a0)
+     c0c:	000505a3          	sb	zero,11(a0)
+     c10:	00050623          	sb	zero,12(a0)
+     c14:	00008067          	jalr	zero,0(ra)
+
+00000c18 <main>:
+     c18:	fc010113          	addi	sp,sp,-64
+     c1c:	02112e23          	sw	ra,60(sp)
+     c20:	02812c23          	sw	s0,56(sp)
+     c24:	00010797          	auipc	a5,0x10
+     c28:	3dc78793          	addi	a5,a5,988 # 11000 <__heap_start+0x780>
+     c2c:	0000f717          	auipc	a4,0xf
+     c30:	3d470713          	addi	a4,a4,980 # 10000 <matrix_lhs_input>
+     c34:	80e7a023          	sw	a4,-2048(a5)
+     c38:	a0018713          	addi	a4,gp,-1536 # 10200 <matrix_rhs_input>
+     c3c:	80e7a223          	sw	a4,-2044(a5)
+     c40:	c0018713          	addi	a4,gp,-1024 # 10400 <matrix_output>
+     c44:	80e7a423          	sw	a4,-2040(a5)
+     c48:	8007a623          	sw	zero,-2036(a5)
+     c4c:	8007a823          	sw	zero,-2032(a5)
+     c50:	8147a783          	lw	a5,-2028(a5)
+     c54:	0c079a63          	bne	a5,zero,d28 <main+0x110>
+     c58:	00010417          	auipc	s0,0x10
+     c5c:	3a840413          	addi	s0,s0,936 # 11000 <__heap_start+0x780>
+     c60:	0201a583          	lw	a1,32(gp) # 10820 <matrix_step_id>
+     c64:	01010513          	addi	a0,sp,16
+     c68:	cecff0ef          	jal	ra,154 <_ZL16matrix_step_descm>
+     c6c:	01412783          	lw	a5,20(sp)
+     c70:	82f42223          	sw	a5,-2012(s0)
+     c74:	82042783          	lw	a5,-2016(s0)
+     c78:	00001737          	lui	a4,0x1
+     c7c:	00e7e7b3          	or	a5,a5,a4
+     c80:	80f42e23          	sw	a5,-2020(s0)
+     c84:	82042783          	lw	a5,-2016(s0)
+     c88:	10070713          	addi	a4,a4,256 # 1100 <matrix_step_smlal_4v+0x10>
+     c8c:	00e7e7b3          	or	a5,a5,a4
+     c90:	80f42e23          	sw	a5,-2020(s0)
+     c94:	82042783          	lw	a5,-2016(s0)
+     c98:	81842703          	lw	a4,-2024(s0)
+     c9c:	5a5a06b7          	lui	a3,0x5a5a0
+     ca0:	00d7e7b3          	or	a5,a5,a3
+     ca4:	00e78e63          	beq	a5,a4,cc0 <main+0xa8>
+     ca8:	00040713          	addi	a4,s0,0
+     cac:	00068613          	addi	a2,a3,0 # 5a5a0000 <__extbss_end__+0x3a5a0000>
+     cb0:	82072783          	lw	a5,-2016(a4)
+     cb4:	81872683          	lw	a3,-2024(a4)
+     cb8:	00c7e7b3          	or	a5,a5,a2
+     cbc:	fed79ae3          	bne	a5,a3,cb0 <main+0x98>
+     cc0:	00010417          	auipc	s0,0x10
+     cc4:	34040413          	addi	s0,s0,832 # 11000 <__heap_start+0x780>
+     cc8:	82042783          	lw	a5,-2016(s0)
+     ccc:	00001737          	lui	a4,0x1
+     cd0:	20070713          	addi	a4,a4,512 # 1200 <matrix_step_mova_t2v_q_single+0x8>
+     cd4:	00e7e7b3          	or	a5,a5,a4
+     cd8:	80f42e23          	sw	a5,-2020(s0)
+     cdc:	b800d073          	csrrwi	zero,mcycleh,1
+     ce0:	ff000513          	addi	a0,zero,-16
+     ce4:	b0051573          	csrrw	a0,mcycle,a0
+     ce8:	b8002773          	csrrs	a4,mcycleh,zero
+     cec:	b00027f3          	csrrs	a5,mcycle,zero
+     cf0:	b80026f3          	csrrs	a3,mcycleh,zero
+     cf4:	fed71ae3          	bne	a4,a3,ce8 <main+0xd0>
+     cf8:	82f42423          	sw	a5,-2008(s0)
+     cfc:	82042503          	lw	a0,-2016(s0)
+     d00:	678000ef          	jal	ra,1378 <MatrixRunSelectedStep>
+     d04:	82042783          	lw	a5,-2016(s0)
+     d08:	bad00737          	lui	a4,0xbad00
+     d0c:	00e7e7b3          	or	a5,a5,a4
+     d10:	80f42e23          	sw	a5,-2020(s0)
+     d14:	00100513          	addi	a0,zero,1
+     d18:	03c12083          	lw	ra,60(sp)
+     d1c:	03812403          	lw	s0,56(sp)
+     d20:	04010113          	addi	sp,sp,64
+     d24:	00008067          	jalr	zero,0(ra)
+     d28:	02912a23          	sw	s1,52(sp)
+     d2c:	03212823          	sw	s2,48(sp)
+     d30:	03312623          	sw	s3,44(sp)
+     d34:	03412423          	sw	s4,40(sp)
+     d38:	03512223          	sw	s5,36(sp)
+     d3c:	00010797          	auipc	a5,0x10
+     d40:	2c478793          	addi	a5,a5,708 # 11000 <__heap_start+0x780>
+     d44:	8007ac23          	sw	zero,-2024(a5)
+     d48:	50000737          	lui	a4,0x50000
+     d4c:	80e7ae23          	sw	a4,-2020(a5)
+     d50:	00078413          	addi	s0,a5,0
+     d54:	5a5a0937          	lui	s2,0x5a5a0
+     d58:	00010a13          	addi	s4,sp,0
+     d5c:	000019b7          	lui	s3,0x1
+     d60:	20098993          	addi	s3,s3,512 # 1200 <matrix_step_mova_t2v_q_single+0x8>
+     d64:	00002ab7          	lui	s5,0x2
+     d68:	0040006f          	jal	zero,d6c <main+0x154>
+     d6c:	82042783          	lw	a5,-2016(s0)
+     d70:	81842703          	lw	a4,-2024(s0)
+     d74:	0127e7b3          	or	a5,a5,s2
+     d78:	fee79ae3          	bne	a5,a4,d6c <main+0x154>
+     d7c:	82042483          	lw	s1,-2016(s0)
+     d80:	80042c23          	sw	zero,-2024(s0)
+     d84:	04048e63          	beq	s1,zero,de0 <main+0x1c8>
+     d88:	00048593          	addi	a1,s1,0
+     d8c:	000a0513          	addi	a0,s4,0
+     d90:	bc4ff0ef          	jal	ra,154 <_ZL16matrix_step_descm>
+     d94:	00412783          	lw	a5,4(sp)
+     d98:	82f42223          	sw	a5,-2012(s0)
+     d9c:	00012783          	lw	a5,0(sp)
+     da0:	06078463          	beq	a5,zero,e08 <main+0x1f0>
+     da4:	0134e7b3          	or	a5,s1,s3
+     da8:	80f42e23          	sw	a5,-2020(s0)
+     dac:	b800d073          	csrrwi	zero,mcycleh,1
+     db0:	ff000513          	addi	a0,zero,-16
+     db4:	b0051573          	csrrw	a0,mcycle,a0
+     db8:	b8002773          	csrrs	a4,mcycleh,zero
+     dbc:	b00027f3          	csrrs	a5,mcycle,zero
+     dc0:	b80026f3          	csrrs	a3,mcycleh,zero
+     dc4:	fed71ae3          	bne	a4,a3,db8 <main+0x1a0>
+     dc8:	82f42423          	sw	a5,-2008(s0)
+     dcc:	00048513          	addi	a0,s1,0
+     dd0:	7ac000ef          	jal	ra,157c <MatrixRunSelectedStepNoEbreak>
+     dd4:	0154e4b3          	or	s1,s1,s5
+     dd8:	80942e23          	sw	s1,-2020(s0)
+     ddc:	f91ff06f          	jal	zero,d6c <main+0x154>
+     de0:	5fff07b7          	lui	a5,0x5fff0
+     de4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     de8:	00100073          	ebreak
+     dec:	00000513          	addi	a0,zero,0
+     df0:	03412483          	lw	s1,52(sp)
+     df4:	03012903          	lw	s2,48(sp)
+     df8:	02c12983          	lw	s3,44(sp)
+     dfc:	02812a03          	lw	s4,40(sp)
+     e00:	02412a83          	lw	s5,36(sp)
+     e04:	f15ff06f          	jal	zero,d18 <main+0x100>
+     e08:	0804c4b3          	zext.h	s1,s1
+     e0c:	bad107b7          	lui	a5,0xbad10
+     e10:	00f4e4b3          	or	s1,s1,a5
+     e14:	0091ae23          	sw	s1,28(gp) # 1081c <matrix_step_status>
+     e18:	00100073          	ebreak
+     e1c:	00100513          	addi	a0,zero,1
+     e20:	03412483          	lw	s1,52(sp)
+     e24:	03012903          	lw	s2,48(sp)
+     e28:	02c12983          	lw	s3,44(sp)
+     e2c:	02812a03          	lw	s4,40(sp)
+     e30:	02412a83          	lw	s5,36(sp)
+     e34:	ee5ff06f          	jal	zero,d18 <main+0x100>
+
+00000e38 <matrix_step_smopa_4way>:
+     e38:	162f462b          	smopa	0,5,7,2,3
+     e3c:	000027b7          	lui	a5,0x2
+     e40:	00178793          	addi	a5,a5,1 # 2001 <__fini_array_end+0x751>
+     e44:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     e48:	00100073          	ebreak
+     e4c:	00008067          	jalr	zero,0(ra)
+
+00000e50 <matrix_step_smops_4way>:
+     e50:	184dcaab          	smops	1,7,6,4,5
+     e54:	000027b7          	lui	a5,0x2
+     e58:	00278793          	addi	a5,a5,2 # 2002 <__fini_array_end+0x752>
+     e5c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     e60:	00100073          	ebreak
+     e64:	00008067          	jalr	zero,0(ra)
+
+00000e68 <matrix_step_sumopa>:
+     e68:	1a6b8f2b          	sumopa	2,6,5,6,7
+     e6c:	000027b7          	lui	a5,0x2
+     e70:	00378793          	addi	a5,a5,3 # 2003 <__fini_array_end+0x753>
+     e74:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     e78:	00100073          	ebreak
+     e7c:	00008067          	jalr	zero,0(ra)
+
+00000e80 <matrix_step_sumops>:
+     e80:	1c8f13ab          	sumops	3,4,7,8,9
+     e84:	000027b7          	lui	a5,0x2
+     e88:	00478793          	addi	a5,a5,4 # 2004 <__fini_array_end+0x754>
+     e8c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     e90:	00100073          	ebreak
+     e94:	00008067          	jalr	zero,0(ra)
+
+00000e98 <matrix_step_umopa_4way>:
+     e98:	1ea9562b          	umopa	0,5,4,10,11
+     e9c:	000027b7          	lui	a5,0x2
+     ea0:	00578793          	addi	a5,a5,5 # 2005 <__fini_array_end+0x755>
+     ea4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     ea8:	00100073          	ebreak
+     eac:	00008067          	jalr	zero,0(ra)
+
+00000eb0 <matrix_step_umops_4way>:
+     eb0:	20cb1aab          	umops	1,4,5,12,13
+     eb4:	000027b7          	lui	a5,0x2
+     eb8:	00678793          	addi	a5,a5,6 # 2006 <__fini_array_end+0x756>
+     ebc:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     ec0:	00100073          	ebreak
+     ec4:	00008067          	jalr	zero,0(ra)
+
+00000ec8 <matrix_step_usmopa>:
+     ec8:	22ecdf2b          	usmopa	2,3,6,14,15
+     ecc:	000027b7          	lui	a5,0x2
+     ed0:	00778793          	addi	a5,a5,7 # 2007 <__fini_array_end+0x757>
+     ed4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     ed8:	00100073          	ebreak
+     edc:	00008067          	jalr	zero,0(ra)
+
+00000ee0 <matrix_step_usmops>:
+     ee0:	2507a3ab          	usmops	3,6,3,16,17
+     ee4:	000027b7          	lui	a5,0x2
+     ee8:	00878793          	addi	a5,a5,8 # 2008 <__fini_array_end+0x758>
+     eec:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     ef0:	00100073          	ebreak
+     ef4:	00008067          	jalr	zero,0(ra)
+
+00000ef8 <matrix_step_fmopah>:
+     ef8:	0724662b          	fmopah	0,1,2,18,19
+     efc:	000027b7          	lui	a5,0x2
+     f00:	00978793          	addi	a5,a5,9 # 2009 <__fini_array_end+0x759>
+     f04:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     f08:	00100073          	ebreak
+     f0c:	00008067          	jalr	zero,0(ra)
+
+00000f10 <matrix_step_fmopas>:
+     f10:	0942aaab          	fmopas	1,2,1,20,21
+     f14:	000027b7          	lui	a5,0x2
+     f18:	00a78793          	addi	a5,a5,10 # 200a <__fini_array_end+0x75a>
+     f1c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     f20:	00100073          	ebreak
+     f24:	00008067          	jalr	zero,0(ra)
+
+00000f28 <matrix_step_fmopsh>:
+     f28:	0b61eeab          	fmopsh	1,7,0,22,23
+     f2c:	000027b7          	lui	a5,0x2
+     f30:	00b78793          	addi	a5,a5,11 # 200b <__fini_array_end+0x75b>
+     f34:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     f38:	00100073          	ebreak
+     f3c:	00008067          	jalr	zero,0(ra)
+
+00000f40 <matrix_step_fmopss>:
+     f40:	0d8e332b          	fmopss	2,0,7,24,25
+     f44:	000027b7          	lui	a5,0x2
+     f48:	00c78793          	addi	a5,a5,12 # 200c <__fini_array_end+0x75c>
+     f4c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     f50:	00100073          	ebreak
+     f54:	00008067          	jalr	zero,0(ra)
+
+00000f58 <matrix_step_fmopa_wide>:
+     f58:	0fa5b7ab          	fmopa	3,6,2,26,27
+     f5c:	000027b7          	lui	a5,0x2
+     f60:	00d78793          	addi	a5,a5,13 # 200d <__fini_array_end+0x75d>
+     f64:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     f68:	00100073          	ebreak
+     f6c:	00008067          	jalr	zero,0(ra)
+
+00000f70 <matrix_step_fmops_wide>:
+     f70:	11ccba2b          	fmops	0,2,6,28,29
+     f74:	000027b7          	lui	a5,0x2
+     f78:	00e78793          	addi	a5,a5,14 # 200e <__fini_array_end+0x75e>
+     f7c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     f80:	00100073          	ebreak
+     f84:	00008067          	jalr	zero,0(ra)
+
+00000f88 <matrix_step_bfmopa>:
+     f88:	13ea7eab          	bfmopa	1,1,5,30,31
+     f8c:	000027b7          	lui	a5,0x2
+     f90:	00f78793          	addi	a5,a5,15 # 200f <__fini_array_end+0x75f>
+     f94:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     f98:	00100073          	ebreak
+     f9c:	00008067          	jalr	zero,0(ra)
+
+00000fa0 <matrix_step_bfmops>:
+     fa0:	1403432b          	bfmops	2,5,1,0,1
+     fa4:	000027b7          	lui	a5,0x2
+     fa8:	01078793          	addi	a5,a5,16 # 2010 <__fini_array_end+0x760>
+     fac:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     fb0:	00100073          	ebreak
+     fb4:	00008067          	jalr	zero,0(ra)
+
+00000fb8 <matrix_step_fdot_2v>:
+     fb8:	3b20822b          	fdot.2	0,1,1,9
+     fbc:	000027b7          	lui	a5,0x2
+     fc0:	01178793          	addi	a5,a5,17 # 2011 <__fini_array_end+0x761>
+     fc4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     fc8:	00100073          	ebreak
+     fcc:	00008067          	jalr	zero,0(ra)
+
+00000fd0 <matrix_step_fdot_4v>:
+     fd0:	3ca0a42b          	fdot.4	1,2,1,5
+     fd4:	000027b7          	lui	a5,0x2
+     fd8:	01278793          	addi	a5,a5,18 # 2012 <__fini_array_end+0x762>
+     fdc:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     fe0:	00100073          	ebreak
+     fe4:	00008067          	jalr	zero,0(ra)
+
+00000fe8 <matrix_step_fmla_fp32_2v>:
+     fe8:	3f61c62b          	fmla.2s	2,3,0,3,11
+     fec:	000027b7          	lui	a5,0x2
+     ff0:	01378793          	addi	a5,a5,19 # 2013 <__fini_array_end+0x763>
+     ff4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+     ff8:	00100073          	ebreak
+     ffc:	00008067          	jalr	zero,0(ra)
+
+00001000 <matrix_step_fmla_fp16_2v>:
+    1000:	4182682b          	fmla.2sh	3,4,0,4,12
+    1004:	000027b7          	lui	a5,0x2
+    1008:	01478793          	addi	a5,a5,20 # 2014 <__fini_array_end+0x764>
+    100c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1010:	00100073          	ebreak
+    1014:	00008067          	jalr	zero,0(ra)
+
+00001018 <matrix_step_fmla_fp32_4v>:
+    1018:	42c10a2b          	fmla.4s	0,5,0,2,6
+    101c:	000027b7          	lui	a5,0x2
+    1020:	01578793          	addi	a5,a5,21 # 2015 <__fini_array_end+0x765>
+    1024:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1028:	00100073          	ebreak
+    102c:	00008067          	jalr	zero,0(ra)
+
+00001030 <matrix_step_fmla_fp16_4v>:
+    1030:	44e1ac2b          	fmla.4sh	1,6,0,3,7
+    1034:	000027b7          	lui	a5,0x2
+    1038:	01678793          	addi	a5,a5,22 # 2016 <__fini_array_end+0x766>
+    103c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1040:	00100073          	ebreak
+    1044:	00008067          	jalr	zero,0(ra)
+
+00001048 <matrix_step_fmlal_2v>:
+    1048:	47a2c22b          	fmlal.2d	2,1,0,5,13
+    104c:	000027b7          	lui	a5,0x2
+    1050:	01778793          	addi	a5,a5,23 # 2017 <__fini_array_end+0x767>
+    1054:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1058:	00100073          	ebreak
+    105c:	00008067          	jalr	zero,0(ra)
+
+00001060 <matrix_step_fmlal_4v>:
+    1060:	4880642b          	fmlal.4d	3,2,0,0,4
+    1064:	000027b7          	lui	a5,0x2
+    1068:	01878793          	addi	a5,a5,24 # 2018 <__fini_array_end+0x768>
+    106c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1070:	00100073          	ebreak
+    1074:	00008067          	jalr	zero,0(ra)
+
+00001078 <matrix_step_sdot_2v>:
+    1078:	4bc30e2b          	sdot.2	0,7,6,14
+    107c:	000027b7          	lui	a5,0x2
+    1080:	01978793          	addi	a5,a5,25 # 2019 <__fini_array_end+0x769>
+    1084:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1088:	00100073          	ebreak
+    108c:	00008067          	jalr	zero,0(ra)
+
+00001090 <matrix_step_sdot_4v>:
+    1090:	4c02202b          	sdot.4	1,0,4,0
+    1094:	000027b7          	lui	a5,0x2
+    1098:	01a78793          	addi	a5,a5,26 # 201a <__fini_array_end+0x76a>
+    109c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    10a0:	00100073          	ebreak
+    10a4:	00008067          	jalr	zero,0(ra)
+
+000010a8 <matrix_step_udot_2v>:
+    10a8:	4fe3c42b          	udot.2	2,2,7,15
+    10ac:	000027b7          	lui	a5,0x2
+    10b0:	01b78793          	addi	a5,a5,27 # 201b <__fini_array_end+0x76b>
+    10b4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    10b8:	00100073          	ebreak
+    10bc:	00008067          	jalr	zero,0(ra)
+
+000010c0 <matrix_step_udot_4v>:
+    10c0:	5022e62b          	udot.4	3,3,5,1
+    10c4:	000027b7          	lui	a5,0x2
+    10c8:	01c78793          	addi	a5,a5,28 # 201c <__fini_array_end+0x76c>
+    10cc:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    10d0:	00100073          	ebreak
+    10d4:	00008067          	jalr	zero,0(ra)
+
+000010d8 <matrix_step_smlal_2v>:
+    10d8:	5204062b          	smlal.2	0,3,8,0
+    10dc:	000027b7          	lui	a5,0x2
+    10e0:	01d78793          	addi	a5,a5,29 # 201d <__fini_array_end+0x76d>
+    10e4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    10e8:	00100073          	ebreak
+    10ec:	00008067          	jalr	zero,0(ra)
+
+000010f0 <matrix_step_smlal_4v>:
+    10f0:	5443202b          	smlal.4	1,0,6,2
+    10f4:	000027b7          	lui	a5,0x2
+    10f8:	01e78793          	addi	a5,a5,30 # 201e <__fini_array_end+0x76e>
+    10fc:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1100:	00100073          	ebreak
+    1104:	00008067          	jalr	zero,0(ra)
+
+00001108 <matrix_step_smlall_2v>:
+    1108:	5624c02b          	smlall.2	2,0,0,9,1
+    110c:	000027b7          	lui	a5,0x2
+    1110:	01f78793          	addi	a5,a5,31 # 201f <__fini_array_end+0x76f>
+    1114:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1118:	00100073          	ebreak
+    111c:	00008067          	jalr	zero,0(ra)
+
+00001120 <matrix_step_smlall_4v>:
+    1120:	5863f02b          	smlall.4	3,0,1,7,3
+    1124:	000027b7          	lui	a5,0x2
+    1128:	02078793          	addi	a5,a5,32 # 2020 <__fini_array_end+0x770>
+    112c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1130:	00100073          	ebreak
+    1134:	00008067          	jalr	zero,0(ra)
+
+00001138 <matrix_step_umlal_2v>:
+    1138:	5a45022b          	umlal.2	0,1,10,2
+    113c:	000027b7          	lui	a5,0x2
+    1140:	02178793          	addi	a5,a5,33 # 2021 <__fini_array_end+0x771>
+    1144:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1148:	00100073          	ebreak
+    114c:	00008067          	jalr	zero,0(ra)
+
+00001150 <matrix_step_umlal_4v>:
+    1150:	5c80242b          	umlal.4	1,2,0,4
+    1154:	000027b7          	lui	a5,0x2
+    1158:	02278793          	addi	a5,a5,34 # 2022 <__fini_array_end+0x772>
+    115c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1160:	00100073          	ebreak
+    1164:	00008067          	jalr	zero,0(ra)
+
+00001168 <matrix_step_umlall_2v>:
+    1168:	5e65d02b          	umlall.2	2,0,1,11,3
+    116c:	000027b7          	lui	a5,0x2
+    1170:	02378793          	addi	a5,a5,35 # 2023 <__fini_array_end+0x773>
+    1174:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1178:	00100073          	ebreak
+    117c:	00008067          	jalr	zero,0(ra)
+
+00001180 <matrix_step_umlall_4v>:
+    1180:	60a0e02b          	umlall.4	3,0,0,1,5
+    1184:	000027b7          	lui	a5,0x2
+    1188:	02478793          	addi	a5,a5,36 # 2024 <__fini_array_end+0x774>
+    118c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1190:	00100073          	ebreak
+    1194:	00008067          	jalr	zero,0(ra)
+
+00001198 <matrix_step_mova_t2v_b_single>:
+    1198:	26038a2b          	mova.tvs8	0,7,0,5,0
+    119c:	000027b7          	lui	a5,0x2
+    11a0:	02578793          	addi	a5,a5,37 # 2025 <__fini_array_end+0x775>
+    11a4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    11a8:	00100073          	ebreak
+    11ac:	00008067          	jalr	zero,0(ra)
+
+000011b0 <matrix_step_mova_t2v_h_single>:
+    11b0:	281bacab          	mova.tvs16	1,1,7,1,6,1
+    11b4:	000027b7          	lui	a5,0x2
+    11b8:	02678793          	addi	a5,a5,38 # 2026 <__fini_array_end+0x776>
+    11bc:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    11c0:	00100073          	ebreak
+    11c4:	00008067          	jalr	zero,0(ra)
+
+000011c8 <matrix_step_mova_t2v_s_single>:
+    11c8:	2a23c72b          	mova.tvs32	2,2,7,2,3,0
+    11cc:	000027b7          	lui	a5,0x2
+    11d0:	02778793          	addi	a5,a5,39 # 2027 <__fini_array_end+0x777>
+    11d4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    11d8:	00100073          	ebreak
+    11dc:	00008067          	jalr	zero,0(ra)
+
+000011e0 <matrix_step_mova_t2v_d_single>:
+    11e0:	2c3bf2ab          	mova.tvs64	5,3,7,3,1,1
+    11e4:	000027b7          	lui	a5,0x2
+    11e8:	02878793          	addi	a5,a5,40 # 2028 <__fini_array_end+0x778>
+    11ec:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    11f0:	00100073          	ebreak
+    11f4:	00008067          	jalr	zero,0(ra)
+
+000011f8 <matrix_step_mova_t2v_q_single>:
+    11f8:	2e4384ab          	mova.tvs128	9,4,7,0,0
+    11fc:	000027b7          	lui	a5,0x2
+    1200:	02978793          	addi	a5,a5,41 # 2029 <__fini_array_end+0x779>
+    1204:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1208:	00100073          	ebreak
+    120c:	00008067          	jalr	zero,0(ra)
+
+00001210 <matrix_step_mova_v2t_b_single>:
+    1210:	31038a2b          	mova.vts8	16,7,0,5,0
+    1214:	000027b7          	lui	a5,0x2
+    1218:	02a78793          	addi	a5,a5,42 # 202a <__fini_array_end+0x77a>
+    121c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1220:	00100073          	ebreak
+    1224:	00008067          	jalr	zero,0(ra)
+
+00001228 <matrix_step_mova_v2t_h_single>:
+    1228:	331bacab          	mova.vts16	1,17,7,1,6,1
+    122c:	000027b7          	lui	a5,0x2
+    1230:	02b78793          	addi	a5,a5,43 # 202b <__fini_array_end+0x77b>
+    1234:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1238:	00100073          	ebreak
+    123c:	00008067          	jalr	zero,0(ra)
+
+00001240 <matrix_step_mova_v2t_s_single>:
+    1240:	3523c72b          	mova.vts32	2,18,7,2,3,0
+    1244:	000027b7          	lui	a5,0x2
+    1248:	02c78793          	addi	a5,a5,44 # 202c <__fini_array_end+0x77c>
+    124c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1250:	00100073          	ebreak
+    1254:	00008067          	jalr	zero,0(ra)
+
+00001258 <matrix_step_mova_v2t_d_single>:
+    1258:	373bf2ab          	mova.vts64	5,19,7,3,1,1
+    125c:	000027b7          	lui	a5,0x2
+    1260:	02d78793          	addi	a5,a5,45 # 202d <__fini_array_end+0x77d>
+    1264:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1268:	00100073          	ebreak
+    126c:	00008067          	jalr	zero,0(ra)
+
+00001270 <matrix_step_mova_v2t_q_single>:
+    1270:	394384ab          	mova.vts128	9,20,7,0,0
+    1274:	000027b7          	lui	a5,0x2
+    1278:	02e78793          	addi	a5,a5,46 # 202e <__fini_array_end+0x77e>
+    127c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1280:	00100073          	ebreak
+    1284:	00008067          	jalr	zero,0(ra)
+
+00001288 <matrix_step_mova_t2v_b_4r>:
+    1288:	6220042b          	mova.tvr8	2,0,2,0
+    128c:	000027b7          	lui	a5,0x2
+    1290:	02f78793          	addi	a5,a5,47 # 202f <__fini_array_end+0x77f>
+    1294:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1298:	00100073          	ebreak
+    129c:	00008067          	jalr	zero,0(ra)
+
+000012a0 <matrix_step_mova_t2v_h_4r>:
+    12a0:	643830ab          	mova.tvr16	3,1,1,1,1
+    12a4:	000027b7          	lui	a5,0x2
+    12a8:	03078793          	addi	a5,a5,48 # 2030 <__fini_array_end+0x780>
+    12ac:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    12b0:	00100073          	ebreak
+    12b4:	00008067          	jalr	zero,0(ra)
+
+000012b8 <matrix_step_mova_t2v_s_4r>:
+    12b8:	6640412b          	mova.tvr32	4,2,2,0
+    12bc:	000027b7          	lui	a5,0x2
+    12c0:	03178793          	addi	a5,a5,49 # 2031 <__fini_array_end+0x781>
+    12c4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    12c8:	00100073          	ebreak
+    12cc:	00008067          	jalr	zero,0(ra)
+
+000012d0 <matrix_step_mova_t2v_d_4r>:
+    12d0:	685861ab          	mova.tvr64	5,3,3,1
+    12d4:	000027b7          	lui	a5,0x2
+    12d8:	03278793          	addi	a5,a5,50 # 2032 <__fini_array_end+0x782>
+    12dc:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    12e0:	00100073          	ebreak
+    12e4:	00008067          	jalr	zero,0(ra)
+
+000012e8 <matrix_step_mova_v2t_b_4r>:
+    12e8:	6a02842b          	mova.vtr8	5,0,2,0
+    12ec:	000027b7          	lui	a5,0x2
+    12f0:	03378793          	addi	a5,a5,51 # 2033 <__fini_array_end+0x783>
+    12f4:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    12f8:	00100073          	ebreak
+    12fc:	00008067          	jalr	zero,0(ra)
+
+00001300 <matrix_step_mova_v2t_h_4r>:
+    1300:	6c0b30ab          	mova.vtr16	6,1,1,1,1
+    1304:	000027b7          	lui	a5,0x2
+    1308:	03478793          	addi	a5,a5,52 # 2034 <__fini_array_end+0x784>
+    130c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1310:	00100073          	ebreak
+    1314:	00008067          	jalr	zero,0(ra)
+
+00001318 <matrix_step_mova_v2t_s_4r>:
+    1318:	6e00c12b          	mova.vtr32	1,2,2,0
+    131c:	000027b7          	lui	a5,0x2
+    1320:	03578793          	addi	a5,a5,53 # 2035 <__fini_array_end+0x785>
+    1324:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1328:	00100073          	ebreak
+    132c:	00008067          	jalr	zero,0(ra)
+
+00001330 <matrix_step_mova_v2t_d_4r>:
+    1330:	700961ab          	mova.vtr64	2,3,3,1
+    1334:	000027b7          	lui	a5,0x2
+    1338:	03678793          	addi	a5,a5,54 # 2036 <__fini_array_end+0x786>
+    133c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1340:	00100073          	ebreak
+    1344:	00008067          	jalr	zero,0(ra)
+
+00001348 <matrix_step_mova_a2v_4r>:
+    1348:	72600a2b          	mova.av	6,0,5
+    134c:	000027b7          	lui	a5,0x2
+    1350:	03778793          	addi	a5,a5,55 # 2037 <__fini_array_end+0x787>
+    1354:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1358:	00100073          	ebreak
+    135c:	00008067          	jalr	zero,0(ra)
+
+00001360 <matrix_step_mova_v2a_4r>:
+    1360:	74018a2b          	mova.va	3,0,5
+    1364:	000027b7          	lui	a5,0x2
+    1368:	03878793          	addi	a5,a5,56 # 2038 <__fini_array_end+0x788>
+    136c:	00f1ae23          	sw	a5,28(gp) # 1081c <matrix_step_status>
+    1370:	00100073          	ebreak
+    1374:	00008067          	jalr	zero,0(ra)
+
+00001378 <MatrixRunSelectedStep>:
+    1378:	03800793          	addi	a5,zero,56
+    137c:	1ea7ec63          	bltu	a5,a0,1574 <MatrixRunSelectedStep+0x1fc>
+    1380:	ff010113          	addi	sp,sp,-16
+    1384:	00112623          	sw	ra,12(sp)
+    1388:	00251513          	slli	a0,a0,0x2
+    138c:	00001717          	auipc	a4,0x1
+    1390:	98870713          	addi	a4,a4,-1656 # 1d14 <__fini_array_end+0x464>
+    1394:	00e50533          	add	a0,a0,a4
+    1398:	00052783          	lw	a5,0(a0)
+    139c:	00e787b3          	add	a5,a5,a4
+    13a0:	00078067          	jalr	zero,0(a5)
+    13a4:	a95ff0ef          	jal	ra,e38 <matrix_step_smopa_4way>
+    13a8:	00c12083          	lw	ra,12(sp)
+    13ac:	01010113          	addi	sp,sp,16
+    13b0:	00008067          	jalr	zero,0(ra)
+    13b4:	a9dff0ef          	jal	ra,e50 <matrix_step_smops_4way>
+    13b8:	ff1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13bc:	aadff0ef          	jal	ra,e68 <matrix_step_sumopa>
+    13c0:	fe9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13c4:	abdff0ef          	jal	ra,e80 <matrix_step_sumops>
+    13c8:	fe1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13cc:	acdff0ef          	jal	ra,e98 <matrix_step_umopa_4way>
+    13d0:	fd9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13d4:	addff0ef          	jal	ra,eb0 <matrix_step_umops_4way>
+    13d8:	fd1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13dc:	aedff0ef          	jal	ra,ec8 <matrix_step_usmopa>
+    13e0:	fc9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13e4:	afdff0ef          	jal	ra,ee0 <matrix_step_usmops>
+    13e8:	fc1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13ec:	b0dff0ef          	jal	ra,ef8 <matrix_step_fmopah>
+    13f0:	fb9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13f4:	b1dff0ef          	jal	ra,f10 <matrix_step_fmopas>
+    13f8:	fb1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    13fc:	b2dff0ef          	jal	ra,f28 <matrix_step_fmopsh>
+    1400:	fa9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1404:	b3dff0ef          	jal	ra,f40 <matrix_step_fmopss>
+    1408:	fa1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    140c:	b4dff0ef          	jal	ra,f58 <matrix_step_fmopa_wide>
+    1410:	f99ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1414:	b5dff0ef          	jal	ra,f70 <matrix_step_fmops_wide>
+    1418:	f91ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    141c:	b6dff0ef          	jal	ra,f88 <matrix_step_bfmopa>
+    1420:	f89ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1424:	b7dff0ef          	jal	ra,fa0 <matrix_step_bfmops>
+    1428:	f81ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    142c:	b8dff0ef          	jal	ra,fb8 <matrix_step_fdot_2v>
+    1430:	f79ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1434:	b9dff0ef          	jal	ra,fd0 <matrix_step_fdot_4v>
+    1438:	f71ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    143c:	badff0ef          	jal	ra,fe8 <matrix_step_fmla_fp32_2v>
+    1440:	f69ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1444:	bbdff0ef          	jal	ra,1000 <matrix_step_fmla_fp16_2v>
+    1448:	f61ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    144c:	bcdff0ef          	jal	ra,1018 <matrix_step_fmla_fp32_4v>
+    1450:	f59ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1454:	bddff0ef          	jal	ra,1030 <matrix_step_fmla_fp16_4v>
+    1458:	f51ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    145c:	bedff0ef          	jal	ra,1048 <matrix_step_fmlal_2v>
+    1460:	f49ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1464:	bfdff0ef          	jal	ra,1060 <matrix_step_fmlal_4v>
+    1468:	f41ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    146c:	c0dff0ef          	jal	ra,1078 <matrix_step_sdot_2v>
+    1470:	f39ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1474:	c1dff0ef          	jal	ra,1090 <matrix_step_sdot_4v>
+    1478:	f31ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    147c:	c2dff0ef          	jal	ra,10a8 <matrix_step_udot_2v>
+    1480:	f29ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1484:	c3dff0ef          	jal	ra,10c0 <matrix_step_udot_4v>
+    1488:	f21ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    148c:	c4dff0ef          	jal	ra,10d8 <matrix_step_smlal_2v>
+    1490:	f19ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1494:	c5dff0ef          	jal	ra,10f0 <matrix_step_smlal_4v>
+    1498:	f11ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    149c:	c6dff0ef          	jal	ra,1108 <matrix_step_smlall_2v>
+    14a0:	f09ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14a4:	c7dff0ef          	jal	ra,1120 <matrix_step_smlall_4v>
+    14a8:	f01ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14ac:	c8dff0ef          	jal	ra,1138 <matrix_step_umlal_2v>
+    14b0:	ef9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14b4:	c9dff0ef          	jal	ra,1150 <matrix_step_umlal_4v>
+    14b8:	ef1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14bc:	cadff0ef          	jal	ra,1168 <matrix_step_umlall_2v>
+    14c0:	ee9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14c4:	cbdff0ef          	jal	ra,1180 <matrix_step_umlall_4v>
+    14c8:	ee1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14cc:	ccdff0ef          	jal	ra,1198 <matrix_step_mova_t2v_b_single>
+    14d0:	ed9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14d4:	cddff0ef          	jal	ra,11b0 <matrix_step_mova_t2v_h_single>
+    14d8:	ed1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14dc:	cedff0ef          	jal	ra,11c8 <matrix_step_mova_t2v_s_single>
+    14e0:	ec9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14e4:	cfdff0ef          	jal	ra,11e0 <matrix_step_mova_t2v_d_single>
+    14e8:	ec1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14ec:	d0dff0ef          	jal	ra,11f8 <matrix_step_mova_t2v_q_single>
+    14f0:	eb9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14f4:	d1dff0ef          	jal	ra,1210 <matrix_step_mova_v2t_b_single>
+    14f8:	eb1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    14fc:	d2dff0ef          	jal	ra,1228 <matrix_step_mova_v2t_h_single>
+    1500:	ea9ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1504:	d3dff0ef          	jal	ra,1240 <matrix_step_mova_v2t_s_single>
+    1508:	ea1ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    150c:	d4dff0ef          	jal	ra,1258 <matrix_step_mova_v2t_d_single>
+    1510:	e99ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1514:	d5dff0ef          	jal	ra,1270 <matrix_step_mova_v2t_q_single>
+    1518:	e91ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    151c:	d6dff0ef          	jal	ra,1288 <matrix_step_mova_t2v_b_4r>
+    1520:	e89ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1524:	d7dff0ef          	jal	ra,12a0 <matrix_step_mova_t2v_h_4r>
+    1528:	e81ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    152c:	d8dff0ef          	jal	ra,12b8 <matrix_step_mova_t2v_s_4r>
+    1530:	e79ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1534:	d9dff0ef          	jal	ra,12d0 <matrix_step_mova_t2v_d_4r>
+    1538:	e71ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    153c:	dadff0ef          	jal	ra,12e8 <matrix_step_mova_v2t_b_4r>
+    1540:	e69ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1544:	dbdff0ef          	jal	ra,1300 <matrix_step_mova_v2t_h_4r>
+    1548:	e61ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    154c:	dcdff0ef          	jal	ra,1318 <matrix_step_mova_v2t_s_4r>
+    1550:	e59ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1554:	dddff0ef          	jal	ra,1330 <matrix_step_mova_v2t_d_4r>
+    1558:	e51ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    155c:	dedff0ef          	jal	ra,1348 <matrix_step_mova_a2v_4r>
+    1560:	e49ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1564:	dfdff0ef          	jal	ra,1360 <matrix_step_mova_v2a_4r>
+    1568:	e41ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    156c:	00100073          	ebreak
+    1570:	e39ff06f          	jal	zero,13a8 <MatrixRunSelectedStep+0x30>
+    1574:	00100073          	ebreak
+    1578:	00008067          	jalr	zero,0(ra)
+
+0000157c <MatrixRunSelectedStepNoEbreak>:
+    157c:	03800793          	addi	a5,zero,56
+    1580:	1ca7ee63          	bltu	a5,a0,175c <MatrixRunSelectedStepNoEbreak+0x1e0>
+    1584:	00251513          	slli	a0,a0,0x2
+    1588:	00001717          	auipc	a4,0x1
+    158c:	87070713          	addi	a4,a4,-1936 # 1df8 <__fini_array_end+0x548>
+    1590:	00e50533          	add	a0,a0,a4
+    1594:	00052783          	lw	a5,0(a0)
+    1598:	00e787b3          	add	a5,a5,a4
+    159c:	00078067          	jalr	zero,0(a5)
+    15a0:	162f462b          	smopa	0,5,7,2,3
+    15a4:	00008067          	jalr	zero,0(ra)
+    15a8:	184dcaab          	smops	1,7,6,4,5
+    15ac:	00008067          	jalr	zero,0(ra)
+    15b0:	1a6b8f2b          	sumopa	2,6,5,6,7
+    15b4:	00008067          	jalr	zero,0(ra)
+    15b8:	1c8f13ab          	sumops	3,4,7,8,9
+    15bc:	00008067          	jalr	zero,0(ra)
+    15c0:	1ea9562b          	umopa	0,5,4,10,11
+    15c4:	00008067          	jalr	zero,0(ra)
+    15c8:	20cb1aab          	umops	1,4,5,12,13
+    15cc:	00008067          	jalr	zero,0(ra)
+    15d0:	22ecdf2b          	usmopa	2,3,6,14,15
+    15d4:	00008067          	jalr	zero,0(ra)
+    15d8:	2507a3ab          	usmops	3,6,3,16,17
+    15dc:	00008067          	jalr	zero,0(ra)
+    15e0:	0724662b          	fmopah	0,1,2,18,19
+    15e4:	00008067          	jalr	zero,0(ra)
+    15e8:	0942aaab          	fmopas	1,2,1,20,21
+    15ec:	00008067          	jalr	zero,0(ra)
+    15f0:	0b61eeab          	fmopsh	1,7,0,22,23
+    15f4:	00008067          	jalr	zero,0(ra)
+    15f8:	0d8e332b          	fmopss	2,0,7,24,25
+    15fc:	00008067          	jalr	zero,0(ra)
+    1600:	0fa5b7ab          	fmopa	3,6,2,26,27
+    1604:	00008067          	jalr	zero,0(ra)
+    1608:	11ccba2b          	fmops	0,2,6,28,29
+    160c:	00008067          	jalr	zero,0(ra)
+    1610:	13ea7eab          	bfmopa	1,1,5,30,31
+    1614:	00008067          	jalr	zero,0(ra)
+    1618:	1403432b          	bfmops	2,5,1,0,1
+    161c:	00008067          	jalr	zero,0(ra)
+    1620:	3b20822b          	fdot.2	0,1,1,9
+    1624:	00008067          	jalr	zero,0(ra)
+    1628:	3ca0a42b          	fdot.4	1,2,1,5
+    162c:	00008067          	jalr	zero,0(ra)
+    1630:	3f61c62b          	fmla.2s	2,3,0,3,11
+    1634:	00008067          	jalr	zero,0(ra)
+    1638:	4182682b          	fmla.2sh	3,4,0,4,12
+    163c:	00008067          	jalr	zero,0(ra)
+    1640:	42c10a2b          	fmla.4s	0,5,0,2,6
+    1644:	00008067          	jalr	zero,0(ra)
+    1648:	44e1ac2b          	fmla.4sh	1,6,0,3,7
+    164c:	00008067          	jalr	zero,0(ra)
+    1650:	47a2c22b          	fmlal.2d	2,1,0,5,13
+    1654:	00008067          	jalr	zero,0(ra)
+    1658:	4880642b          	fmlal.4d	3,2,0,0,4
+    165c:	00008067          	jalr	zero,0(ra)
+    1660:	4bc30e2b          	sdot.2	0,7,6,14
+    1664:	00008067          	jalr	zero,0(ra)
+    1668:	4c02202b          	sdot.4	1,0,4,0
+    166c:	00008067          	jalr	zero,0(ra)
+    1670:	4fe3c42b          	udot.2	2,2,7,15
+    1674:	00008067          	jalr	zero,0(ra)
+    1678:	5022e62b          	udot.4	3,3,5,1
+    167c:	00008067          	jalr	zero,0(ra)
+    1680:	5204062b          	smlal.2	0,3,8,0
+    1684:	00008067          	jalr	zero,0(ra)
+    1688:	5443202b          	smlal.4	1,0,6,2
+    168c:	00008067          	jalr	zero,0(ra)
+    1690:	5624c02b          	smlall.2	2,0,0,9,1
+    1694:	00008067          	jalr	zero,0(ra)
+    1698:	5863f02b          	smlall.4	3,0,1,7,3
+    169c:	00008067          	jalr	zero,0(ra)
+    16a0:	5a45022b          	umlal.2	0,1,10,2
+    16a4:	00008067          	jalr	zero,0(ra)
+    16a8:	5c80242b          	umlal.4	1,2,0,4
+    16ac:	00008067          	jalr	zero,0(ra)
+    16b0:	5e65d02b          	umlall.2	2,0,1,11,3
+    16b4:	00008067          	jalr	zero,0(ra)
+    16b8:	60a0e02b          	umlall.4	3,0,0,1,5
+    16bc:	00008067          	jalr	zero,0(ra)
+    16c0:	26038a2b          	mova.tvs8	0,7,0,5,0
+    16c4:	00008067          	jalr	zero,0(ra)
+    16c8:	281bacab          	mova.tvs16	1,1,7,1,6,1
+    16cc:	00008067          	jalr	zero,0(ra)
+    16d0:	2a23c72b          	mova.tvs32	2,2,7,2,3,0
+    16d4:	00008067          	jalr	zero,0(ra)
+    16d8:	2c3bf2ab          	mova.tvs64	5,3,7,3,1,1
+    16dc:	00008067          	jalr	zero,0(ra)
+    16e0:	2e4384ab          	mova.tvs128	9,4,7,0,0
+    16e4:	00008067          	jalr	zero,0(ra)
+    16e8:	31038a2b          	mova.vts8	16,7,0,5,0
+    16ec:	00008067          	jalr	zero,0(ra)
+    16f0:	331bacab          	mova.vts16	1,17,7,1,6,1
+    16f4:	00008067          	jalr	zero,0(ra)
+    16f8:	3523c72b          	mova.vts32	2,18,7,2,3,0
+    16fc:	00008067          	jalr	zero,0(ra)
+    1700:	373bf2ab          	mova.vts64	5,19,7,3,1,1
+    1704:	00008067          	jalr	zero,0(ra)
+    1708:	394384ab          	mova.vts128	9,20,7,0,0
+    170c:	00008067          	jalr	zero,0(ra)
+    1710:	6220042b          	mova.tvr8	2,0,2,0
+    1714:	00008067          	jalr	zero,0(ra)
+    1718:	643830ab          	mova.tvr16	3,1,1,1,1
+    171c:	00008067          	jalr	zero,0(ra)
+    1720:	6640412b          	mova.tvr32	4,2,2,0
+    1724:	00008067          	jalr	zero,0(ra)
+    1728:	685861ab          	mova.tvr64	5,3,3,1
+    172c:	00008067          	jalr	zero,0(ra)
+    1730:	6a02842b          	mova.vtr8	5,0,2,0
+    1734:	00008067          	jalr	zero,0(ra)
+    1738:	6c0b30ab          	mova.vtr16	6,1,1,1,1
+    173c:	00008067          	jalr	zero,0(ra)
+    1740:	6e00c12b          	mova.vtr32	1,2,2,0
+    1744:	00008067          	jalr	zero,0(ra)
+    1748:	700961ab          	mova.vtr64	2,3,3,1
+    174c:	00008067          	jalr	zero,0(ra)
+    1750:	72600a2b          	mova.av	6,0,5
+    1754:	00008067          	jalr	zero,0(ra)
+    1758:	74018a2b          	mova.va	3,0,5
+    175c:	00008067          	jalr	zero,0(ra)
+
+00001760 <coralnpu_exception_handler>:
+    1760:	00100073          	ebreak
+    1764:	0000006f          	jal	zero,1764 <coralnpu_exception_handler+0x4>
+
+00001768 <__cxa_guard_acquire>:
+    1768:	00054503          	lbu	a0,0(a0)
+    176c:	00153513          	sltiu	a0,a0,1
+    1770:	00008067          	jalr	zero,0(ra)
+
+00001774 <__cxa_guard_release>:
+    1774:	00100793          	addi	a5,zero,1
+    1778:	00f50023          	sb	a5,0(a0)
+    177c:	00008067          	jalr	zero,0(ra)
+
+00001780 <__cxa_guard_abort>:
+    1780:	00008067          	jalr	zero,0(ra)
+
+00001784 <__cxa_atexit>:
+    1784:	0301a783          	lw	a5,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    1788:	00700713          	addi	a4,zero,7
+    178c:	02f74463          	blt	a4,a5,17b4 <__cxa_atexit+0x30>
+    1790:	00379693          	slli	a3,a5,0x3
+    1794:	03418713          	addi	a4,gp,52 # 10834 <_ZN10__cxxabiv1L14atexit_entriesE>
+    1798:	00d70733          	add	a4,a4,a3
+    179c:	00a72023          	sw	a0,0(a4)
+    17a0:	00b72223          	sw	a1,4(a4)
+    17a4:	00178793          	addi	a5,a5,1
+    17a8:	02f1a823          	sw	a5,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    17ac:	00000513          	addi	a0,zero,0
+    17b0:	00008067          	jalr	zero,0(ra)
+    17b4:	fff00513          	addi	a0,zero,-1
+    17b8:	00008067          	jalr	zero,0(ra)
+
+000017bc <__cxa_finalize>:
+    17bc:	ff010113          	addi	sp,sp,-16
+    17c0:	00112623          	sw	ra,12(sp)
+    17c4:	00912223          	sw	s1,4(sp)
+    17c8:	0301a783          	lw	a5,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    17cc:	fff78493          	addi	s1,a5,-1
+    17d0:	0404c463          	blt	s1,zero,1818 <__cxa_finalize+0x5c>
+    17d4:	00812423          	sw	s0,8(sp)
+    17d8:	01212023          	sw	s2,0(sp)
+    17dc:	00379793          	slli	a5,a5,0x3
+    17e0:	03418413          	addi	s0,gp,52 # 10834 <_ZN10__cxxabiv1L14atexit_entriesE>
+    17e4:	00f40433          	add	s0,s0,a5
+    17e8:	fff00913          	addi	s2,zero,-1
+    17ec:	0100006f          	jal	zero,17fc <__cxa_finalize+0x40>
+    17f0:	fff48493          	addi	s1,s1,-1
+    17f4:	ff840413          	addi	s0,s0,-8
+    17f8:	01248c63          	beq	s1,s2,1810 <__cxa_finalize+0x54>
+    17fc:	ff842783          	lw	a5,-8(s0)
+    1800:	fe0788e3          	beq	a5,zero,17f0 <__cxa_finalize+0x34>
+    1804:	ffc42503          	lw	a0,-4(s0)
+    1808:	000780e7          	jalr	ra,0(a5)
+    180c:	fe5ff06f          	jal	zero,17f0 <__cxa_finalize+0x34>
+    1810:	00812403          	lw	s0,8(sp)
+    1814:	00012903          	lw	s2,0(sp)
+    1818:	0201a823          	sw	zero,48(gp) # 10830 <_ZN10__cxxabiv1L12atexit_countE>
+    181c:	00c12083          	lw	ra,12(sp)
+    1820:	00412483          	lw	s1,4(sp)
+    1824:	01010113          	addi	sp,sp,16
+    1828:	00008067          	jalr	zero,0(ra)
+
+0000182c <__cxa_pure_virtual>:
+    182c:	00100073          	ebreak
+    1830:	00008067          	jalr	zero,0(ra)
+	...
+
+Disassembly of section .crt:
+
+00001840 <crt_section_clear>:
+    1840:	02b57063          	bgeu	a0,a1,1860 <crt_section_clear+0x20>
+    1844:	00b562b3          	or	t0,a0,a1
+    1848:	0032f293          	andi	t0,t0,3
+    184c:	00029e63          	bne	t0,zero,1868 <crt_section_clear+0x28>
+    1850:	00052023          	sw	zero,0(a0)
+    1854:	00450513          	addi	a0,a0,4
+    1858:	feb56ce3          	bltu	a0,a1,1850 <crt_section_clear+0x10>
+    185c:	00008067          	jalr	zero,0(ra)
+    1860:	00b51463          	bne	a0,a1,1868 <crt_section_clear+0x28>
+    1864:	00008067          	jalr	zero,0(ra)
+    1868:	00100073          	ebreak
+
+0000186c <crt_section_copy>:
+    186c:	02b57c63          	bgeu	a0,a1,18a4 <crt_section_copy+0x38>
+    1870:	00b562b3          	or	t0,a0,a1
+    1874:	00c2e2b3          	or	t0,t0,a2
+    1878:	0032f293          	andi	t0,t0,3
+    187c:	02029863          	bne	t0,zero,18ac <crt_section_copy+0x40>
+    1880:	40c502b3          	sub	t0,a0,a2
+    1884:	40a58333          	sub	t1,a1,a0
+    1888:	0262e263          	bltu	t0,t1,18ac <crt_section_copy+0x40>
+    188c:	00062283          	lw	t0,0(a2)
+    1890:	00460613          	addi	a2,a2,4
+    1894:	00552023          	sw	t0,0(a0)
+    1898:	00450513          	addi	a0,a0,4
+    189c:	feb568e3          	bltu	a0,a1,188c <crt_section_copy+0x20>
+    18a0:	00008067          	jalr	zero,0(ra)
+    18a4:	00b51463          	bne	a0,a1,18ac <crt_section_copy+0x40>
+    18a8:	00008067          	jalr	zero,0(ra)
+    18ac:	00100073          	ebreak
