@@ -59,6 +59,7 @@ module matrix_lsu #(
     input  logic [ROB_IDX_WIDTH-1:0] i_lsu_rs_rob_idx,
     input  logic [31:0]              i_lsu_rs_base_addr_rn,
     input  logic [31:0]              i_lsu_rs_offset_addr_rm,
+    input  logic [31:0]              i_lsu_rs_za_base_scalar,
 
     // Existing LSU_RS mask path. This is not an LSU PRF read port.
     input  logic [63:0]              i_lsu_p_mask,
@@ -138,16 +139,19 @@ module matrix_lsu #(
     logic [UOP_WIDTH-1:0]        uop_q;
     logic [ROB_IDX_WIDTH-1:0]    rob_idx_q;
     logic [31:0]                 base_addr_q;
+    logic [4:0]                  load_byte_offset_q;
+    logic [31:0]                 za_base_scalar_q;
     logic [2047:0]               data_buf_q;
+    logic [2303:0]               load_raw_buf_q;
     logic [63:0]                 p_mask_q;
-    logic [2:0]                  beat_idx_q;
+    logic [3:0]                  beat_idx_q;
     logic [3:0]                  beat_limit_q;
+    logic [8:0]                  beat_enable_q;
     logic                        is_load_q;
     logic                        fault_q;
     logic [31:0]                 fault_cause_q;
 
     wire [6:0] incoming_funct      = i_lsu_rs_uop[UOP_FUNCT_LSB +: 7];
-    wire [4:0] incoming_rs2        = i_lsu_rs_uop[UOP_RS2_LSB +: 5];
     wire [1:0] incoming_vector_num = i_lsu_rs_uop[UOP_VECTOR_NUM_LSB +: 2];
     wire       incoming_is_load    = i_lsu_rs_uop[UOP_LOAD_FLAG_BIT];
     wire [5:0] incoming_base_slice = i_lsu_rs_uop[UOP_BASE_SLICE_LSB +: 6];
@@ -164,15 +168,31 @@ module matrix_lsu #(
     logic [255:0] wb_we_byte_next;
     logic [8:0]   wb_active_bytes;
     logic [5:0]   store_pred_base;
+    logic [2047:0] za_write_wdata;
+    logic [2047:0] zrf_write_wdata;
+    logic [63:0]   za_write_p_mask;
+    logic [63:0]   incoming_ld1_byte_active;
+    logic [8:0]    incoming_beat_enable;
+    logic [3:0]    incoming_first_beat;
+    logic [3:0]    next_beat_idx;
+    logic          later_beat_valid;
+    logic [2047:0] load_payload_data;
+
+    wire [7:0] load_shift_bits = {load_byte_offset_q, 3'b000};
+    wire [2303:0] shifted_load_data = load_raw_buf_q >> load_shift_bits;
+    wire [2047:0] load_result_data = shifted_load_data[2047:0];
+    wire [2047:0] operation_data = is_load_q ? load_payload_data : data_buf_q;
 
     wire mem_req_fire  = o_mem_req_valid && i_mem_req_ready;
     wire mem_resp_fire = i_lsu_valid;
     wire za_fire       = o_lsu_za_valid && i_lsu_za_ready && !i_lsu_arb_hold;
     wire wb_fire       = o_lsu_arb_wb_valid && i_lsu_arb_wb_ack && !i_lsu_arb_hold;
     wire done_fire     = o_lsu_rob_done_valid && i_lsu_rob_done_ready;
-    wire last_beat     = (beat_idx_q == (beat_limit_q[2:0] - 3'd1));
+    wire last_beat     = !later_beat_valid;
     wire signed [31:0] incoming_zldr_imm_bytes =
         $signed({{23{incoming_imm[8]}}, incoming_imm[8:0]}) <<< VL_BYTES_LG2;
+    wire signed [31:0] incoming_pldr_imm_bytes =
+        $signed({{23{incoming_imm[8]}}, incoming_imm[8:0]}) <<< 3;
     wire [31:0] incoming_scaled_rm =
         i_lsu_rs_offset_addr_rm << incoming_element_shift;
     wire [31:0] incoming_array_vector_imm_bytes =
@@ -187,10 +207,14 @@ module matrix_lsu #(
         incoming_is_array_vector_mem = 1'b0;
 
         case (incoming_funct)
-            FUNCT_LD1B, FUNCT_ST1B: incoming_element_shift = 3'd0;
-            FUNCT_LD1H, FUNCT_ST1H: incoming_element_shift = 3'd1;
-            FUNCT_LD1W, FUNCT_ST1W: incoming_element_shift = 3'd2;
-            FUNCT_LD1D, FUNCT_ST1D: incoming_element_shift = 3'd3;
+            FUNCT_LD1B, FUNCT_ST1B, FUNCT_ZLD1B:
+                incoming_element_shift = 3'd0;
+            FUNCT_LD1H, FUNCT_ST1H, FUNCT_ZLD1H:
+                incoming_element_shift = 3'd1;
+            FUNCT_LD1W, FUNCT_ST1W, FUNCT_ZLD1W:
+                incoming_element_shift = 3'd2;
+            FUNCT_LD1D, FUNCT_ST1D, FUNCT_ZLD1D:
+                incoming_element_shift = 3'd3;
             FUNCT_LD1Q, FUNCT_ST1Q: incoming_element_shift = 3'd4;
             FUNCT_LDR, FUNCT_STR: begin
                 incoming_is_scaled_element_mem = 1'b0;
@@ -208,13 +232,14 @@ module matrix_lsu #(
         if (incoming_funct == FUNCT_ZLDR) begin
             incoming_eff_addr =
                 i_lsu_rs_base_addr_rn + incoming_zldr_imm_bytes;
+        end else if (incoming_funct == FUNCT_PLDR) begin
+            // One predicate contains VL/8 bits = 8 bytes when VL is 512 bits.
+            incoming_eff_addr =
+                i_lsu_rs_base_addr_rn + incoming_pldr_imm_bytes;
         end else if (incoming_is_array_vector_mem) begin
-            // v3 used nonzero rs2 as a Matrix-local scalar offset for LDR/STR.
-            // Keep that encoding operational while the new architectural
-            // LDR_OFF/STR_OFF form uses rs2=0 and off4 * SVL-bytes.
-            incoming_eff_addr = (incoming_rs2 != 5'd0) ?
-                (i_lsu_rs_base_addr_rn + i_lsu_rs_offset_addr_rm) :
-                (i_lsu_rs_base_addr_rn + incoming_array_vector_imm_bytes);
+            // Architectural LDR/STR: Xn + off4 * (SVL / 8).
+            incoming_eff_addr =
+                i_lsu_rs_base_addr_rn + incoming_array_vector_imm_bytes;
         end else if (incoming_is_scaled_element_mem) begin
             incoming_eff_addr = i_lsu_rs_base_addr_rn + incoming_scaled_rm;
         end else begin
@@ -262,17 +287,145 @@ module matrix_lsu #(
         end
     end
 
+    wire incoming_is_predicated_za_load =
+        incoming_is_load && (incoming_target == TARGET_ZA) &&
+        ((incoming_funct == FUNCT_LD1B) ||
+         (incoming_funct == FUNCT_LD1H) ||
+         (incoming_funct == FUNCT_LD1W) ||
+         (incoming_funct == FUNCT_LD1D) ||
+         (incoming_funct == FUNCT_LD1Q));
+
+    wire incoming_is_predicated_zrf_load =
+        incoming_is_load && (incoming_target == TARGET_ZRF) &&
+        ((incoming_funct == FUNCT_ZLD1B) ||
+         (incoming_funct == FUNCT_ZLD1H) ||
+         (incoming_funct == FUNCT_ZLD1W) ||
+         (incoming_funct == FUNCT_ZLD1D));
+
+    wire incoming_is_predicated_vector_load =
+        incoming_is_predicated_za_load || incoming_is_predicated_zrf_load;
+    wire incoming_is_prf_load =
+        incoming_is_load && (incoming_target == TARGET_PRF) &&
+        (incoming_funct == FUNCT_PLDR);
+    wire incoming_needs_aligned_window =
+        incoming_is_predicated_vector_load || incoming_is_prf_load;
+
+    // Build byte activity for one 512-bit LD1 vector. A 256-bit memory beat
+    // may be omitted only when every architectural element in that beat is
+    // inactive. Partially active beats are still fetched in full.
+    always_comb begin
+        incoming_ld1_byte_active = 64'hFFFF_FFFF_FFFF_FFFF;
+        case (incoming_funct)
+            FUNCT_LD1B, FUNCT_ZLD1B:
+                incoming_ld1_byte_active = i_lsu_p_mask;
+            FUNCT_LD1H, FUNCT_ZLD1H: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_ld1_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 2) * 2];
+                end
+            end
+            FUNCT_LD1W, FUNCT_ZLD1W: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_ld1_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 4) * 4];
+                end
+            end
+            FUNCT_LD1D, FUNCT_ZLD1D: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_ld1_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 8) * 8];
+                end
+            end
+            FUNCT_LD1Q: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_ld1_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 16) * 16];
+                end
+            end
+            default: begin
+            end
+        endcase
+    end
+
+    always_comb begin
+        incoming_beat_enable = 9'd0;
+        for (int beat = 0; beat < 9; beat++) begin
+            if (beat < (incoming_beat_limit +
+                        ((incoming_is_predicated_vector_load &&
+                          (incoming_eff_addr[4:0] != 5'd0)) ? 4'd1 : 4'd0))) begin
+                incoming_beat_enable[beat] = 1'b1;
+            end
+        end
+
+        if (incoming_is_predicated_vector_load) begin
+            // Map each active architectural byte into the aligned physical
+            // 32-byte DBus beat that contains it. A nonaligned 1V LD1 can
+            // therefore require three physical beats instead of two.
+            incoming_beat_enable = 9'd0;
+            for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                if (incoming_ld1_byte_active[byte_idx]) begin
+                    incoming_beat_enable[
+                        (byte_idx + incoming_eff_addr[4:0]) >> 5
+                    ] = 1'b1;
+                end
+            end
+        end else if (incoming_is_prf_load) begin
+            // PLDR returns an 8-byte architectural window. The Matrix DBus
+            // accepts aligned 32-byte requests, so an offset above 24 needs
+            // the following beat as well.
+            incoming_beat_enable = 9'd0;
+            incoming_beat_enable[0] = 1'b1;
+            if (incoming_eff_addr[4:0] > 5'd24) begin
+                incoming_beat_enable[1] = 1'b1;
+            end
+        end
+
+        incoming_first_beat = 4'd0;
+        for (int beat = 8; beat >= 0; beat--) begin
+            if (incoming_beat_enable[beat]) begin
+                incoming_first_beat = beat[3:0];
+            end
+        end
+    end
+
+    // Select the next enabled physical beat. Keeping the physical index means
+    // a skipped lower beat does not shift upper-beat data into the low buffer.
+    always_comb begin
+        next_beat_idx   = beat_idx_q;
+        later_beat_valid = 1'b0;
+        for (int beat = 8; beat >= 0; beat--) begin
+            if ((beat > beat_idx_q) && beat_enable_q[beat]) begin
+                next_beat_idx    = beat[3:0];
+                later_beat_valid = 1'b1;
+            end
+        end
+    end
+
+    // The extra aligned beat exists only to supply bytes that cross the final
+    // 32-byte boundary. Remove bytes beyond the architectural load width
+    // before forwarding data to ZA or the writeback path.
+    always_comb begin
+        load_payload_data = 2048'd0;
+        case (beat_limit_q)
+            4'd1: load_payload_data[255:0]    = load_result_data[255:0];
+            4'd2: load_payload_data[511:0]    = load_result_data[511:0];
+            4'd4: load_payload_data[1023:0]   = load_result_data[1023:0];
+            4'd8: load_payload_data[2047:0]   = load_result_data[2047:0];
+            default: load_payload_data[511:0] = load_result_data[511:0];
+        endcase
+    end
+
     // Select one 256-bit store beat from the 2048-bit buffer.
     always_comb begin
         case (beat_idx_q)
-            3'd0:    current_store_beat = data_buf_q[255:0];
-            3'd1:    current_store_beat = data_buf_q[511:256];
-            3'd2:    current_store_beat = data_buf_q[767:512];
-            3'd3:    current_store_beat = data_buf_q[1023:768];
-            3'd4:    current_store_beat = data_buf_q[1279:1024];
-            3'd5:    current_store_beat = data_buf_q[1535:1280];
-            3'd6:    current_store_beat = data_buf_q[1791:1536];
-            3'd7:    current_store_beat = data_buf_q[2047:1792];
+            4'd0:    current_store_beat = data_buf_q[255:0];
+            4'd1:    current_store_beat = data_buf_q[511:256];
+            4'd2:    current_store_beat = data_buf_q[767:512];
+            4'd3:    current_store_beat = data_buf_q[1023:768];
+            4'd4:    current_store_beat = data_buf_q[1279:1024];
+            4'd5:    current_store_beat = data_buf_q[1535:1280];
+            4'd6:    current_store_beat = data_buf_q[1791:1536];
+            4'd7:    current_store_beat = data_buf_q[2047:1792];
             default: current_store_beat = 256'd0;
         endcase
     end
@@ -297,12 +450,107 @@ module matrix_lsu #(
         end
     end
 
+    // ZA_Array implements Pg/M: mask=0 preserves the old byte. LD1 is Pg/Z,
+    // so zero inactive elements here and write the complete 512-bit vector.
+    // LDR, stores, and non-ZA paths retain their original data and mask.
+    always_comb begin
+        za_write_wdata  = operation_data;
+        za_write_p_mask = p_mask_q;
+
+        if (is_load_q && (target_q == TARGET_ZA)) begin
+            case (uop_q[UOP_FUNCT_LSB +: 7])
+                FUNCT_LD1B: begin
+                    za_write_p_mask = 64'hFFFF_FFFF_FFFF_FFFF;
+                    for (int element_idx = 0; element_idx < 64; element_idx++) begin
+                        if (!p_mask_q[element_idx]) begin
+                            za_write_wdata[element_idx*8 +: 8] = 8'd0;
+                        end
+                    end
+                end
+                FUNCT_LD1H: begin
+                    za_write_p_mask = 64'hFFFF_FFFF_FFFF_FFFF;
+                    for (int element_idx = 0; element_idx < 32; element_idx++) begin
+                        if (!p_mask_q[element_idx*2]) begin
+                            za_write_wdata[element_idx*16 +: 16] = 16'd0;
+                        end
+                    end
+                end
+                FUNCT_LD1W: begin
+                    za_write_p_mask = 64'hFFFF_FFFF_FFFF_FFFF;
+                    for (int element_idx = 0; element_idx < 16; element_idx++) begin
+                        if (!p_mask_q[element_idx*4]) begin
+                            za_write_wdata[element_idx*32 +: 32] = 32'd0;
+                        end
+                    end
+                end
+                FUNCT_LD1D: begin
+                    za_write_p_mask = 64'hFFFF_FFFF_FFFF_FFFF;
+                    for (int element_idx = 0; element_idx < 8; element_idx++) begin
+                        if (!p_mask_q[element_idx*8]) begin
+                            za_write_wdata[element_idx*64 +: 64] = 64'd0;
+                        end
+                    end
+                end
+                FUNCT_LD1Q: begin
+                    za_write_p_mask = 64'hFFFF_FFFF_FFFF_FFFF;
+                    for (int element_idx = 0; element_idx < 4; element_idx++) begin
+                        if (!p_mask_q[element_idx*16]) begin
+                            za_write_wdata[element_idx*128 +: 128] = 128'd0;
+                        end
+                    end
+                end
+                default: begin
+                end
+            endcase
+        end
+    end
+
+    // ZLD1 is Pg/Z: each inactive element is committed as zero to ZRF.
+    // ZLDR remains unpredicated and therefore passes operation_data unchanged.
+    always_comb begin
+        zrf_write_wdata = operation_data;
+        if (is_load_q && (target_q == TARGET_ZRF)) begin
+            case (uop_q[UOP_FUNCT_LSB +: 7])
+                FUNCT_ZLD1B: begin
+                    for (int element_idx = 0; element_idx < 64; element_idx++) begin
+                        if (!p_mask_q[element_idx]) begin
+                            zrf_write_wdata[element_idx*8 +: 8] = 8'd0;
+                        end
+                    end
+                end
+                FUNCT_ZLD1H: begin
+                    for (int element_idx = 0; element_idx < 32; element_idx++) begin
+                        if (!p_mask_q[element_idx*2]) begin
+                            zrf_write_wdata[element_idx*16 +: 16] = 16'd0;
+                        end
+                    end
+                end
+                FUNCT_ZLD1W: begin
+                    for (int element_idx = 0; element_idx < 16; element_idx++) begin
+                        if (!p_mask_q[element_idx*4]) begin
+                            zrf_write_wdata[element_idx*32 +: 32] = 32'd0;
+                        end
+                    end
+                end
+                FUNCT_ZLD1D: begin
+                    for (int element_idx = 0; element_idx < 8; element_idx++) begin
+                        if (!p_mask_q[element_idx*8]) begin
+                            zrf_write_wdata[element_idx*64 +: 64] = 64'd0;
+                        end
+                    end
+                end
+                default: begin
+                end
+            endcase
+        end
+    end
+
     always_comb begin
         state_d = state_q;
 
         o_mem_req_valid = 1'b0;
         o_mem_req_write = !is_load_q;
-        o_mem_req_addr  = base_addr_q + {24'd0, beat_idx_q, 5'd0};
+        o_mem_req_addr  = base_addr_q + {23'd0, beat_idx_q, 5'd0};
         o_mem_req_data  = current_store_beat;
         o_mem_req_wstrb = is_load_q ? 32'hFFFF_FFFF : current_store_wstrb;
         o_mem_req_last  = last_beat;
@@ -310,7 +558,7 @@ module matrix_lsu #(
         o_lsu_arb_wb_valid     = 1'b0;
         o_lsu_arb_wb_rob_idx   = rob_idx_q;
         o_lsu_arb_wb_waddr     = uop_q[UOP_RD_LSB +: 5];
-        o_lsu_arb_wb_wdata     = fault_q ? 2048'd0 : data_buf_q;
+        o_lsu_arb_wb_wdata     = fault_q ? 2048'd0 : zrf_write_wdata;
         o_lsu_arb_wb_we_byte   = fault_q ? 256'd0 : wb_we_byte_next;
         o_lsu_arb_wb_exception = fault_q;
         o_lsu_arb_wb_cause     = fault_q ? fault_cause_q : 32'd0;
@@ -322,8 +570,10 @@ module matrix_lsu #(
         o_lsu_za_valid  = 1'b0;
         o_lsu_za_write  = 1'b0;
         o_lsu_za_uop    = uop_q;
-        o_lsu_za_wdata  = data_buf_q;
-        o_lsu_za_p_mask = p_mask_q;
+        o_lsu_za_uop[UOP_BASE_SLICE_LSB +: 6] =
+            za_base_scalar_q[5:0] + uop_q[UOP_BASE_SLICE_LSB +: 6];
+        o_lsu_za_wdata  = za_write_wdata;
+        o_lsu_za_p_mask = za_write_p_mask;
 
         if (i_flush) begin
             state_d = S_IDLE;
@@ -332,7 +582,17 @@ module matrix_lsu #(
                 S_IDLE: begin
                     if (i_lsu_rs_valid) begin
                         if (incoming_is_load) begin
-                            state_d = S_MEM_REQ;
+                            if (|incoming_beat_enable) begin
+                                state_d = S_MEM_REQ;
+                            end else if (incoming_target == TARGET_ZA) begin
+                                // Pg/Z with no active ZA elements still has
+                                // to overwrite the destination slice with zero.
+                                state_d = S_ZA_WRITE;
+                            end else begin
+                                // A zero-beat ZRF load commits an all-zero
+                                // register through Arb/ROB/Retire.
+                                state_d = S_WB_ARB;
+                            end
                         end else begin
                             state_d = S_ZA_READ;
                         end
@@ -413,10 +673,14 @@ module matrix_lsu #(
             uop_q         <= '0;
             rob_idx_q     <= '0;
             base_addr_q   <= 32'd0;
+            load_byte_offset_q <= 5'd0;
+            za_base_scalar_q <= 32'd0;
             data_buf_q    <= 2048'd0;
+            load_raw_buf_q <= 2304'd0;
             p_mask_q      <= 64'd0;
-            beat_idx_q    <= 3'd0;
+            beat_idx_q    <= 4'd0;
             beat_limit_q  <= 4'd1;
+            beat_enable_q <= 9'd0;
             is_load_q     <= 1'b0;
             fault_q       <= 1'b0;
             fault_cause_q <= 32'd0;
@@ -426,10 +690,14 @@ module matrix_lsu #(
             uop_q         <= '0;
             rob_idx_q     <= '0;
             base_addr_q   <= 32'd0;
+            load_byte_offset_q <= 5'd0;
+            za_base_scalar_q <= 32'd0;
             data_buf_q    <= 2048'd0;
+            load_raw_buf_q <= 2304'd0;
             p_mask_q      <= 64'd0;
-            beat_idx_q    <= 3'd0;
+            beat_idx_q    <= 4'd0;
             beat_limit_q  <= 4'd1;
+            beat_enable_q <= 9'd0;
             is_load_q     <= 1'b0;
             fault_q       <= 1'b0;
             fault_cause_q <= 32'd0;
@@ -440,14 +708,23 @@ module matrix_lsu #(
                 target_q      <= incoming_target;
                 uop_q         <= i_lsu_rs_uop;
                 rob_idx_q     <= i_lsu_rs_rob_idx;
-                base_addr_q   <= incoming_eff_addr;
+                // Predicated ZA/ZRF LD1 and PLDR accept architectural byte
+                // addresses, while the SCore matrix DBus bridge accepts aligned beats.
+                // Preserve the byte offset for response reassembly.
+                base_addr_q   <= incoming_needs_aligned_window ?
+                    {incoming_eff_addr[31:5], 5'b0} : incoming_eff_addr;
+                load_byte_offset_q <= incoming_needs_aligned_window ?
+                    incoming_eff_addr[4:0] : 5'd0;
+                za_base_scalar_q <= i_lsu_rs_za_base_scalar;
                 data_buf_q    <= 2048'd0;
+                load_raw_buf_q <= 2304'd0;
                 // LDR/STR array-vector accesses are architecturally
                 // unpredicated. LD1/ST1 continue to use the PRF mask.
                 p_mask_q      <= incoming_is_array_vector_mem ?
                     64'hFFFF_FFFF_FFFF_FFFF : i_lsu_p_mask;
-                beat_idx_q    <= 3'd0;
+                beat_idx_q    <= incoming_first_beat;
                 beat_limit_q  <= incoming_beat_limit;
+                beat_enable_q <= incoming_beat_enable;
                 is_load_q     <= incoming_is_load;
                 fault_q       <= 1'b0;
                 fault_cause_q <= 32'd0;
@@ -465,29 +742,31 @@ module matrix_lsu #(
 
             if ((state_q == S_MEM_REQ) && mem_req_fire && !i_mem_fault_valid &&
                 !is_load_q && !last_beat) begin
-                beat_idx_q <= beat_idx_q + 3'd1;
+                beat_idx_q <= next_beat_idx;
             end
 
             if ((state_q == S_WAIT_RDATA) && mem_resp_fire && !i_mem_fault_valid) begin
                 case (beat_idx_q)
-                    3'd0: data_buf_q[255:0]      <= i_lsu_data;
-                    3'd1: data_buf_q[511:256]    <= i_lsu_data;
-                    3'd2: data_buf_q[767:512]    <= i_lsu_data;
-                    3'd3: data_buf_q[1023:768]   <= i_lsu_data;
-                    3'd4: data_buf_q[1279:1024]  <= i_lsu_data;
-                    3'd5: data_buf_q[1535:1280]  <= i_lsu_data;
-                    3'd6: data_buf_q[1791:1536]  <= i_lsu_data;
-                    3'd7: data_buf_q[2047:1792]  <= i_lsu_data;
-                    default: data_buf_q[255:0]   <= i_lsu_data;
+                    4'd0: load_raw_buf_q[255:0]       <= i_lsu_data;
+                    4'd1: load_raw_buf_q[511:256]     <= i_lsu_data;
+                    4'd2: load_raw_buf_q[767:512]     <= i_lsu_data;
+                    4'd3: load_raw_buf_q[1023:768]    <= i_lsu_data;
+                    4'd4: load_raw_buf_q[1279:1024]   <= i_lsu_data;
+                    4'd5: load_raw_buf_q[1535:1280]   <= i_lsu_data;
+                    4'd6: load_raw_buf_q[1791:1536]   <= i_lsu_data;
+                    4'd7: load_raw_buf_q[2047:1792]   <= i_lsu_data;
+                    4'd8: load_raw_buf_q[2303:2048]   <= i_lsu_data;
+                    default: load_raw_buf_q[255:0]    <= i_lsu_data;
                 endcase
 
                 if (!i_lsu_last) begin
-                    beat_idx_q <= beat_idx_q + 3'd1;
+                    beat_idx_q <= next_beat_idx;
                 end
             end
 
             if (wb_fire || done_fire) begin
-                beat_idx_q    <= 3'd0;
+                beat_idx_q    <= 4'd0;
+                beat_enable_q <= 9'd0;
                 fault_q       <= 1'b0;
                 fault_cause_q <= 32'd0;
             end

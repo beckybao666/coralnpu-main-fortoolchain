@@ -83,6 +83,7 @@ module matrix_backend_lsu_v2_top (
     logic        alloc_is_custom2;
     logic        alloc_writes_msrf;
     logic        alloc_writes_zrf;
+    logic        alloc_writes_prf;
     logic        alloc_touches_za;
     logic        alloc_ready;
     logic [3:0]  alloc_idx;
@@ -170,6 +171,7 @@ module matrix_backend_lsu_v2_top (
         .o_alloc_is_custom2  (alloc_is_custom2),
         .o_alloc_writes_msrf (alloc_writes_msrf),
         .o_alloc_writes_zrf  (alloc_writes_zrf),
+        .o_alloc_writes_prf  (alloc_writes_prf),
         .o_alloc_touches_za  (alloc_touches_za),
         .i_alloc_ready       (alloc_ready),
         .i_alloc_idx         (alloc_idx),
@@ -421,6 +423,7 @@ module matrix_backend_lsu_v2_top (
     logic [3:0]    lsu_exec_rob_idx;
     logic [31:0]   lsu_exec_base_addr_rn;
     logic [31:0]   lsu_exec_offset_addr_rm;
+    logic [31:0]   lsu_exec_za_base_scalar;
     logic [2047:0] lsu_exec_store_data_z;
     logic [63:0]   lsu_exec_p_mask;
     logic          lsu_exec_ready;
@@ -454,6 +457,7 @@ module matrix_backend_lsu_v2_top (
         .o_disp_ready       (lsu_disp_ready),
         .i_base_addr_rn     (msrf_rdata_a),
         .i_offset_addr_rm   (msrf_rdata_b),
+        .i_za_base_scalar   (msrf_rdata_scalar),
         // SME STR/ST1 的真实 store 数据由 lsu_remap 从 ZA 读出；这里不从 ZRF 取 store 数据。
         .i_store_data_z     (2048'd0),
         .i_p_mask           (p_rdata_a),
@@ -462,6 +466,7 @@ module matrix_backend_lsu_v2_top (
         .o_lsu_rob_idx      (lsu_exec_rob_idx),
         .o_lsu_base_addr_rn    (lsu_exec_base_addr_rn),
         .o_lsu_offset_addr_rm  (lsu_exec_offset_addr_rm),
+        .o_lsu_za_base_scalar  (lsu_exec_za_base_scalar),
         .o_lsu_store_data_z (lsu_exec_store_data_z),
         .o_lsu_p_mask       (lsu_exec_p_mask),
         .i_lsu_ready        (lsu_exec_ready),
@@ -478,6 +483,7 @@ module matrix_backend_lsu_v2_top (
         .i_lsu_rs_rob_idx        (lsu_exec_rob_idx),
         .i_lsu_rs_base_addr_rn   (lsu_exec_base_addr_rn),
         .i_lsu_rs_offset_addr_rm (lsu_exec_offset_addr_rm),
+        .i_lsu_rs_za_base_scalar (lsu_exec_za_base_scalar),
         .i_lsu_p_mask            (lsu_exec_p_mask),
         .o_mem_req_valid         (o_mem_req_valid),
         .i_mem_req_ready         (i_mem_req_ready),
@@ -629,6 +635,7 @@ module matrix_backend_lsu_v2_top (
     logic         retire_is_custom2;
     logic         retire_writes_msrf;
     logic         retire_writes_zrf;
+    logic         retire_writes_prf;
     logic         retire_touches_za;
     logic         retire_ready;
     logic         rob_empty;
@@ -648,6 +655,7 @@ module matrix_backend_lsu_v2_top (
         .i_alloc_is_custom2   (alloc_is_custom2),
         .i_alloc_writes_msrf  (alloc_writes_msrf),
         .i_alloc_writes_zrf   (alloc_writes_zrf),
+        .i_alloc_writes_prf   (alloc_writes_prf),
         .i_alloc_touches_za   (alloc_touches_za),
         .o_alloc_ready        (alloc_ready),
         .o_alloc_idx          (alloc_idx),
@@ -674,6 +682,7 @@ module matrix_backend_lsu_v2_top (
         .o_retire_is_custom2  (retire_is_custom2),
         .o_retire_writes_msrf (retire_writes_msrf),
         .o_retire_writes_zrf  (retire_writes_zrf),
+        .o_retire_writes_prf  (retire_writes_prf),
         .o_retire_touches_za  (retire_touches_za),
         .i_retire_ready       (retire_ready)
     );
@@ -697,6 +706,7 @@ module matrix_backend_lsu_v2_top (
         .i_retire_is_custom2  (retire_is_custom2),
         .i_retire_writes_msrf (retire_writes_msrf),
         .i_retire_writes_zrf  (retire_writes_zrf),
+        .i_retire_writes_prf  (retire_writes_prf),
         .i_retire_touches_za  (retire_touches_za),
         .i_rob2rt_ready       (i_rob2rt_ready),     // SCore retirement 队列反压，禁止完成事件丢失。
         .o_retire_ready       (retire_ready),

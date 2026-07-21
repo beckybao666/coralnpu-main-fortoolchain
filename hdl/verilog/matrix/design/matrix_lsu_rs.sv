@@ -20,6 +20,7 @@ module matrix_lsu_rs (
     // Source operand values read from matrix-local MSRF.
     input  wire [31:0]           i_base_addr_rn,
     input  wire [31:0]           i_offset_addr_rm,
+    input  wire [31:0]           i_za_base_scalar,
     input  wire [2047:0]         i_store_data_z,
     input  wire [63:0]           i_p_mask,
 
@@ -29,6 +30,7 @@ module matrix_lsu_rs (
     output wire [3:0]            o_lsu_rob_idx,
     output wire [31:0]           o_lsu_base_addr_rn,
     output wire [31:0]           o_lsu_offset_addr_rm,
+    output wire [31:0]           o_lsu_za_base_scalar,
     output wire [2047:0]         o_lsu_store_data_z,
     output wire [63:0]           o_lsu_p_mask,
     input  wire                  i_lsu_ready,
@@ -43,6 +45,7 @@ module matrix_lsu_rs (
     reg [3:0]    rob_q    [0:DEPTH-1];
     reg [31:0]   base_q   [0:DEPTH-1];
     reg [31:0]   offset_q [0:DEPTH-1];
+    reg [31:0]   za_base_q[0:DEPTH-1];
     reg [2047:0] store_q  [0:DEPTH-1];
     reg [63:0]   p_q      [0:DEPTH-1];
 
@@ -62,6 +65,7 @@ module matrix_lsu_rs (
     assign o_lsu_rob_idx        = rob_q[rptr];
     assign o_lsu_base_addr_rn   = base_q[rptr];
     assign o_lsu_offset_addr_rm = offset_q[rptr];
+    assign o_lsu_za_base_scalar = za_base_q[rptr];
     assign o_lsu_store_data_z   = store_q[rptr];
     assign o_lsu_p_mask         = p_q[rptr];
 
@@ -80,6 +84,7 @@ module matrix_lsu_rs (
                 rob_q[wptr]    <= i_disp_rob_idx;
                 base_q[wptr]   <= i_base_addr_rn;
                 offset_q[wptr] <= i_offset_addr_rm;
+                za_base_q[wptr] <= i_za_base_scalar;
                 store_q[wptr]  <= i_store_data_z;
                 p_q[wptr]      <= i_p_mask;
                 wptr <= (wptr == DEPTH-1) ? '0 : wptr + 1'b1;

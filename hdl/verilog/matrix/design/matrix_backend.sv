@@ -83,6 +83,7 @@ module matrix_backend (
     logic        alloc_is_custom2;
     logic        alloc_writes_msrf;
     logic        alloc_writes_zrf;
+    logic        alloc_writes_prf;
     logic        alloc_touches_za;
     logic        alloc_ready;
     logic [3:0]  alloc_idx;
@@ -170,6 +171,7 @@ module matrix_backend (
         .o_alloc_is_custom2  (alloc_is_custom2),
         .o_alloc_writes_msrf (alloc_writes_msrf),
         .o_alloc_writes_zrf  (alloc_writes_zrf),
+        .o_alloc_writes_prf  (alloc_writes_prf),
         .o_alloc_touches_za  (alloc_touches_za),
         .i_alloc_ready       (alloc_ready),
         .i_alloc_idx         (alloc_idx),
@@ -655,6 +657,7 @@ module matrix_backend (
     logic         retire_is_custom2;
     logic         retire_writes_msrf;
     logic         retire_writes_zrf;
+    logic         retire_writes_prf;
     logic         retire_touches_za;
     logic         retire_ready;
     logic         rob_empty;
@@ -674,6 +677,7 @@ module matrix_backend (
         .i_alloc_is_custom2   (alloc_is_custom2),
         .i_alloc_writes_msrf  (alloc_writes_msrf),
         .i_alloc_writes_zrf   (alloc_writes_zrf),
+        .i_alloc_writes_prf   (alloc_writes_prf),
         .i_alloc_touches_za   (alloc_touches_za),
         .o_alloc_ready        (alloc_ready),
         .o_alloc_idx          (alloc_idx),
@@ -700,6 +704,7 @@ module matrix_backend (
         .o_retire_is_custom2  (retire_is_custom2),
         .o_retire_writes_msrf (retire_writes_msrf),
         .o_retire_writes_zrf  (retire_writes_zrf),
+        .o_retire_writes_prf  (retire_writes_prf),
         .o_retire_touches_za  (retire_touches_za),
         .i_retire_ready       (retire_ready)
     );
@@ -723,6 +728,7 @@ module matrix_backend (
         .i_retire_is_custom2  (retire_is_custom2),
         .i_retire_writes_msrf (retire_writes_msrf),
         .i_retire_writes_zrf  (retire_writes_zrf),
+        .i_retire_writes_prf  (retire_writes_prf),
         .i_retire_touches_za  (retire_touches_za),
         .i_rob2rt_ready       (i_rob2rt_ready),     // SCore retirement 队列反压，禁止完成事件丢失。
         .o_retire_ready       (retire_ready),

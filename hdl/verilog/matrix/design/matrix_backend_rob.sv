@@ -28,6 +28,7 @@ module matrix_backend_rob #(
     input  logic                   i_alloc_is_custom2, // 源 opcode 空间记录，便于退休侧区分。
     input  logic                   i_alloc_writes_msrf,// 该项退休时写本地 MSRF。
     input  logic                   i_alloc_writes_zrf, // 该项退休时写本地 ZRF。
+    input  logic                   i_alloc_writes_prf, // 该项退休时写本地 PRF。
     input  logic                   i_alloc_touches_za, // 该项退休时释放 ZA busy。
     output logic                   o_alloc_ready,      // ROB 未满，可分配。
     output logic [ROB_IDX_W-1:0]   o_alloc_idx,        // 新分配的 ROB idx。
@@ -58,6 +59,7 @@ module matrix_backend_rob #(
     output logic                   o_retire_is_custom2,  // head 源 opcode 空间。
     output logic                   o_retire_writes_msrf, // head 是否写 MSRF。
     output logic                   o_retire_writes_zrf,  // head 是否写 ZRF。
+    output logic                   o_retire_writes_prf,  // head 是否写 PRF。
     output logic                   o_retire_touches_za,  // head 是否释放 ZA busy。
     input  logic                   i_retire_ready        // retire 已提交，可弹出 head。
 );
@@ -77,6 +79,7 @@ module matrix_backend_rob #(
         logic         is_custom2;
         logic         writes_msrf;
         logic         writes_zrf;
+        logic         writes_prf;
         logic         touches_za;
         logic [31:0]  scalar_data;
         logic [2047:0] vector_data;
@@ -113,6 +116,7 @@ module matrix_backend_rob #(
     assign o_retire_is_custom2  = rob_array[head_ptr].is_custom2;
     assign o_retire_writes_msrf = rob_array[head_ptr].writes_msrf;
     assign o_retire_writes_zrf  = rob_array[head_ptr].writes_zrf;
+    assign o_retire_writes_prf  = rob_array[head_ptr].writes_prf;
     assign o_retire_touches_za  = rob_array[head_ptr].touches_za;
 
     wire alloc_fire = i_alloc_valid && o_alloc_ready;
@@ -150,6 +154,7 @@ module matrix_backend_rob #(
                 rob_array[tail_ptr].is_custom2  <= i_alloc_is_custom2;
                 rob_array[tail_ptr].writes_msrf <= i_alloc_writes_msrf;
                 rob_array[tail_ptr].writes_zrf  <= i_alloc_writes_zrf;
+                rob_array[tail_ptr].writes_prf  <= i_alloc_writes_prf;
                 rob_array[tail_ptr].touches_za  <= i_alloc_touches_za;
                 rob_array[tail_ptr].scalar_data <= wb_hits_alloc ? i_wb_scalar_data : 32'd0;
                 rob_array[tail_ptr].vector_data <= wb_hits_alloc ? i_wb_vector_data : 2048'd0;

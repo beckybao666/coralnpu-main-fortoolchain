@@ -49,6 +49,7 @@ VCS_BUILD_ARGS = [
     "line+cond+tgl+branch+assert",
     "-cm_hier",
     "../tests/cocotb/coverage_exclude.cfg",
+    "+incdir+..",
     "+incdir+../hdl/verilog/matrix/design/PE",
     # Required for zero-delay gate-level simulation. Without these, timing violations produce 'X'
     # which causes cocotb to crash with "ValueError: Cannot convert Logic('X') to bool".

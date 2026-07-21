@@ -34,24 +34,25 @@ module matrix_backend_decode (
     wire [4:0] field_rn  = i_inst[11:7];  // SME Rn/MSRF 基址寄存器索引。
     wire       field_vl  = i_inst[12];    // SME Vl/V 方向控制，0=水平，1=垂直。
     
-    // 指令集分类：Custom-1 承载 SME 计算/MOVA，Custom-2 承载 SME LD1/ST1/LDR/STR/ZERO/lim。
-    wire is_custom1 = (opcode == 7'b0101011); // 计算、MOVA、点积、外积。
-    wire is_custom2 = (opcode == 7'b1011011); // 访存、ZERO、lim。
+    // 指令集分类：Custom-1 承载计算/MOVA/ZERO/XLIM，Custom-2 承载访存/PSET。
+    wire is_custom1 = (opcode == 7'b0101011);
+    wire is_custom2 = (opcode == 7'b1011011);
     wire custom2_vector_mem_fields_ok =
         (i_inst[17:15] == 3'd0) && (field_vl == 1'b0);
-    wire custom2_xzerot_fields_ok =
+    wire custom1_xzerot_fields_ok =
         (funct7 == 7'h3B) && (i_inst[24:7] == 18'd0);
-    wire custom2_lim_fields_ok =
-        (funct7 == 7'h3C);
     wire custom2_pset_fields_ok =
         (funct7 == 7'h3D) &&
         (i_inst[24:17] == 8'd0) &&
         (field_rn[4:3] == 2'b00) &&
         (field_vl == 1'b0);
+    wire custom2_pldr_fields_ok =
+        (i_inst[17:16] == 2'b00) &&
+        (i_inst[15] == 1'b0); // This implementation exposes only P0-P7.
 
     // 内部控制信号声明：这些寄存器只在组合 always 中赋值，不形成时序寄存器。
-    reg [6:0]  uop_funct;       // SME 子功能码，Custom-2 ZERO/lim 会重映射到 7'h3B/7'h3C。
-    reg        uop_inst_type;   // 0=Custom-1 计算/MOVA，1=Custom-2 访存/特殊。
+    reg [6:0]  uop_funct;       // SME 子功能码；ZERO/XLIM 保持 7'h3B/7'h3C。
+    reg        uop_inst_type;   // 后端路由类：0=计算，1=LSU/立即完成辅助类。
     reg [4:0]  uop_rs1;         // Zn 或 MSRF[Rn] 地址。
     reg [4:0]  uop_rs2;         // Zm 或 MSRF[Rm] 地址。
     reg [4:0]  uop_rd;          // Zd 写回地址或 ZA tile/切片选择字段。
@@ -612,6 +613,27 @@ module matrix_backend_decode (
                     uop_vector_num = 2'b11;
                     uop_base_slice = {3'b0, i_inst[11:9]};
                 end
+                7'h3B: begin // XZEROT: custom1 opcode, remapped to the helper route.
+                    if (custom1_xzerot_fields_ok) begin
+                        uop_inst_type  = 1'b1;
+                        uop_imm        = 12'd0;
+                        uop_rd         = 5'd0;
+                        uop_vector_num = 2'b00;
+                    end else begin
+                        uop_funct      = FUNCT_ILLEGAL;
+                        uop_vector_num = 2'b00;
+                    end
+                end
+                7'h3C: begin // XLIM/MLIM: custom1 opcode, immediate write to local MSRF.
+                    uop_inst_type  = 1'b1;
+                    uop_imm        = i_inst[24:13];
+                    uop_aux        = field_vl;
+                    uop_rd         = field_rn;
+                    uop_rs1        = 5'd0;
+                    uop_rs2        = 5'd0;
+                    uop_rs3        = 5'd0;
+                    uop_vector_num = 2'b00;
+                end
                 default: begin
                     uop_funct = FUNCT_ILLEGAL;
                     uop_vector_num = 2'b00;
@@ -651,7 +673,7 @@ module matrix_backend_decode (
                     uop_precision  = 3'b000; // 128-bit tile, routed as ZA.Q
                     uop_base_slice = 6'd0;
                     uop_rd         = {1'b0, i_inst[21:18]};
-                    uop_vector_num = 2'b11; // 4V
+                    uop_vector_num = 2'b01; // One VL-wide ZA tile slice.
                 end
                 5'h05: begin // SME LD1W (scalar plus scalar, tile slice)
                     uop_precision  = 3'b000; // 32-bit
@@ -659,12 +681,12 @@ module matrix_backend_decode (
                     uop_rd         = {3'b0, i_inst[21:20]};
                     uop_vector_num = 2'b01;
                 end
-                5'h06: begin // SME LDR (ZA vector group load)
+                5'h06: begin // SME LDR (single ZA array-vector load)
                     if (custom2_vector_mem_fields_ok) begin
                         uop_precision  = 3'b000;
                         uop_base_slice = {2'b0, i_inst[21:18]};
                         uop_rd         = {1'b0, field_rs, 2'b00};
-                        uop_vector_num = 2'b11; // 4V
+                        uop_vector_num = 2'b01; // One SVL-wide ZA array vector.
                     end else begin
                         uop_funct      = FUNCT_ILLEGAL;
                         uop_vector_num = 2'b00;
@@ -694,7 +716,7 @@ module matrix_backend_decode (
                     uop_precision  = 3'b000;
                     uop_base_slice = 6'd0;
                     uop_rd         = {1'b0, i_inst[21:18]};
-                    uop_vector_num = 2'b11; // 4V
+                    uop_vector_num = 2'b01; // One VL-wide ZA tile slice.
                     uop_sub        = 1'b0;
                 end
                 5'h0B: begin // SME ST1W (scalar plus scalar, tile slice)
@@ -704,12 +726,12 @@ module matrix_backend_decode (
                     uop_vector_num = 2'b01;
                     uop_sub        = 1'b0;
                 end
-                5'h0C: begin // SME STR (ZA vector group store)
+                5'h0C: begin // SME STR (single ZA array-vector store)
                     if (custom2_vector_mem_fields_ok) begin
                         uop_precision  = 3'b000;
                         uop_base_slice = {2'b0, i_inst[21:18]};
                         uop_rd         = {1'b0, field_rs, 2'b00};
-                        uop_vector_num = 2'b11; // 4V
+                        uop_vector_num = 2'b01; // One SVL-wide ZA array vector.
                         uop_sub        = 1'b0;
                     end else begin
                         uop_funct      = FUNCT_ILLEGAL;
@@ -717,28 +739,28 @@ module matrix_backend_decode (
                     end
                 end
 
-                // ==================== 6. 特殊与辅助指令 ====================
-                5'h0E: begin // SME ZERO (tiles), 本实现约束为无参数清全 ZA
-                    if (custom2_xzerot_fields_ok) begin
-                        uop_funct = 7'h3B;
-                        uop_imm   = 12'd0;
-                        uop_rd    = 5'd0;
-                        uop_vector_num = 2'b00;
-                    end else begin
-                        uop_funct      = FUNCT_ILLEGAL;
-                        uop_vector_num = 2'b00;
-                    end
+                5'h0D: begin // ZLD1B: Zt = load bytes from Rn + Rm, Pg/Z.
+                    uop_precision  = 3'b100;
+                    uop_rd         = i_inst[21:17];
+                    uop_pm_reg     = i_inst[15:13];
+                    uop_rs3        = 5'd0;
+                    uop_v_h        = 1'b0;
+                    uop_base_slice = 6'd0;
+                    uop_vector_num = 2'b01;
                 end
-                5'h0F: begin // lim: 矩阵本地 MSRF[Rn] 立即数加载，非 SME 架构指令
-                    if (custom2_lim_fields_ok) begin
-                        uop_funct = 7'h3C;
-                        uop_imm   = i_inst[24:13];
-                        uop_aux   = field_vl; // 0=imm12, 1=imm12<<12.
-                        uop_rd    = field_rn; // rn -> rd
-                        uop_rs2   = 5'd0;
-                        uop_rs3   = 5'd0;
-                        uop_vector_num = 2'b00;
-                    end else if (custom2_pset_fields_ok) begin
+                5'h0E: begin // ZLD1H: Zt = load halfwords from Rn + (Rm << 1), Pg/Z.
+                    uop_precision  = 3'b001;
+                    uop_rd         = i_inst[21:17];
+                    uop_pm_reg     = i_inst[15:13];
+                    uop_rs3        = 5'd0;
+                    uop_v_h        = 1'b0;
+                    uop_base_slice = 6'd0;
+                    uop_vector_num = 2'b01;
+                end
+                5'h0F: begin
+                    // PSET keeps its existing helper encoding. All remaining
+                    // funct5=0x0f words are ZLD1W because XLIM moved to custom1.
+                    if (custom2_pset_fields_ok) begin
                         uop_funct = 7'h3D;
                         uop_imm   = {8'd0, i_inst[16:13]};
                         uop_rd    = {2'b00, field_rn[2:0]};
@@ -746,9 +768,23 @@ module matrix_backend_decode (
                         uop_rs3   = 5'd0;
                         uop_vector_num = 2'b00;
                     end else begin
-                        uop_funct      = FUNCT_ILLEGAL;
-                        uop_vector_num = 2'b00;
+                        uop_precision  = 3'b000;
+                        uop_rd         = i_inst[21:17];
+                        uop_pm_reg     = i_inst[15:13];
+                        uop_rs3        = 5'd0;
+                        uop_v_h        = 1'b0;
+                        uop_base_slice = 6'd0;
+                        uop_vector_num = 2'b01;
                     end
+                end
+                5'h10: begin // ZLD1D: Zt = load doublewords from Rn + (Rm << 3), Pg/Z.
+                    uop_precision  = 3'b000;
+                    uop_rd         = i_inst[21:17];
+                    uop_pm_reg     = i_inst[15:13];
+                    uop_rs3        = 5'd0;
+                    uop_v_h        = 1'b0;
+                    uop_base_slice = 6'd0;
+                    uop_vector_num = 2'b01;
                 end
                 5'h11: begin // Matrix ZLDR: load one ZRF vector from MSRF[Rn], imm9 saved for future AGU scaling.
                     uop_precision  = 3'b000;
@@ -757,6 +793,20 @@ module matrix_backend_decode (
                     uop_rs2        = 5'd0;
                     uop_imm        = {3'd0, i_inst[26:18]};
                     uop_vector_num = 2'b01;
+                end
+                5'h12: begin // PLDR: load one 64-bit predicate from Rn + signext(imm9) * 8.
+                    if (custom2_pldr_fields_ok) begin
+                        uop_precision  = 3'b000;
+                        uop_base_slice = 6'd0;
+                        uop_rd         = {1'b0, i_inst[15:12]};
+                        uop_rs2        = 5'd0;
+                        uop_rs3        = 5'd0;
+                        uop_imm        = {3'd0, i_inst[26:18]};
+                        uop_vector_num = 2'b00;
+                    end else begin
+                        uop_funct      = FUNCT_ILLEGAL;
+                        uop_vector_num = 2'b00;
+                    end
                 end
                 default: begin
                     uop_funct = FUNCT_ILLEGAL;

@@ -27,6 +27,7 @@ module matrix_backend_retire (
     input  logic          i_retire_is_custom2,
     input  logic          i_retire_writes_msrf,
     input  logic          i_retire_writes_zrf,
+    input  logic          i_retire_writes_prf,
     input  logic          i_retire_touches_za,
 
     input  logic          i_rob2rt_ready,       /* SCore retirement 队列反压。 */
@@ -46,7 +47,7 @@ module matrix_backend_retire (
     output logic [4:0]    o_zrf_waddr,
     output logic [511:0]  o_zrf_wdata,
 
-    output logic          o_prf_we,             /* 当前指令子集没有 PRF producer。 */
+    output logic          o_prf_we,             /* PSET 或 PLDR 写本地 PRF。 */
     output logic [3:0]    o_prf_waddr,
     output logic [63:0]   o_prf_wdata,
 
@@ -168,16 +169,18 @@ module matrix_backend_retire (
 
     assign o_prf_we    = o_retire_ready &&
                           !i_retire_exception &&
-                          retire_is_pset;
+                          (retire_is_pset || i_retire_writes_prf);
     assign o_prf_waddr = {1'b0, i_retire_rd_addr[2:0]};
-    assign o_prf_wdata = pset_pattern(i_retire_scalar_data[3:0]);
+    assign o_prf_wdata = retire_is_pset ?
+                         pset_pattern(i_retire_scalar_data[3:0]) :
+                         i_retire_vector_data[63:0];
 
     assign o_rob2rt_valid   = i_retire_valid && o_retire_ready;
-    assign o_rob2rt_w_valid =   i_retire_valid &&
-                                o_retire_ready &&
-                                !i_retire_exception &&
-                                i_retire_writes_zrf &&
-                                !i_retire_is_custom2;
+    assign o_rob2rt_w_valid = i_retire_valid &&
+                              o_retire_ready &&
+                              !i_retire_exception &&
+                              !i_retire_is_custom2 &&
+                              i_retire_writes_zrf;
     assign o_rob2rt_w_index = i_retire_rd_addr;
     assign o_rob2rt_w_data  = i_retire_vector_data[127:0];
     assign o_rob2rt_uop_pc  = i_retire_pc;

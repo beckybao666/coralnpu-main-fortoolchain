@@ -23,6 +23,7 @@ module matrix_backend_dispatch (
     output logic         o_alloc_is_custom2,
     output logic         o_alloc_writes_msrf,
     output logic         o_alloc_writes_zrf,
+    output logic         o_alloc_writes_prf,
     output logic         o_alloc_touches_za,
     input  logic         i_alloc_ready,
     input  logic [3:0]   i_alloc_idx,
@@ -88,8 +89,12 @@ module matrix_backend_dispatch (
     wire is_valid_custom1 = !uop_inst_type && !is_illegal;
     wire is_load          = is_lsu && i_uop_data[37];
     wire is_store         = is_lsu && !i_uop_data[37];
-    wire is_zrf_load      = is_load && (uop_funct == 7'h11);
-    wire is_za_mem        = is_lsu && !is_zrf_load;
+    wire is_zld1          = is_load &&
+                            (uop_funct >= 7'h0D) && (uop_funct <= 7'h10);
+    wire is_zrf_load      = is_load &&
+                             (is_zld1 || (uop_funct == 7'h11));
+    wire is_prf_load      = is_load && (uop_funct == 7'h12);
+    wire is_za_mem        = is_lsu && !is_zrf_load && !is_prf_load;
 
     wire compute_writes_zrf =
         !uop_inst_type && ((uop_funct == 7'h13) || (uop_funct == 7'h14) ||
@@ -104,6 +109,7 @@ module matrix_backend_dispatch (
     wire writes_za        = compute_writes_za || (is_za_mem && is_load);
     wire reads_za         = compute_reads_za || (is_za_mem && is_store);
     wire writes_zrf       = compute_writes_zrf || is_zrf_load;
+    wire writes_prf       = is_prf_load;
 
     wire compute_reads_zrf_rs1 = is_valid_custom1 && !compute_writes_zrf;
     wire compute_reads_zrf_rs2 =
@@ -155,7 +161,12 @@ module matrix_backend_dispatch (
     wire [7:0] prf_commit_mask =
         i_prf_commit_valid ? (8'h01 << i_prf_commit_addr) : 8'd0;
     wire reads_msrf_addr_operands = is_lsu;
-    wire reads_msrf_scalar_operand = is_compute && !is_xzerot;
+    // LD1/ST1/LDR/STR use uop_rs3 as the Matrix-local Ws/Wv ZA index.
+    // Wait for an older MLIM producer to retire before sampling that MSRF value.
+    wire za_mem_reads_msrf_scalar =
+        is_lsu && (uop_funct >= 7'h01) && (uop_funct <= 7'h0C);
+    wire reads_msrf_scalar_operand =
+        (is_compute && !is_xzerot) || za_mem_reads_msrf_scalar;
     wire msrf_raw_hazard =
         (reads_msrf_addr_operands &&
          ((uop_rs1 != 5'd0 && msrf_busy[uop_rs1]) ||
@@ -165,8 +176,8 @@ module matrix_backend_dispatch (
     wire zrf_waw_hazard = (zrf_write_mask & zrf_busy) != 32'd0;
     wire prf_raw_hazard =
         (is_valid_custom1 && (prf_busy[uop_pm] || prf_busy[uop_pn])) ||
-        (is_za_mem && prf_busy[uop_pm]);
-    wire prf_waw_hazard = is_pset && prf_busy[uop_rd[2:0]];
+        ((is_za_mem || is_zld1) && prf_busy[uop_pm]);
+    wire prf_waw_hazard = (is_pset || writes_prf) && prf_busy[uop_rd[2:0]];
     wire za_hazard = (writes_za || reads_za) && za_busy != 8'd0;
 
     wire route_ready = is_lsu ? i_lsu_ready :
@@ -178,7 +189,8 @@ module matrix_backend_dispatch (
     wire dispatch_fire = i_uop_valid && can_dispatch;
     wire [31:0] zrf_dispatch_set_mask = (dispatch_fire && writes_zrf) ? zrf_write_mask : 32'd0;
     wire [7:0] prf_dispatch_set_mask =
-        (dispatch_fire && is_pset) ? (8'h01 << uop_rd[2:0]) : 8'd0;
+        (dispatch_fire && (is_pset || writes_prf)) ?
+        (8'h01 << uop_rd[2:0]) : 8'd0;
 
     assign o_decode_ready = can_dispatch;
 
@@ -190,6 +202,7 @@ module matrix_backend_dispatch (
     assign o_alloc_is_custom2  = uop_inst_type;
     assign o_alloc_writes_msrf = is_lim;
     assign o_alloc_writes_zrf  = writes_zrf;
+    assign o_alloc_writes_prf  = writes_prf;
     assign o_alloc_touches_za  = writes_za || reads_za;
 
     assign o_comp_valid    = dispatch_fire && is_compute;
