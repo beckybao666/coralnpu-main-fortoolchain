@@ -1,0 +1,64 @@
+From 2d7b8a54a2c9a2b5fd0e8b74a2a8f7b0df7e0013 Mon Sep 17 00:00:00 2001
+From: Coral NPU Verification <noreply@example.com>
+Date: Sat, 13 Jun 2026 00:00:00 +0800
+Subject: [PATCH 13/13] Forward Verilator waves to test and export wave files
+
+The local rules_hdl patches separate Verilator build from cocotb test by
+passing a prebuilt model to the runner. In that mode the --waves flag is
+classified as a build flag and no longer reaches runner.test(), so the
+trace-enabled model can run without producing a retained waveform.
+
+Forward waves into the Verilator test flags and copy common wave outputs to
+TEST_UNDECLARED_OUTPUTS_DIR so Bazel keeps them after the sandbox exits.
+---
+ cocotb/cocotb_wrapper.py | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/cocotb/cocotb_wrapper.py b/cocotb/cocotb_wrapper.py
+index 1703e4f..caa1301 100644
+--- a/cocotb/cocotb_wrapper.py
++++ b/cocotb/cocotb_wrapper.py
+@@ -195,14 +195,41 @@ if __name__ == "__main__":
+ 
+     if args.sim == "verilator":
+         import os
++        import glob
++        import shutil
+         from bazel_tools.tools.python.runfiles import runfiles
+         r = runfiles.Create()
+         sim_build = os.path.dirname(r.Rlocation(f"coralnpu_hw/{args.model}"))
+         test_flags['build_dir'] = sim_build
+         test_flags['extra_env']['LD_LIBRARY_PATH'] = "{}:{}".format(r.Rlocation("coralnpu_hw/external/coralnpu_pip_deps_cocotb/cocotb/libs"), os.environ.get("LD_LIBRARY_PATH", ""))
++        if build_flags.get('waves'):
++            test_flags['waves'] = build_flags['waves']
+         os.environ.pop('LD_LIBRARY_PATH', None)
+     else:
+         runner.build(**build_flags)
+     results_xml = runner.test(**test_flags)
++
++    if args.sim == "verilator" and build_flags.get('waves'):
++        out_dir = os.environ.get("TEST_UNDECLARED_OUTPUTS_DIR")
++        if out_dir:
++            os.makedirs(out_dir, exist_ok=True)
++            copied = set()
++            for root in [os.getcwd(), test_flags.get('build_dir', '')]:
++                if not root:
++                    continue
++                for pattern in ("*.fst", "*.vcd", "*.fst.gz", "*.vcd.gz"):
++                    for wave in glob.glob(os.path.join(root, pattern)):
++                        real_wave = os.path.realpath(wave)
++                        if real_wave in copied:
++                            continue
++                        copied.add(real_wave)
++                        base = os.path.basename(wave)
++                        dst = os.path.join(out_dir, base)
++                        if os.path.exists(dst):
++                            stem, ext = os.path.splitext(base)
++                            dst = os.path.join(out_dir, "{}_{}{}".format(
++                                stem, len(copied), ext))
++                        shutil.copy2(wave, dst)
++
+     (num_tests, num_failed) = get_results(results_xml)
+     sys.exit(num_failed)
+-- 
+2.50.0

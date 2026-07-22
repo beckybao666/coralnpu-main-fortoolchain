@@ -1,0 +1,71 @@
+From 3b4e2c38c5028dc4e76d91d6e1c0ad9fb6e88814 Mon Sep 17 00:00:00 2001
+From: Coral NPU Verification <noreply@example.com>
+Date: Sun, 14 Jun 2026 00:00:00 +0800
+Subject: [PATCH 14/14] Export VCS FSDB to an environment-selected path
+
+Matrix waveform debug often needs stable semantic filenames outside Bazel's
+sandbox, for example one FSDB per instruction. Allow VCS cocotb tests to set
+VCS_FSDB_EXPORT=/absolute/path/file.fsdb. After the simulator exits, copy the
+newest FSDB found in sim_build to that path, creating parent directories first.
+
+The wrapper preserves the original test exit status. If the test passed but the
+requested FSDB export fails, the test fails so the missing artifact is visible.
+---
+ cocotb/cocotb_wrapper.py | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+
+diff --git a/cocotb/cocotb_wrapper.py b/cocotb/cocotb_wrapper.py
+index caa1301..ba79e9f 100644
+--- a/cocotb/cocotb_wrapper.py
++++ b/cocotb/cocotb_wrapper.py
+@@ -220,4 +220,48 @@ if __name__ == "__main__":
+                         shutil.copy2(wave, dst)
+ 
+     (num_tests, num_failed) = get_results(results_xml)
++    fsdb_export_failed = False
++    if args.sim == "vcs":
++        import os
++
++        fsdb_export = os.environ.get("VCS_FSDB_EXPORT")
++        if fsdb_export:
++            import glob
++            import shutil
++
++            fsdb_candidates = []
++            for root in [os.path.join(os.getcwd(), "sim_build"), os.getcwd()]:
++                if not root or not os.path.isdir(root):
++                    continue
++                for pattern in ("*.fsdb",):
++                    fsdb_candidates.extend(glob.glob(os.path.join(root, pattern)))
++
++            if fsdb_candidates:
++                fsdb_src = max(fsdb_candidates, key = os.path.getmtime)
++                fsdb_export_dir = os.path.dirname(fsdb_export)
++                try:
++                    if fsdb_export_dir:
++                        os.makedirs(fsdb_export_dir, exist_ok = True)
++                    shutil.copy2(fsdb_src, fsdb_export)
++                    print(
++                        "Exported VCS FSDB: {} -> {}".format(
++                            fsdb_src,
++                            fsdb_export,
++                        )
++                    )
++                except OSError as exc:
++                    fsdb_export_failed = True
++                    print(
++                        "Failed to export VCS FSDB: {} -> {}: {}".format(
++                            fsdb_src,
++                            fsdb_export,
++                            exc,
++                        ),
++                        file = sys.stderr,
++                    )
++            else:
++                fsdb_export_failed = True
++                print("VCS_FSDB_EXPORT is set, but no FSDB was found", file = sys.stderr)
++    if fsdb_export_failed and num_failed == 0:
++        num_failed = 1
+     sys.exit(num_failed)
+-- 
+2.50.0
