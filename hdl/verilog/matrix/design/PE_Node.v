@@ -1,10 +1,12 @@
 // `timescale 1ns/1ps
 // `include "/home/zhaoyingjie/SME/SME/rtl/src/Macro_Definition.v"
-`include "hdl/verilog/matrix/design/PE/Macro_Definition.v"
+`include "Macro_Definition.v"
 
 module PE_Node (
     input            clk,
     input            rst_n,
+    input            i_flush,
+    input            i_compute_valid,
 
     input            i_ZA_Clear,
     // PE Control Signals
@@ -24,7 +26,7 @@ module PE_Node (
     input  [ 3:0]    i_Slot_Mask, // Activation Mask from PE_Array
     
     //LDR/STR Data and Control
-    input i_compute_or_ldr_mode, // 0:计算模式 1:Load/Store 模式 (全局切换信号，优先级高于所有局部控制信号)
+    input i_compute_or_ldr_mode, // 0:閿熸枻鎷烽敓鏂ゆ嫹妯″紡 1:Load/Store 妯″紡 (鍏ㄩ敓鏂ゆ嫹閿熷彨浼欐嫹閿熻剼鍙凤綇鎷烽敓鏂ゆ嫹閿熼ズ纭锋嫹閿熸枻鎷烽敓鏂ゆ嫹閿熸枻鎷烽敓鍙眬璇ф嫹閿熸枻鎷烽敓鏂ゆ嫹閿熻剼鐚存嫹)
     input            i_v_h,
     input  [2:0]     i_tile_type,
     input  [ 3:0]    i_ldr_data_we,
@@ -176,7 +178,11 @@ module PE_Node (
         i_Operand_A,
         i_Operand_B
     };
-    assign op_fire = !op_signature_valid || (op_signature != op_signature_q);
+    // Only an accepted/in-flight ordinary compute may create a ZA write token.
+    // Without this valid qualification, reset/flush release and idle-control
+    // transitions can look like new operations to the signature deduplicator.
+    assign op_fire = i_compute_valid &&
+                     (!op_signature_valid || (op_signature != op_signature_q));
     assign gated_slot_mask = op_fire ? i_Slot_Mask : 4'b0000;
 
     // Payload to delay: FP16 NW product active(4), Slot_Mask(4), Int_Op(1), Mode(1), Precision(3), Widening(1)
@@ -194,9 +200,23 @@ module PE_Node (
             delay_pipe[4] <= 14'd0;
             delay_pipe[5] <= 14'd0;
             delay_pipe[6] <= 14'd0;
+        end else if (i_flush) begin
+            op_signature_q <= 140'd0;
+            op_signature_valid <= 1'b0;
+            delay_pipe[0] <= 14'd0;
+            delay_pipe[1] <= 14'd0;
+            delay_pipe[2] <= 14'd0;
+            delay_pipe[3] <= 14'd0;
+            delay_pipe[4] <= 14'd0;
+            delay_pipe[5] <= 14'd0;
+            delay_pipe[6] <= 14'd0;
         end else begin
-            op_signature_q <= op_signature;
-            op_signature_valid <= 1'b1;
+            if (i_compute_valid) begin
+                op_signature_q <= op_signature;
+                op_signature_valid <= 1'b1;
+            end else begin
+                op_signature_valid <= 1'b0;
+            end
             delay_pipe[0] <= {nw_outer_product_active, gated_slot_mask, is_int_op_in, i_Compute_Mode, i_Compute_Precision, i_Is_Widening};
             delay_pipe[1] <= delay_pipe[0];
             delay_pipe[2] <= delay_pipe[1];
@@ -405,17 +425,24 @@ module PE_Node (
     // PE ZA RegFile Instantiation
     //=====================================================================
 
+    // A synchronous flush must block the old final-stage controls on the
+    // same edge that clears the control pipeline.  This keeps both compute
+    // and loader side effects from reaching the architectural ZA state.
+    wire [3:0] safe_computed_data_we = i_flush ? 4'b0000 : w_Slot_Mask_Delayed;
+    wire [3:0] safe_ldr_data_we      = i_flush ? 4'b0000 : i_ldr_data_we;
+    wire       safe_ZA_Clear         = i_flush ? 1'b0    : i_ZA_Clear;
+
     PE_ZA_RegFile u_ZA_Mem (
         .clk               ( clk                  ),
         .rst_n             ( rst_n                ),
 
-        .i_compute_or_ldr_mode( i_compute_or_ldr_mode ), // 0:计算模式 1:Load/Store 模式 (全局切换信号，优先级高于所有局部控制信号)
-        .i_v_h             ( i_v_h                ),// 0:水平访问 1:垂直访问
+        .i_compute_or_ldr_mode( i_compute_or_ldr_mode ), // 0:閿熸枻鎷烽敓鏂ゆ嫹妯″紡 1:Load/Store 妯″紡 (鍏ㄩ敓鏂ゆ嫹閿熷彨浼欐嫹閿熻剼鍙凤綇鎷烽敓鏂ゆ嫹閿熼ズ纭锋嫹閿熸枻鎷烽敓鏂ゆ嫹閿熸枻鎷烽敓鍙眬璇ф嫹閿熸枻鎷烽敓鏂ゆ嫹閿熻剼鐚存嫹)
+        .i_v_h             ( i_v_h                ),// 0:姘村钩閿熸枻鎷烽敓鏂ゆ嫹 1:閿熸枻鎷风洿閿熸枻鎷烽敓鏂ゆ嫹
         .i_tile_type       ( i_tile_type          ),// 000:ZA.B 001:ZA.H 010:ZA.S 011:ZA.D 100:ZA.Q
 
-        .i_ZA_Clear        ( i_ZA_Clear           ),
-        .i_computed_data_we( w_Slot_Mask_Delayed  ),
-        .i_ldr_data_we     ( i_ldr_data_we        ), 
+        .i_ZA_Clear        ( safe_ZA_Clear         ),
+        .i_computed_data_we( safe_computed_data_we ),
+        .i_ldr_data_we     ( safe_ldr_data_we      ), 
         .i_computed_data_0 ( w_comp_data_0        ),
         .i_computed_data_1 ( w_comp_data_1        ),
         .i_computed_data_2 ( w_comp_data_2        ),
@@ -441,7 +468,4 @@ module PE_Node (
     assign o_pe_exception = w_PE_Exception;
 
 endmodule
-
-
-
 

@@ -7,9 +7,7 @@
 // - Load ZRF: Memory -> LSU -> Arb writeback -> ROB -> Retire -> ZRF.
 // - Load ZA : Memory -> LSU -> compute_unit ZA side port -> PE_ZA_Array.
 // - Store ZA: PE_ZA_Array -> compute_unit ZA side port -> LSU -> Memory.
-//
-// Store PRF/ZRF source read ports are reserved as commented placeholders.
-// Enable them only after PRF/ZRF wrappers provide independent LSU read ports.
+// - Store ZRF/PRF: dispatch-time register snapshot -> LSU_RS -> LSU -> Memory.
 module matrix_lsu #(
     parameter int UOP_WIDTH = 72,
     parameter int ROB_IDX_WIDTH = 4,
@@ -43,6 +41,12 @@ module matrix_lsu #(
     parameter logic [6:0] FUNCT_ZLD1D = 7'h10,
     parameter logic [6:0] FUNCT_ZLDR  = 7'h11,
     parameter logic [6:0] FUNCT_PLDR  = 7'h12,
+    parameter logic [6:0] FUNCT_ZST1B = 7'h13,
+    parameter logic [6:0] FUNCT_ZST1H = 7'h14,
+    parameter logic [6:0] FUNCT_ZST1W = 7'h15,
+    parameter logic [6:0] FUNCT_ZST1D = 7'h16,
+    parameter logic [6:0] FUNCT_ZSTR  = 7'h17,
+    parameter logic [6:0] FUNCT_PSTR  = 7'h18,
 
     // Optional future target field. Encoding: 0=ZA, 1=PRF, 2=ZRF.
     parameter bit USE_UOP_TARGET_FIELD = 1'b0,
@@ -60,6 +64,7 @@ module matrix_lsu #(
     input  logic [31:0]              i_lsu_rs_base_addr_rn,
     input  logic [31:0]              i_lsu_rs_offset_addr_rm,
     input  logic [31:0]              i_lsu_rs_za_base_scalar,
+    input  logic [2047:0]            i_lsu_rs_store_data_z,
 
     // Existing LSU_RS mask path. This is not an LSU PRF read port.
     input  logic [63:0]              i_lsu_p_mask,
@@ -105,17 +110,6 @@ module matrix_lsu #(
     input  logic [2047:0]            i_lsu_za_rdata,
 
     output logic                     o_lsu_busy
-
-    // Phase-2 Store PRF source read port placeholder:
-    // , output logic        o_lsu_prf_ren
-    // , output logic [3:0]  o_lsu_prf_raddr
-    // , input  logic [63:0] i_lsu_prf_rdata
-
-    // Phase-2 Store ZRF source read port placeholder:
-    // , output logic          o_lsu_zrf_ren
-    // , output logic [4:0]    o_lsu_zrf_rbase
-    // , output logic [1:0]    o_lsu_zrf_vector_num
-    // , input  logic [2047:0] i_lsu_zrf_rdata
 );
 
     localparam logic [1:0] TARGET_ZA  = 2'd0;
@@ -165,9 +159,10 @@ module matrix_lsu #(
     logic         incoming_is_array_vector_mem;
     logic [255:0] current_store_beat;
     logic [31:0]  current_store_wstrb;
+    logic [63:0]  incoming_store_byte_active;
+    logic [63:0]  current_store_byte_active;
     logic [255:0] wb_we_byte_next;
     logic [8:0]   wb_active_bytes;
-    logic [5:0]   store_pred_base;
     logic [2047:0] za_write_wdata;
     logic [2047:0] zrf_write_wdata;
     logic [63:0]   za_write_p_mask;
@@ -182,6 +177,10 @@ module matrix_lsu #(
     wire [2303:0] shifted_load_data = load_raw_buf_q >> load_shift_bits;
     wire [2047:0] load_result_data = shifted_load_data[2047:0];
     wire [2047:0] operation_data = is_load_q ? load_payload_data : data_buf_q;
+    wire [767:0] aligned_store_data =
+        {256'd0, data_buf_q[511:0]} << load_shift_bits;
+    wire [95:0] aligned_store_byte_active =
+        {32'd0, current_store_byte_active} << load_byte_offset_q;
 
     wire mem_req_fire  = o_mem_req_valid && i_mem_req_ready;
     wire mem_resp_fire = i_lsu_valid;
@@ -207,13 +206,13 @@ module matrix_lsu #(
         incoming_is_array_vector_mem = 1'b0;
 
         case (incoming_funct)
-            FUNCT_LD1B, FUNCT_ST1B, FUNCT_ZLD1B:
+            FUNCT_LD1B, FUNCT_ST1B, FUNCT_ZLD1B, FUNCT_ZST1B:
                 incoming_element_shift = 3'd0;
-            FUNCT_LD1H, FUNCT_ST1H, FUNCT_ZLD1H:
+            FUNCT_LD1H, FUNCT_ST1H, FUNCT_ZLD1H, FUNCT_ZST1H:
                 incoming_element_shift = 3'd1;
-            FUNCT_LD1W, FUNCT_ST1W, FUNCT_ZLD1W:
+            FUNCT_LD1W, FUNCT_ST1W, FUNCT_ZLD1W, FUNCT_ZST1W:
                 incoming_element_shift = 3'd2;
-            FUNCT_LD1D, FUNCT_ST1D, FUNCT_ZLD1D:
+            FUNCT_LD1D, FUNCT_ST1D, FUNCT_ZLD1D, FUNCT_ZST1D:
                 incoming_element_shift = 3'd3;
             FUNCT_LD1Q, FUNCT_ST1Q: incoming_element_shift = 3'd4;
             FUNCT_LDR, FUNCT_STR: begin
@@ -229,10 +228,12 @@ module matrix_lsu #(
 
     logic [31:0] incoming_eff_addr;
     always_comb begin
-        if (incoming_funct == FUNCT_ZLDR) begin
+        if ((incoming_funct == FUNCT_ZLDR) ||
+            (incoming_funct == FUNCT_ZSTR)) begin
             incoming_eff_addr =
                 i_lsu_rs_base_addr_rn + incoming_zldr_imm_bytes;
-        end else if (incoming_funct == FUNCT_PLDR) begin
+        end else if ((incoming_funct == FUNCT_PLDR) ||
+                     (incoming_funct == FUNCT_PSTR)) begin
             // One predicate contains VL/8 bits = 8 bytes when VL is 512 bits.
             incoming_eff_addr =
                 i_lsu_rs_base_addr_rn + incoming_pldr_imm_bytes;
@@ -270,6 +271,16 @@ module matrix_lsu #(
                      (incoming_funct == FUNCT_ZLD1D) ||
                      (incoming_funct == FUNCT_ZLDR))) begin
             incoming_target = TARGET_ZRF;
+        end else if (!incoming_is_load &&
+                    ((incoming_funct == FUNCT_ZST1B) ||
+                     (incoming_funct == FUNCT_ZST1H) ||
+                     (incoming_funct == FUNCT_ZST1W) ||
+                     (incoming_funct == FUNCT_ZST1D) ||
+                     (incoming_funct == FUNCT_ZSTR))) begin
+            incoming_target = TARGET_ZRF;
+        end else if (!incoming_is_load &&
+                     (incoming_funct == FUNCT_PSTR)) begin
+            incoming_target = TARGET_PRF;
         end
     end
 
@@ -304,11 +315,42 @@ module matrix_lsu #(
 
     wire incoming_is_predicated_vector_load =
         incoming_is_predicated_za_load || incoming_is_predicated_zrf_load;
+    wire incoming_is_unpredicated_zrf_load =
+        incoming_is_load && (incoming_target == TARGET_ZRF) &&
+        (incoming_funct == FUNCT_ZLDR);
+    wire incoming_is_full_vector_load =
+        incoming_is_predicated_vector_load ||
+        incoming_is_unpredicated_zrf_load;
     wire incoming_is_prf_load =
         incoming_is_load && (incoming_target == TARGET_PRF) &&
         (incoming_funct == FUNCT_PLDR);
+    wire incoming_is_predicated_za_store =
+        !incoming_is_load && (incoming_target == TARGET_ZA) &&
+        ((incoming_funct == FUNCT_ST1B) ||
+         (incoming_funct == FUNCT_ST1H) ||
+         (incoming_funct == FUNCT_ST1W) ||
+         (incoming_funct == FUNCT_ST1D) ||
+         (incoming_funct == FUNCT_ST1Q));
+    wire incoming_is_za_store =
+        !incoming_is_load && (incoming_target == TARGET_ZA) &&
+        (incoming_is_predicated_za_store || (incoming_funct == FUNCT_STR));
+    wire incoming_is_predicated_zrf_store =
+        !incoming_is_load && (incoming_target == TARGET_ZRF) &&
+        ((incoming_funct == FUNCT_ZST1B) ||
+         (incoming_funct == FUNCT_ZST1H) ||
+         (incoming_funct == FUNCT_ZST1W) ||
+         (incoming_funct == FUNCT_ZST1D));
+    wire incoming_is_zrf_store =
+        !incoming_is_load && (incoming_target == TARGET_ZRF) &&
+        (incoming_is_predicated_zrf_store || (incoming_funct == FUNCT_ZSTR));
+    wire incoming_is_prf_store =
+        !incoming_is_load && (incoming_target == TARGET_PRF) &&
+        (incoming_funct == FUNCT_PSTR);
+    wire incoming_is_register_store =
+        incoming_is_zrf_store || incoming_is_prf_store;
     wire incoming_needs_aligned_window =
-        incoming_is_predicated_vector_load || incoming_is_prf_load;
+        incoming_is_full_vector_load || incoming_is_prf_load ||
+        incoming_is_za_store || incoming_is_register_store;
 
     // Build byte activity for one 512-bit LD1 vector. A 256-bit memory beat
     // may be omitted only when every architectural element in that beat is
@@ -347,11 +389,50 @@ module matrix_lsu #(
         endcase
     end
 
+    // ST1 predicate bits describe architectural elements, not bytes. Expand
+    // them to one activity bit per byte before mapping the 64-byte ZA slice
+    // into aligned 256-bit DBus beats. STR is unpredicated.
+    always_comb begin
+        incoming_store_byte_active = 64'hFFFF_FFFF_FFFF_FFFF;
+        case (incoming_funct)
+            FUNCT_ST1B, FUNCT_ZST1B:
+                incoming_store_byte_active = i_lsu_p_mask;
+            FUNCT_ST1H, FUNCT_ZST1H: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_store_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 2) * 2];
+                end
+            end
+            FUNCT_ST1W, FUNCT_ZST1W: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_store_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 4) * 4];
+                end
+            end
+            FUNCT_ST1D, FUNCT_ZST1D: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_store_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 8) * 8];
+                end
+            end
+            FUNCT_ST1Q: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    incoming_store_byte_active[byte_idx] =
+                        i_lsu_p_mask[(byte_idx / 16) * 16];
+                end
+            end
+            FUNCT_PSTR:
+                incoming_store_byte_active = 64'h0000_0000_0000_00FF;
+            default: begin
+            end
+        endcase
+    end
+
     always_comb begin
         incoming_beat_enable = 9'd0;
         for (int beat = 0; beat < 9; beat++) begin
             if (beat < (incoming_beat_limit +
-                        ((incoming_is_predicated_vector_load &&
+                        ((incoming_is_full_vector_load &&
                           (incoming_eff_addr[4:0] != 5'd0)) ? 4'd1 : 4'd0))) begin
                 incoming_beat_enable[beat] = 1'b1;
             end
@@ -377,6 +458,17 @@ module matrix_lsu #(
             incoming_beat_enable[0] = 1'b1;
             if (incoming_eff_addr[4:0] > 5'd24) begin
                 incoming_beat_enable[1] = 1'b1;
+            end
+        end else if (incoming_is_za_store || incoming_is_register_store) begin
+            // A nonaligned ZRF/ZA store can span three physical beats; PSTR
+            // can span two. Do not request a beat with no active bytes.
+            incoming_beat_enable = 9'd0;
+            for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                if (incoming_store_byte_active[byte_idx]) begin
+                    incoming_beat_enable[
+                        (byte_idx + incoming_eff_addr[4:0]) >> 5
+                    ] = 1'b1;
+                end
             end
         end
 
@@ -415,28 +507,65 @@ module matrix_lsu #(
         endcase
     end
 
-    // Select one 256-bit store beat from the 2048-bit buffer.
+    // Expand the registered ST1 predicate to byte activity. STR is
+    // unpredicated because p_mask_q is forced to all ones on dispatch.
     always_comb begin
-        case (beat_idx_q)
-            4'd0:    current_store_beat = data_buf_q[255:0];
-            4'd1:    current_store_beat = data_buf_q[511:256];
-            4'd2:    current_store_beat = data_buf_q[767:512];
-            4'd3:    current_store_beat = data_buf_q[1023:768];
-            4'd4:    current_store_beat = data_buf_q[1279:1024];
-            4'd5:    current_store_beat = data_buf_q[1535:1280];
-            4'd6:    current_store_beat = data_buf_q[1791:1536];
-            4'd7:    current_store_beat = data_buf_q[2047:1792];
-            default: current_store_beat = 256'd0;
+        current_store_byte_active = 64'hFFFF_FFFF_FFFF_FFFF;
+        case (uop_q[UOP_FUNCT_LSB +: 7])
+            FUNCT_ST1B, FUNCT_ZST1B:
+                current_store_byte_active = p_mask_q;
+            FUNCT_ST1H, FUNCT_ZST1H: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    current_store_byte_active[byte_idx] =
+                        p_mask_q[(byte_idx / 2) * 2];
+                end
+            end
+            FUNCT_ST1W, FUNCT_ZST1W: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    current_store_byte_active[byte_idx] =
+                        p_mask_q[(byte_idx / 4) * 4];
+                end
+            end
+            FUNCT_ST1D, FUNCT_ZST1D: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    current_store_byte_active[byte_idx] =
+                        p_mask_q[(byte_idx / 8) * 8];
+                end
+            end
+            FUNCT_ST1Q: begin
+                for (int byte_idx = 0; byte_idx < 64; byte_idx++) begin
+                    current_store_byte_active[byte_idx] =
+                        p_mask_q[(byte_idx / 16) * 16];
+                end
+            end
+            FUNCT_PSTR:
+                current_store_byte_active = 64'h0000_0000_0000_00FF;
+            default: begin
+            end
         endcase
     end
 
-    // Generate the current 256-bit store beat byte strobe from Pg mask.
+    // Select one physical beat from the aligned 96-byte store window. The
+    // leading/trailing lanes introduced by alignment have byte-enable zero.
     always_comb begin
-        current_store_wstrb = 32'd0;
-        store_pred_base = {beat_idx_q[0], 5'd0};
-        for (int byte_lane = 0; byte_lane < 32; byte_lane++) begin
-            current_store_wstrb[byte_lane] = p_mask_q[store_pred_base + byte_lane];
-        end
+        case (beat_idx_q)
+            4'd0: begin
+                current_store_beat  = aligned_store_data[255:0];
+                current_store_wstrb = aligned_store_byte_active[31:0];
+            end
+            4'd1: begin
+                current_store_beat  = aligned_store_data[511:256];
+                current_store_wstrb = aligned_store_byte_active[63:32];
+            end
+            4'd2: begin
+                current_store_beat  = aligned_store_data[767:512];
+                current_store_wstrb = aligned_store_byte_active[95:64];
+            end
+            default: begin
+                current_store_beat  = 256'd0;
+                current_store_wstrb = 32'd0;
+            end
+        endcase
     end
 
     // Generate ROB vector byte-enable for Load PRF/ZRF writeback.
@@ -594,7 +723,14 @@ module matrix_lsu #(
                                 state_d = S_WB_ARB;
                             end
                         end else begin
-                            state_d = S_ZA_READ;
+                            if (|incoming_beat_enable) begin
+                                state_d = incoming_is_za_store ?
+                                    S_ZA_READ : S_MEM_REQ;
+                            end else begin
+                                // An all-inactive predicated store performs no
+                                // ZA read and no memory access, but still completes.
+                                state_d = S_DONE;
+                            end
                         end
                     end
                 end
@@ -708,15 +844,15 @@ module matrix_lsu #(
                 target_q      <= incoming_target;
                 uop_q         <= i_lsu_rs_uop;
                 rob_idx_q     <= i_lsu_rs_rob_idx;
-                // Predicated ZA/ZRF LD1 and PLDR accept architectural byte
-                // addresses, while the SCore matrix DBus bridge accepts aligned beats.
-                // Preserve the byte offset for response reassembly.
+                // Vector loads and STORE ZA accept architectural byte addresses,
+                // while the SCore Matrix DBus bridge accepts aligned beats.
+                // Preserve the byte offset for load reassembly/store placement.
                 base_addr_q   <= incoming_needs_aligned_window ?
                     {incoming_eff_addr[31:5], 5'b0} : incoming_eff_addr;
                 load_byte_offset_q <= incoming_needs_aligned_window ?
                     incoming_eff_addr[4:0] : 5'd0;
                 za_base_scalar_q <= i_lsu_rs_za_base_scalar;
-                data_buf_q    <= 2048'd0;
+                data_buf_q    <= i_lsu_rs_store_data_z;
                 load_raw_buf_q <= 2304'd0;
                 // LDR/STR array-vector accesses are architecturally
                 // unpredicated. LD1/ST1 continue to use the PRF mask.

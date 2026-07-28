@@ -212,6 +212,8 @@ module matrix_backend_lsu_v2_top (
     // -------------------------------------------------------------------------
     logic [71:0]   rf_read_uop_data;
     logic          rf_read_valid;
+    logic [71:0]   zrf_read_uop_data;
+    logic          zrf_read_valid;
     logic [1023:0] z_rdata0;
     logic [1023:0] z_rdata1;
     logic [1023:0] z_rdata2;
@@ -226,11 +228,28 @@ module matrix_backend_lsu_v2_top (
     assign rf_read_valid    = comp_disp_valid || lsu_disp_valid;
     assign rf_read_uop_data = comp_disp_valid ? comp_disp_uop_data : lsu_disp_uop_data;
 
+    wire [6:0] lsu_disp_funct = lsu_disp_uop_data[70:64];
+    wire lsu_disp_is_zrf_store = lsu_disp_valid &&
+        (lsu_disp_funct >= 7'h13) && (lsu_disp_funct <= 7'h17);
+    wire lsu_disp_is_pstr = lsu_disp_valid && (lsu_disp_funct == 7'h18);
+
+    // Register-store uops retain MSRF Rn/Rm in rs1/rs2 and carry Zt in rd.
+    // Build a ZRF-only view without changing the uop seen by MSRF and PRF.
+    always_comb begin
+        zrf_read_uop_data = rf_read_uop_data;
+        if (lsu_disp_is_zrf_store) begin
+            zrf_read_uop_data[62:58] = lsu_disp_uop_data[52:48];
+            zrf_read_uop_data[57:53] = 5'd0;
+            zrf_read_uop_data[36:35] = 2'b01;
+        end
+    end
+    assign zrf_read_valid = comp_disp_valid || lsu_disp_is_zrf_store;
+
     matrix_backend_zrf u_zrf (
         .clk          (clk),
         .rst_n        (rstn),
-        .i_uop_valid  (comp_disp_valid),
-        .i_uop_data   (comp_disp_uop_data),
+        .i_uop_valid  (zrf_read_valid),
+        .i_uop_data   (zrf_read_uop_data),
         .o_z_rdata0   (z_rdata0),
         .o_z_rdata1   (z_rdata1),
         .o_z_rdata2   (z_rdata2),
@@ -425,6 +444,7 @@ module matrix_backend_lsu_v2_top (
     logic [31:0]   lsu_exec_offset_addr_rm;
     logic [31:0]   lsu_exec_za_base_scalar;
     logic [2047:0] lsu_exec_store_data_z;
+    logic [2047:0] lsu_dispatch_store_data;
     logic [63:0]   lsu_exec_p_mask;
     logic          lsu_exec_ready;
     logic          lsu_rs_empty;
@@ -447,6 +467,14 @@ module matrix_backend_lsu_v2_top (
     logic          lsu_done_valid;
     logic [3:0]    lsu_done_rob_idx;
 
+    // Snapshot either one ZRF vector or one predicate payload at dispatch.
+    always_comb begin
+        lsu_dispatch_store_data = {1536'd0, z_rdata0[511:0]};
+        if (lsu_disp_is_pstr) begin
+            lsu_dispatch_store_data = {1984'd0, p_rdata_a};
+        end
+    end
+
     matrix_lsu_rs u_lsu_rs (
         .clk                (clk),
         .rst_n              (rstn),
@@ -459,7 +487,7 @@ module matrix_backend_lsu_v2_top (
         .i_offset_addr_rm   (msrf_rdata_b),
         .i_za_base_scalar   (msrf_rdata_scalar),
         // SME STR/ST1 的真实 store 数据由 lsu_remap 从 ZA 读出；这里不从 ZRF 取 store 数据。
-        .i_store_data_z     (2048'd0),
+        .i_store_data_z     (lsu_dispatch_store_data),
         .i_p_mask           (p_rdata_a),
         .o_lsu_valid        (lsu_exec_valid),
         .o_lsu_uop          (lsu_exec_uop),
@@ -484,6 +512,7 @@ module matrix_backend_lsu_v2_top (
         .i_lsu_rs_base_addr_rn   (lsu_exec_base_addr_rn),
         .i_lsu_rs_offset_addr_rm (lsu_exec_offset_addr_rm),
         .i_lsu_rs_za_base_scalar (lsu_exec_za_base_scalar),
+        .i_lsu_rs_store_data_z   (lsu_exec_store_data_z),
         .i_lsu_p_mask            (lsu_exec_p_mask),
         .o_mem_req_valid         (o_mem_req_valid),
         .i_mem_req_ready         (i_mem_req_ready),

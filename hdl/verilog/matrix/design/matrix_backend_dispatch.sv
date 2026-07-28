@@ -87,6 +87,15 @@ module matrix_backend_dispatch (
     wire is_compute = (!uop_inst_type || is_xzerot) && !is_illegal;
 
     wire is_valid_custom1 = !uop_inst_type && !is_illegal;
+    // Single-register MOVA uses only Pm/Pg. Four-register MOVA is
+    // unpredicated. Neither form has an architectural Pn dependency.
+    wire is_mova_4v =
+        is_valid_custom1 &&
+        (uop_funct >= 7'h31) && (uop_funct <= 7'h3A);
+    wire is_mova =
+        is_valid_custom1 &&
+        (((uop_funct >= 7'h13) && (uop_funct <= 7'h1C)) ||
+         is_mova_4v);
     wire is_load          = is_lsu && i_uop_data[37];
     wire is_store         = is_lsu && !i_uop_data[37];
     wire is_zld1          = is_load &&
@@ -94,7 +103,15 @@ module matrix_backend_dispatch (
     wire is_zrf_load      = is_load &&
                              (is_zld1 || (uop_funct == 7'h11));
     wire is_prf_load      = is_load && (uop_funct == 7'h12);
-    wire is_za_mem        = is_lsu && !is_zrf_load && !is_prf_load;
+    wire is_predicated_zrf_store = is_store &&
+                                    (uop_funct >= 7'h13) &&
+                                    (uop_funct <= 7'h16);
+    wire is_zrf_store     = is_store &&
+                             (is_predicated_zrf_store ||
+                              (uop_funct == 7'h17));
+    wire is_prf_store     = is_store && (uop_funct == 7'h18);
+    wire is_za_mem        = is_lsu && !is_zrf_load && !is_prf_load &&
+                            !is_zrf_store && !is_prf_store;
 
     wire compute_writes_zrf =
         !uop_inst_type && ((uop_funct == 7'h13) || (uop_funct == 7'h14) ||
@@ -174,9 +191,14 @@ module matrix_backend_dispatch (
         (reads_msrf_scalar_operand &&
          (uop_rs3 != 5'd0 && msrf_busy[uop_rs3]));
     wire zrf_waw_hazard = (zrf_write_mask & zrf_busy) != 32'd0;
+    // Register stores snapshot their source at dispatch and do not snoop the
+    // writeback bus in LSU_RS, so the producer must retire before dispatch.
+    wire zrf_store_raw_hazard = is_zrf_store && zrf_busy[uop_rd];
     wire prf_raw_hazard =
-        (is_valid_custom1 && (prf_busy[uop_pm] || prf_busy[uop_pn])) ||
-        ((is_za_mem || is_zld1) && prf_busy[uop_pm]);
+        (is_valid_custom1 && !is_mova_4v && prf_busy[uop_pm]) ||
+        (is_valid_custom1 && !is_mova && prf_busy[uop_pn]) ||
+        ((is_za_mem || is_zld1 || is_predicated_zrf_store || is_prf_store) &&
+         prf_busy[uop_pm]);
     wire prf_waw_hazard = (is_pset || writes_prf) && prf_busy[uop_rd[2:0]];
     wire za_hazard = (writes_za || reads_za) && za_busy != 8'd0;
 
@@ -185,6 +207,7 @@ module matrix_backend_dispatch (
                        (is_lim || is_pset || is_illegal) ? i_imm_ready : 1'b0;
     wire can_dispatch = !i_flush && i_alloc_ready && route_ready &&
                         !msrf_raw_hazard && !zrf_waw_hazard &&
+                        !zrf_store_raw_hazard &&
                         !prf_raw_hazard && !prf_waw_hazard && !za_hazard;
     wire dispatch_fire = i_uop_valid && can_dispatch;
     wire [31:0] zrf_dispatch_set_mask = (dispatch_fire && writes_zrf) ? zrf_write_mask : 32'd0;

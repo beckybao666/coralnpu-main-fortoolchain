@@ -14,6 +14,7 @@
 
 load("@coralnpu_hw//third_party/python:requirements.bzl", "requirement")
 load("@rules_pkg//:pkg.bzl", "pkg_zip")
+load("@rules_python//python:defs.bzl", "py_library")
 load("//rules:coco_tb.bzl", "cocotb_test_suite", "verilator_cocotb_model")
 load("//rules:coralnpu_v2.bzl", "coralnpu_v2_binary")
 load("//rules:utils.bzl", "template_rule")
@@ -263,6 +264,373 @@ template_rule(
     ],
     vcs_build_args = VCS_BUILD_ARGS,
     vcs_data = COCOTB_TEST_BINARY_TARGETS + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+MATRIX_NN_MOBILENET_TFLM_TESTCASES = [
+    ("core_mini_matrix_nn_mobilenet_tflm_boot", "enormous"),
+    ("core_mini_matrix_nn_mobilenet_tflm_layer0_tile", "enormous"),
+    ("core_mini_matrix_nn_mobilenet_tflm_layer0_full", "enormous"),
+    ("core_mini_matrix_nn_mobilenet_tflm_depthwise_layer1", "enormous"),
+    ("core_mini_matrix_nn_mobilenet_tflm_full", "enormous"),
+]
+
+coralnpu_v2_binary(
+    name = "matrix_nn_mobilenet_tflm_runner",
+    srcs = [
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_kernels.cc",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_runner.cc",
+    ],
+    hdrs = [
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_encoding.h",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_kernels.h",
+    ],
+    dtcm_size_kbytes = 1024,
+    itcm_size_kbytes = 1024,
+    deps = [
+        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_lib",
+        "@tflite_micro//tensorflow/lite/kernels/internal:common",
+        "@tflite_micro//tensorflow/lite/micro:micro_framework",
+        "@tflite_micro//tensorflow/lite/micro:micro_log",
+        "@tflite_micro//tensorflow/lite/micro:op_resolvers",
+        "@tflite_micro//tensorflow/lite/micro:system_setup",
+    ],
+)
+
+cc_binary(
+    name = "matrix_nn_mobilenet_tflm_golden",
+    srcs = [
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_golden.cc",
+    ],
+    deps = [
+        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_lib",
+        "@tflite_micro//tensorflow/lite/kernels/internal:common",
+        "@tflite_micro//tensorflow/lite/micro:micro_framework",
+        "@tflite_micro//tensorflow/lite/micro:op_resolvers",
+        "@tflite_micro//tensorflow/lite/micro:system_setup",
+    ],
+)
+
+py_library(
+    name = "matrix_nn_mobilenet_py",
+    srcs = [
+        "matrix/__init__.py",
+        "matrix/matrix_nn/__init__.py",
+        "matrix/matrix_nn/mobilenet/__init__.py",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_backdoor.py",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_descriptor.py",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_golden.py",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_manifest.py",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_pack.py",
+        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_testbench.py",
+        "matrix_nn_mobilenet_tflm_cocotb_test.py",
+    ],
+    deps = [
+        "//coralnpu_test_utils:core_mini_axi_sim_interface",
+        "//coralnpu_test_utils:sim_test_fixture",
+        "@bazel_tools//tools/python/runfiles",
+        requirement("numpy"),
+    ],
+    data = [
+        ":matrix_nn_mobilenet_tflm_golden",
+        ":matrix_nn_mobilenet_tflm_runner.elf",
+        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_tflite",
+    ],
+)
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_nn_mobilenet_tflm_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniHighmemAxi",
+                waves = False,
+                test_module = ["matrix_nn_mobilenet_tflm_cocotb_test.py"],
+                deps = [
+                    ":matrix_nn_mobilenet_py",
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = COCOTB_TEST_BINARY_TARGETS + [
+                    ":matrix_nn_mobilenet_tflm_golden",
+                    ":matrix_nn_mobilenet_tflm_runner.elf",
+                    "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_tflite",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_highmem_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_highmem_axi_model",
+            "testcases": MATRIX_NN_MOBILENET_TFLM_TESTCASES,
+            "testcases_vname": "MATRIX_NN_MOBILENET_TFLM_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = COCOTB_TEST_BINARY_TARGETS + [
+        ":matrix_nn_mobilenet_tflm_golden",
+        ":matrix_nn_mobilenet_tflm_runner.elf",
+        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_tflite",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+MATRIX_COMPUTE_LSU_INSTRUCTION_COVERAGE_DTC_TESTCASES = [
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_00_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_01_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_02_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_03_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_04_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_05_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_06_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_07_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_08_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_09_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_10_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_11_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_12_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_13_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_14_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_15_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_16_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_17_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_18_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_19_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_20_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_21_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_22_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_23_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_24_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_25_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_26_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_27_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_28_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_29_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_30_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_31_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_32_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_33_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_34_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_35_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_36_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_37_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_38_dtc",
+    "core_mini_matrix_compute_lsu_instruction_coverage_group_39_dtc",
+]
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_compute_lsu_instruction_coverage_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = [
+                    "matrix_compute_lsu_instruction_coverage_cocotb_test.py",
+                ],
+                deps = [
+                    ":matrix_pipeline_monitor",
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_instruction_coverage_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_COMPUTE_LSU_INSTRUCTION_COVERAGE_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_COMPUTE_LSU_INSTRUCTION_COVERAGE_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_instruction_coverage_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+MATRIX_COMPUTE_LSU_STAGE2_RAW_DTC_TESTCASES = [
+    "core_mini_matrix_compute_lsu_stage2_raw_dtc",
+]
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_compute_lsu_stage2_raw_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = [
+                    "matrix_compute_lsu_stage2_raw_dtc_cocotb_test.py",
+                ],
+                deps = [
+                    ":matrix_pipeline_monitor",
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage2_raw_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_COMPUTE_LSU_STAGE2_RAW_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_COMPUTE_LSU_STAGE2_RAW_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage2_raw_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+MATRIX_COMPUTE_LSU_STAGE3_WAW_WAR_DTC_TESTCASES = [
+    "core_mini_matrix_compute_lsu_stage3_waw_war_dtc",
+]
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_compute_lsu_stage3_waw_war_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = [
+                    "matrix_compute_lsu_stage3_waw_war_dtc_cocotb_test.py",
+                ],
+                deps = [
+                    ":matrix_pipeline_monitor",
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage3_waw_war_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_COMPUTE_LSU_STAGE3_WAW_WAR_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_COMPUTE_LSU_STAGE3_WAW_WAR_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage3_waw_war_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+MATRIX_COMPUTE_LSU_STAGE6_MIXED_DTC_TESTCASES = [
+    "core_mini_matrix_compute_lsu_stage6_group_00_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_01_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_02_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_03_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_04_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_05_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_06_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_07_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_08_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_09_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_10_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_11_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_12_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_13_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_14_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_15_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_16_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_17_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_18_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_19_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_20_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_21_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_22_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_23_dtc",
+    "core_mini_matrix_compute_lsu_stage6_group_24_dtc",
+]
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_compute_lsu_stage6_mixed_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = [
+                    "matrix_compute_lsu_stage6_mixed_dtc_cocotb_test.py",
+                ],
+                deps = [
+                    ":matrix_pipeline_monitor",
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage6_mixed_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_COMPUTE_LSU_STAGE6_MIXED_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_COMPUTE_LSU_STAGE6_MIXED_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage6_mixed_dtc_tests",
+    ] + VCS_COMMON_DATA,
     vcs_defines = VCS_DEFINES,
     vcs_test_args = VCS_TEST_ARGS,
 )
@@ -824,77 +1192,6 @@ MATRIX_FRONTDOOR_TESTCASES = [
     "core_mini_matrix_frontdoor_data_path_smoke",
 ]
 
-MATRIX_NN_MOBILENET_TFLM_TESTCASES = [
-    ("core_mini_matrix_nn_mobilenet_tflm_boot", "enormous"),
-    ("core_mini_matrix_nn_mobilenet_tflm_layer0_tile", "enormous"),
-    ("core_mini_matrix_nn_mobilenet_tflm_layer0_full", "enormous"),
-    ("core_mini_matrix_nn_mobilenet_tflm_depthwise_layer1", "enormous"),
-    ("core_mini_matrix_nn_mobilenet_tflm_full", "enormous"),
-]
-
-coralnpu_v2_binary(
-    name = "matrix_nn_mobilenet_tflm_runner",
-    srcs = [
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_kernels.cc",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_runner.cc",
-    ],
-    hdrs = [
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_encoding.h",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_kernels.h",
-    ],
-    dtcm_size_kbytes = 1024,
-    itcm_size_kbytes = 1024,
-    deps = [
-        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_lib",
-        "@tflite_micro//tensorflow/lite/kernels/internal:common",
-        "@tflite_micro//tensorflow/lite/micro:micro_framework",
-        "@tflite_micro//tensorflow/lite/micro:micro_log",
-        "@tflite_micro//tensorflow/lite/micro:op_resolvers",
-        "@tflite_micro//tensorflow/lite/micro:system_setup",
-    ],
-)
-
-cc_binary(
-    name = "matrix_nn_mobilenet_tflm_golden",
-    srcs = [
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_golden.cc",
-    ],
-    deps = [
-        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_lib",
-        "@tflite_micro//tensorflow/lite/kernels/internal:common",
-        "@tflite_micro//tensorflow/lite/micro:micro_framework",
-        "@tflite_micro//tensorflow/lite/micro:op_resolvers",
-        "@tflite_micro//tensorflow/lite/micro:system_setup",
-    ],
-)
-
-py_library(
-    name = "matrix_nn_mobilenet_py",
-    srcs = [
-        "matrix/__init__.py",
-        "matrix/matrix_nn/__init__.py",
-        "matrix/matrix_nn/mobilenet/__init__.py",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_backdoor.py",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_descriptor.py",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_golden.py",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_manifest.py",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_pack.py",
-        "matrix/matrix_nn/mobilenet/matrix_nn_tflm_testbench.py",
-        "matrix_nn_mobilenet_tflm_cocotb_test.py",
-    ],
-    deps = [
-        "//coralnpu_test_utils:core_mini_axi_sim_interface",
-        "//coralnpu_test_utils:sim_test_fixture",
-        "@bazel_tools//tools/python/runfiles",
-        requirement("numpy"),
-    ],
-    data = [
-        ":matrix_nn_mobilenet_tflm_golden",
-        ":matrix_nn_mobilenet_tflm_runner.elf",
-        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_tflite",
-    ],
-)
-
 MATRIX_LSU_LOAD_ZRF_DTC_TESTCASES = [
     "core_mini_matrix_lsu_load_zrf_dtc_smoke",
 ]
@@ -905,6 +1202,14 @@ MATRIX_LSU_LOAD_ZA_LD1W_DTC_TESTCASES = [
 
 MATRIX_LSU_LOAD_ZA_SEQUENCE_DTC_TESTCASES = [
     "core_mini_matrix_lsu_load_za_sequence_dtc",
+]
+
+MATRIX_LSU_STORE_ZA_SEQUENCE_DTC_TESTCASES = [
+    "core_mini_matrix_lsu_store_za_sequence_dtc",
+]
+
+MATRIX_LSU_STORE_ZRF_PRF_SEQUENCE_DTC_TESTCASES = [
+    "core_mini_matrix_lsu_store_zrf_prf_sequence_dtc",
 ]
 
 MATRIX_LSU_LOAD_ZA_BACKPRESSURE_DTC_TESTCASES = [
@@ -925,6 +1230,10 @@ MATRIX_LSU_LOAD_PRF_SEQUENCE_DTC_TESTCASES = [
 
 MATRIX_LSU_MIXED_LOAD_HAZARD_DTC_TESTCASES = [
     "core_mini_matrix_lsu_mixed_load_hazard_dtc",
+]
+
+MATRIX_GEMM_FMOPA_DTC_TESTCASES = [
+    "core_mini_matrix_gemm_fmopa_dtc",
 ]
 
 MATRIX_LSU_LOAD_ZRF_PROTOCOL_FAULT_DTC_TESTCASES = [
@@ -1009,51 +1318,6 @@ template_rule(
     vcs_build_args = VCS_BUILD_ARGS,
     vcs_data = COCOTB_TEST_BINARY_TARGETS + [
         "//tests/cocotb/matrix/ml_ops:matrix_mlop_tests",
-    ] + VCS_COMMON_DATA,
-    vcs_defines = VCS_DEFINES,
-    vcs_test_args = VCS_TEST_ARGS,
-)
-
-template_rule(
-    cocotb_test_suite,
-    {
-        "matrix_nn_mobilenet_tflm_cocotb_test": {
-            "tests_kwargs": dict(
-                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
-                size = "enormous",
-                default_testcase_size = "medium",
-                hdl_toplevel = "MatrixRvvCoreMiniHighmemAxi",
-                waves = False,
-                test_module = ["matrix_nn_mobilenet_tflm_cocotb_test.py"],
-                deps = [
-                    ":matrix_nn_mobilenet_py",
-                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
-                    "//coralnpu_test_utils:sim_test_fixture",
-                    "@bazel_tools//tools/python/runfiles",
-                ],
-                data = COCOTB_TEST_BINARY_TARGETS + [
-                    ":matrix_nn_mobilenet_tflm_golden",
-                    ":matrix_nn_mobilenet_tflm_runner.elf",
-                    "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_tflite",
-                ],
-            ),
-            "vcs_verilog_sources": [
-                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_highmem_axi_cc_library_verilog",
-            ],
-            "verilator_model": ":matrix_rvv_core_mini_highmem_axi_model",
-            "testcases": MATRIX_NN_MOBILENET_TFLM_TESTCASES,
-            "testcases_vname": "MATRIX_NN_MOBILENET_TFLM_TESTCASES",
-        },
-    },
-    simulators = [
-        "verilator",
-        "vcs",
-    ],
-    vcs_build_args = VCS_BUILD_ARGS,
-    vcs_data = COCOTB_TEST_BINARY_TARGETS + [
-        ":matrix_nn_mobilenet_tflm_golden",
-        ":matrix_nn_mobilenet_tflm_runner.elf",
-        "//tests/cocotb/tutorial/tfmicro:mobilenet_v1_025_224_int8_dummy_tflite",
     ] + VCS_COMMON_DATA,
     vcs_defines = VCS_DEFINES,
     vcs_test_args = VCS_TEST_ARGS,
@@ -1304,6 +1568,86 @@ template_rule(
 template_rule(
     cocotb_test_suite,
     {
+        "matrix_lsu_store_za_sequence_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = ["matrix_lsu_store_za_sequence_dtc_cocotb_test.py"],
+                deps = [
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_lsu_store_za_sequence_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_LSU_STORE_ZA_SEQUENCE_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_LSU_STORE_ZA_SEQUENCE_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_lsu_store_za_sequence_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_lsu_store_zrf_prf_sequence_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = ["matrix_lsu_store_zrf_prf_sequence_dtc_cocotb_test.py"],
+                deps = [
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_lsu_store_zrf_prf_sequence_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_LSU_STORE_ZRF_PRF_SEQUENCE_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_LSU_STORE_ZRF_PRF_SEQUENCE_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_lsu_store_zrf_prf_sequence_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+template_rule(
+    cocotb_test_suite,
+    {
         "matrix_lsu_load_za_backpressure_dtc_cocotb_test": {
             "tests_kwargs": dict(
                 CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
@@ -1496,6 +1840,46 @@ template_rule(
     vcs_build_args = VCS_BUILD_ARGS,
     vcs_data = [
         "//tests/cocotb/matrix/ml_ops:matrix_lsu_mixed_load_hazard_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_gemm_fmopa_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = ["matrix_gemm_fmopa_dtc_cocotb_test.py"],
+                deps = [
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_gemm_fmopa_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_GEMM_FMOPA_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_GEMM_FMOPA_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_gemm_fmopa_dtc_tests",
     ] + VCS_COMMON_DATA,
     vcs_defines = VCS_DEFINES,
     vcs_test_args = VCS_TEST_ARGS,
@@ -1876,3 +2260,58 @@ exports_files([
     "xprop.cfg",
     "rvv_ml_ops_cocotb_test.py",
 ])
+
+py_library(
+    name = "matrix_pipeline_monitor",
+    srcs = ["matrix_pipeline_monitor.py"],
+    deps = [
+        requirement("cocotb"),
+    ],
+)
+
+MATRIX_COMPUTE_LSU_STAGE1_TRACE_DTC_TESTCASES = [
+    "core_mini_matrix_compute_lsu_stage1_trace_dtc",
+]
+
+template_rule(
+    cocotb_test_suite,
+    {
+        "matrix_compute_lsu_stage1_trace_dtc_cocotb_test": {
+            "tests_kwargs": dict(
+                CORE_MINI_AXI_SIM_COMMON_TEST_KWARGS,
+                size = "enormous",
+                default_testcase_size = "medium",
+                hdl_toplevel = "MatrixRvvCoreMiniAxi",
+                waves = False,
+                test_module = [
+                    "matrix_compute_lsu_stage1_trace_dtc_cocotb_test.py",
+                ],
+                deps = [
+                    ":matrix_pipeline_monitor",
+                    "//coralnpu_test_utils:core_mini_axi_sim_interface",
+                    "//coralnpu_test_utils:sim_test_fixture",
+                    "@bazel_tools//tools/python/runfiles",
+                ],
+                data = [
+                    "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage1_trace_dtc_tests",
+                ],
+            ),
+            "vcs_verilog_sources": [
+                "//hdl/chisel/src/coralnpu:matrix_rvv_core_mini_axi_cc_library_verilog",
+            ],
+            "verilator_model": ":matrix_rvv_core_mini_axi_model",
+            "testcases": MATRIX_COMPUTE_LSU_STAGE1_TRACE_DTC_TESTCASES,
+            "testcases_vname": "MATRIX_COMPUTE_LSU_STAGE1_TRACE_DTC_TESTCASES",
+        },
+    },
+    simulators = [
+        "verilator",
+        "vcs",
+    ],
+    vcs_build_args = VCS_BUILD_ARGS,
+    vcs_data = [
+        "//tests/cocotb/matrix/ml_ops:matrix_compute_lsu_stage1_trace_dtc_tests",
+    ] + VCS_COMMON_DATA,
+    vcs_defines = VCS_DEFINES,
+    vcs_test_args = VCS_TEST_ARGS,
+)

@@ -49,6 +49,12 @@ module matrix_backend_decode (
     wire custom2_pldr_fields_ok =
         (i_inst[17:16] == 2'b00) &&
         (i_inst[15] == 1'b0); // This implementation exposes only P0-P7.
+    wire custom2_zst1_fields_ok =
+        (i_inst[16] == 1'b0) && (i_inst[12] == 1'b0);
+    wire custom2_zstr_fields_ok = (i_inst[17] == 1'b0);
+    wire custom2_pstr_fields_ok =
+        (i_inst[17:16] == 2'b00) &&
+        (i_inst[15] == 1'b0); // This implementation exposes only P0-P7.
 
     // 内部控制信号声明：这些寄存器只在组合 always 中赋值，不形成时序寄存器。
     reg [6:0]  uop_funct;       // SME 子功能码；ZERO/XLIM 保持 7'h3B/7'h3C。
@@ -803,6 +809,58 @@ module matrix_backend_decode (
                         uop_rs3        = 5'd0;
                         uop_imm        = {3'd0, i_inst[26:18]};
                         uop_vector_num = 2'b00;
+                    end else begin
+                        uop_funct      = FUNCT_ILLEGAL;
+                        uop_vector_num = 2'b00;
+                    end
+                end
+                5'h13, 5'h14, 5'h15, 5'h16: begin
+                    // Simplified ZST1B/H/W/D: source and memory element widths
+                    // match. Zt is carried in uop_rd for the dispatch-time ZRF
+                    // read; the instruction has no architectural destination.
+                    if (custom2_zst1_fields_ok) begin
+                        case (funct5)
+                            5'h13: uop_precision = 3'b100; // 8-bit
+                            5'h14: uop_precision = 3'b001; // 16-bit
+                            default: uop_precision = 3'b000; // 32/64-bit
+                        endcase
+                        uop_rd         = i_inst[21:17];
+                        uop_pm_reg     = i_inst[15:13];
+                        uop_rs3        = 5'd0;
+                        uop_v_h        = 1'b0;
+                        uop_base_slice = 6'd0;
+                        uop_vector_num = 2'b01;
+                        uop_sub        = 1'b0;
+                    end else begin
+                        uop_funct      = FUNCT_ILLEGAL;
+                        uop_vector_num = 2'b00;
+                    end
+                end
+                5'h17: begin // ZSTR: store Zt at Rn + signext(imm9) * 64.
+                    if (custom2_zstr_fields_ok) begin
+                        uop_rd         = i_inst[16:12];
+                        uop_rs2        = 5'd0;
+                        uop_rs3        = 5'd0;
+                        uop_pm_reg     = 3'd0;
+                        uop_base_slice = 6'd0;
+                        uop_imm        = {3'd0, i_inst[26:18]};
+                        uop_vector_num = 2'b01;
+                        uop_sub        = 1'b0;
+                    end else begin
+                        uop_funct      = FUNCT_ILLEGAL;
+                        uop_vector_num = 2'b00;
+                    end
+                end
+                5'h18: begin // PSTR: store Pt at Rn + signext(imm9) * 8.
+                    if (custom2_pstr_fields_ok) begin
+                        uop_rd         = 5'd0;
+                        uop_rs2        = 5'd0;
+                        uop_rs3        = 5'd0;
+                        uop_pm_reg     = i_inst[14:12];
+                        uop_base_slice = 6'd0;
+                        uop_imm        = {3'd0, i_inst[26:18]};
+                        uop_vector_num = 2'b00;
+                        uop_sub        = 1'b0;
                     end else begin
                         uop_funct      = FUNCT_ILLEGAL;
                         uop_vector_num = 2'b00;
